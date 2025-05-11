@@ -1,0 +1,17 @@
+aws deployment
+agile mathlogy
+mysql vs mongodb 
+optimize query
+useState useReducer
+hoc
+
+// maximum repeat character count is 6
+
+let company="infosys"; 
+output: {
+    s:2
+}
+
+
+
+
