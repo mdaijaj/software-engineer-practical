@@ -289,3 +289,7 @@ Learning Curve	Low	Higher, Angular-inspired patterns
 Use Cases	Small, simple apps	Large, scalable applications
 Community	Mature, vast ecosystem	Growing fast, strong NestJS ecosystem
 Performance	Lightweight, very fast	Express/Fastify-based, fast with minimal overhead
+
+
+
+

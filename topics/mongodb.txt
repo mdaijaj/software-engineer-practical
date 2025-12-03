@@ -48,7 +48,7 @@ const User = mongoose.model('User', userSchema);
 
 Embedded documents
 nested documents or Embedded documents max 100
-one document size  max is 16mb not exeed more that
+one document size  max is 16mb not exceed more that
 
 
 // Find the second highest salary

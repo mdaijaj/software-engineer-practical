@@ -27,14 +27,27 @@ Index Type	Usually creates a clustered index Usually creates a non-clustered ind
 
 
 Key Differences:
-Feature	DROP DELETE	TRUNCATE
-Removes	Entire table (or object)	Specific rows or all rows	All rows from the table
-Table structure	Table is removed entirely	Table remains intact	Table remains intact
-Rollback	Generally, cannot be rolled back	Can be rolled back (in a transaction)	Depends on DBMS
-Logging	Not logged	Logs each row deletion	Doesn't log individual rows
-Speed	Slow for large tables (depends)	Slower for large datasets	Faster for large datasets
-Condition	Cannot specify a condition	Can specify a WHERE condition	No condition; removes all rows
-Foreign Key Check	Fails if there are dependent FK	Complies with FK checks	Ignores FK constraints in some DBMS
+Feature	DROP DELETE	TRUNCATE 
+delte:- 
+    ✔ Deletes rows from a table
+    ✔ You can use a WHERE clause
+    ✔ Slower because it logs each deleted row
+    ✔ Can be rolled back (if in transaction)
+    ✔ Does NOT reset AUTO_INCREMENT
+    DELETE FROM employees WHERE salary < 20000;
+drop:-
+   ✔ Deletes the entire table (structure + data)
+    ✔ After DROP, the table no longer exists
+    ✔ Cannot be rolled back
+    ✔ Removes indexes, constraints, everything
+    DROP TABLE employees;
+truncate:-
+    ✔ Deletes all rows from a table
+    ✔ Cannot use WHERE (removes entire table data)
+    ✔ Very fast (minimal logging)
+    ✔ Cannot be rolled back in many DBs
+    ✔ Resets AUTO_INCREMENT
+    TRUNCATE TABLE employees;
 
 Summary:
 DROP: Permanently removes a table or object, including structure and data.
@@ -45,11 +58,11 @@ TRUNCATE: Quickly removes all rows but keeps the table structure; faster than DE
 groupby
 sales Table:
 id	product_name	quantity	price	sale_date
-1	Apple	10	1.00	2024-09-01
-2	Banana	5	0.50	2024-09-01
-3	Apple	3	1.00	2024-09-02
-4	Orange	8	0.80	2024-09-02
-5	Banana	6	0.50	2024-09-03
+1	Apple	            10	    1.00	2024-09-01
+2	Banana	            5	    0.50	2024-09-01
+3	Apple	            3	    1.00	2024-09-02
+4	Orange	            8	    0.80	2024-09-02
+5	Banana	            6	    0.50	2024-09-03
 
 query:-
 SELECT product_name, SUM(quantity) AS total_quantity FROM sales
@@ -253,7 +266,7 @@ Employee Table
 id	name	department
 1	John	HR
 2	Alice	IT
-3	Bob	IT
+3	Bob	    IT
 
 Manager Table
 id	name	department

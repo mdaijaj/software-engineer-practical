@@ -150,7 +150,7 @@ stop unnessessary or unwantage funcion invoke
 useMemo():-
 1 well application performance from cache
 2 result ko cache me store kar raha hai next time wo caches se utha lega
-3 unwantage function call not use event call so use memo
+3 unwantage function call not use event call so use memokj
   memoize the function value
   code optimization handle
   optimization component reredering

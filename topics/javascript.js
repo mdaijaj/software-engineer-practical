@@ -105,7 +105,7 @@ console.log(multiArgFunction(1, 2, 3)); // 6
 let x= "rahul";
 let y=x;
 y="aman"
-// console.log("x", x)  //rahul   //call by value
+// console.log("x", x)  //rahul   //call b  y value
 // console.log("y", y)  //aman
 
 // let originalObj= {
@@ -136,7 +136,7 @@ let originalObj2= {
   city: "New York"
 }
 var shallowCopy = { ...originalObj2 } ;   // 2. using spread operator (…) 
-// shallowCopy.shallowCopy = "jaipur" ;
+// shallowCopy.city = "jaipur" ;
 // console.log(originalObj2.city); // New York: )
 // console.log(shallowCopy.city); // jaipur: )
 

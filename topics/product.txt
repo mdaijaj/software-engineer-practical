@@ -9,8 +9,8 @@ health insurance
 erp:-
 hrms
 sails marketing
-lms
+lms edutech
 expense management system
-finance & account
+finance & account fintech
 
 

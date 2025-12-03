@@ -270,3 +270,21 @@ docker compose up -d
 
  
 
+
+
+
+//20 nov
+problem
+    lots of install munual dependency
+    install invidually each laptop big org
+    same env replication to production or other device
+
+    docker container single bundle
+    portable 
+    litght wieght
+    docker image 
+
+
+docker desktop download
+docker hub is like github repo
+collections of images as collection of projects

@@ -24,3 +24,10 @@ git checkout
 git checkout -b
 git push
 git merge
+
+
+
+git stash list   //all list git stash
+git stash push -m "comments"   //add in stash
+git stash pop  // drop in stash first
+

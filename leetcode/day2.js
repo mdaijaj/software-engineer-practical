@@ -99,9 +99,6 @@ const reverseVowels = (string) => {
 
 }
 
-<<<<<<< HEAD
-let string = "rahul"
-=======
 // let string="rahul"
 // reverseVowels(string)
 
@@ -117,7 +114,7 @@ const increasingTripletSubsequence=(nums)=>{
     console.log(false)
     return false
 }
-let nums=[20,100,10,12,5,13]
+// let nums=[20,100,10,12,5,13]
 
 // increasingTripletSubsequence(nums)
 
@@ -151,7 +148,6 @@ stringCompression(string)
 
 
 let string="rahul"
->>>>>>> 8f7c5442cbe6a7f69e8860242961479975f9dc71
 reverseVowels(string)
 
 

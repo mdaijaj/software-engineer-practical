@@ -12,29 +12,6 @@
 // console.log(invertObject(obj)); // {1: "a", 2: "b"}
 
 
-//21 swap in array
-// let arr=[7,8,5,4,7,8]
-// let start=0; 
-// let end=arr.length-1;
-
-// function swap(arr, start, end){
-//    let temp = arr[start];
-//     arr[start] = arr[end];
-//     arr[end] = temp;
-// }
-
-// while(start<end){
-//     swap(arr, start, end);
-//     start++;
-//     end--;
-// }
-// console.log(arr)1 2 3
-// 1 2 3
-// 1 2 3
-// 1 2 3
-
-
-
 //2. // Find the greatest common divisor (GCD) of two numbers. (hcf)
 function gcd(a, b) {
     if (b === 0) {  // Base case: if b is 0, return a
@@ -45,8 +22,6 @@ function gcd(a, b) {
 let num1 = 56;
 let num2 = 98;
 console.log(`The HCF of ${gcd(num1, num2)}`); // Output: 14
-
-
 
 
 // 5.  //fibonacci serie
@@ -62,7 +37,6 @@ function fibonaccieSerries(n){
     console.log(arr)
 }
 fibonaccieSerries(10)
-  
 
 
 // //fibonacci series using recursion
@@ -171,23 +145,57 @@ var romanToInt = function (item) {
 };
 // romanToInt("MCDLXXVI");
 
-// 9. happy number
-let num=6;
-function happyNumber(nums){
-    let sum=0;
-    // let arr= nums.toString();
-    for(let i=1; i<nums; i++){
-        if(nums%i==0){
-            sum+=i
-        }
+
+function toRoman(num) {
+  const romanMap = [
+    { value: 1000, symbol: "M" },
+    { value: 900, symbol: "CM" },
+    { value: 500, symbol: "D" },
+    { value: 400, symbol: "CD" },
+    { value: 100, symbol: "C" },
+    { value: 90, symbol: "XC" },
+    { value: 50, symbol: "L" },
+    { value: 40, symbol: "XL" },
+    { value: 10, symbol: "X" },
+    { value: 9, symbol: "IX" },
+    { value: 5, symbol: "V" },
+    { value: 4, symbol: "IV" },
+    { value: 1, symbol: "I" }
+  ];
+
+  let result = "";
+  for (let i = 0; i < romanMap.length; i++) {
+    while (num >= romanMap[i].value) {
+      result += romanMap[i].symbol;
+      num -= romanMap[i].value;
     }
-     if (sum==nums) {
-        console.log(`${nums} is a perfect number.`);
-    } else {
-        console.log(`${nums} is not a perfect number.`);
-    }
+  }
+  return result;
 }
-happyNumber(num)
+
+console.log(toRoman(1994)); // Output: MCMXCIV
+console.log(toRoman(58));   // Output: LVIII
+
+
+// 9. happy number
+function isHappy(num) {
+  let seen = new Set();
+
+  while (num !== 1 && !seen.has(num)) {
+    seen.add(num);
+
+    num = num
+      .toString()
+      .split("")
+      .map(n => n * n)
+      .reduce((a, b) => a + b, 0);
+  }
+
+  return num === 1;
+}
+
+console.log(isHappy(19)); // true
+console.log(isHappy(2));  // false
 
 
 
@@ -235,37 +243,39 @@ console.log(permutations("abc")); // ["abc", "acb", "bac", "bca", "cab", "cba"]
 
 
 //4. // Write a function to generate all permutations of a string.
-// function permute(str) {
-//     if (str.length <= 1) return [str];
-//     let permutations = [];
-//     for (let i = 0; i < str.length; i++) {
-//         let char = str[i];
-//         let remaining = str.slice(0, i) + str.slice(i + 1);
-//         for (let perm of permute(remaining)) {
-//             permutations.push(char + perm);
-//         }
-//     }
-//     return permutations;
-// }
-
-
-
-//3. synonyms  test doubt
-function longestCommonPrefix(strs) {
-    if (strs.length === 0) {
-        return '';
-    }
-    for (let i = 0; i < strs[0].length; i++) {
-        const char = strs[0][i];
-        for (let j = 1; j < strs.length; j++) {
-            if (i >= strs[j].length || strs[j][i] !== char) {
-                return strs[0].substring(0, i);
-            }
+function permute(str) {
+    if (str.length <= 1) return [str];
+    let permutations = [];
+    for (let i = 0; i < str.length; i++) {
+        let char = str[i];
+        let remaining = str.slice(0, i) + str.slice(i + 1);
+        for (let perm of permute(remaining)) {
+            permutations.push(char + perm);
         }
     }
-    return strs[0];
+    return permutations;
 }
-// Example usage  find intersection
-const strs = ["flower", "flow", "flight"];
-// const result = longestCommonPrefix(strs);
-//   console.log(result);
+
+
+// merged sorted array
+var merge = function(nums1, m, nums2, n) {
+    let i = m - 1;         // end of nums1's initial portion
+    let j = n - 1;         // end of nums2
+    let k = m + n - 1;     // end of nums1
+
+    while (j >= 0) {       // only need to place nums2 elements
+        if (i >= 0 && nums1[i] > nums2[j]) {
+            nums1[k] = nums1[i];
+            i--;
+        } else {
+            nums1[k] = nums2[j];
+            j--;
+        }
+        k--;
+    }
+};
+
+let arr1=[1,2,3,0,0,0];
+let arr2=[2,5,6];
+merge(arr1, 3, arr2, 3);
+console.log(arr1);

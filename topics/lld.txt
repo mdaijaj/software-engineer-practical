@@ -1,0 +1,15 @@
+oops
+inheritance:- make a common code seperate which we used other place.
+parent P
+make common method and variable:-
+two child a, b
+a have uniue property which not presend in b,
+b have same uniqe property
+
+access modifyer:-
+private
+public
+protect:- private ki tarah bahar access nhi kar sakte hai but child bana kar variable ko use kar sakte hai
+
+
+polymorphism:-
