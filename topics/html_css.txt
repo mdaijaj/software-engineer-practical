@@ -13,7 +13,8 @@ class selector  .
 
 1. What is the difference between CSS Grid and Flexbox?
 Answer:
-Flexbox is a one-dimensional layout system, meaning it is designed for laying out items in a single row or column (either horizontally or vertically). It works great for controlling the alignment, spacing, and ordering of items along a single axis.
+Flexbox is a one-dimensional layout system, meaning it is designed for laying out items in a single row or column (either horizontally or vertically). 
+It works great for controlling the alignment, spacing, and ordering of items along a single axis.
 
 CSS Grid is a two-dimensional layout system, meaning it can control the placement of items in both rows and columns simultaneously. Grid is more suited for building complex layouts involving multiple rows and columns.
 
@@ -45,3 +46,35 @@ Centering with CSS Grid:
   height: 200px;
   background-color: lightblue;
 }
+2. Difference between <div> and <span>?
+<div>	<span>
+Block-level element	      Inline element
+Starts on a new line	    Doesn’t start on a new line
+
+
+5. What is HTML5 and what are new features?
+
+Audio & Video (<audio>, <video>)
+Canvas API (<canvas>)
+Semantic tags
+Local Storage & Session Storage
+Geolocation API
+
+4. Position types in CSS?
+static
+relative
+absolute
+fixed
+sticky
+
+
+5. Difference between margin and padding?
+Margin	
+Space outside border 
+
+Padding	
+Space inside border
+
+10. What is the difference between <script> and <link> tags?
+<script> loads JavaScript
+<link> loads CSS files

@@ -14,17 +14,8 @@ hash tables
 graph
 graph traversal
 dijstra algo
-trie
-
-
-
-5x^2+6x+12   
-
+trie 
 array
-
-
-6,7
-
 
 
 

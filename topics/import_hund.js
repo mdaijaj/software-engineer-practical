@@ -46,10 +46,10 @@
 // // console.log("data", data)
 
 
-// // const data=["aijaj", "aman", "sakib"];
-// // const [y]= data;   //first element of data
-// // console.log(y)
-// // const [,y]= data;   //2 element of data
+// const data=["aijaj", "aman", "sakib"];
+// const [y]= data;   //first element of data
+// console.log(y)
+// const [,y]= data;   //2 element of data
 
 // // let info1={
 // //     name: "kishan", age: 47, skill: "javascript"
@@ -86,29 +86,6 @@
 // const age=26;
 // console.log(isNaN(name)) true
 // console.log(isNaN(age))  false
-
-
-
-//using seal only update value not add property in object
-// let person={
-//     name: "aijaj khan"
-// }
-// // Object.seal(person)  //after use seal you cannot add in object properties
-// person.age=45
-// person.name="ksish"  //update name only not add object properties.
-// console.log("kkkk", person) 
-// output: kkkk { name: 'ksish' }
-
-
-// //freeze not update or not add
-// let person={
-//     name: "aijaj khan"
-// }
-// Object.freeze(person)  //after use freezed you cannot modify in object properties
-// person.age=45
-// person.name="ksish"  //update name only not add object properties.
-// console.log("kkkk", person) 
-// ouput: { name: 'aijaj khan' }
 
 
 
@@ -331,5 +308,14 @@ console.log(3 + true) //4   true =1
 
 
 
+// Expression	Result	Why
+console.log([1,2,3] + [4,5,6])	//"1,2,34,5,6"	Arrays converted to strings & concatenated
+[1,2] + 5	//"1,25"	Array becomes "1,2"
+5 + [1,2]   //	"51,2"	Number converted to string
 
 
+// Explanation of the output of the following code snippet:
+Promise.resolve(1)  // Creates a resolved promise with value 1
+.then(() => 2)      // The .then() callback ignores the previous value 1 and returns 2
+.then(10)           // expects a function, but here we pass the number 10 so ignored 10 value keep 2 value
+.then(x => console.log(x)); //So this line is function and keep value 2 and log 2.

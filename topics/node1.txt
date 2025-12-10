@@ -1,7 +1,8 @@
 answer:-
 1. What Are The Key Features Of NodeJs?
 1. Asynchronous and Non-blocking I/O
-  - Event-Driven Architecture:- Node.js uses an event-driven, non-blocking I/O model. This means operations like reading from a file or making a network request do not block the execution of other operations.
+  - Event-Driven Architecture:- Node.js uses an event-driven, non-blocking I/O model. 
+    This means operations like reading from a file or making a network request do not block the execution of other operations.
   - Callbacks and Promises:- It uses callbacks and promises to handle asynchronous operations, allowing other code to run while waiting for tasks to complete.
 
 exam:-
@@ -26,7 +27,8 @@ Event Loop: The event loop is responsible for managing and dispatching events an
 
 3. High Performance
 V8 Engine: Node.js uses the V8 JavaScript engine, developed by Google for Chrome, which compiles JavaScript to native machine code for fast execution.
-Optimized for I/O-bound Applications: Its asynchronous model is particularly well-suited for applications that involve a lot of I/O operations, such as web servers and real-time applications.
+Optimized for I/O-bound Applications: Its asynchronous model is particularly well-suited for applications that involve a lot of I/O operations, 
+such as web servers and real-time applications.
  
 4. Scalability
 - Cluster Module: Node.js can leverage multiple CPU cores by using the cluster module, 

@@ -12,7 +12,7 @@ A primary key automatically creates a clustered index in most databases
 its auto increament
 
 unique key:-
-Ensures that all values in the column are unique, but null values are not allowed.
+Ensures that all values in the column are unique.
 Can contain one or more NULL values.
 a column or set of columns must be unique, but it's not required to identify a record.
 
@@ -277,6 +277,9 @@ Using UNION:-
 SELECT name, department FROM Employee
 UNION
 SELECT name, department FROM Manager;
+
+SELECT DISTINCT name, department
+FROM employees;
 
 Output (Distinct Results)
 name	department

@@ -1,17 +1,28 @@
 
-
-
 backend graphql
 framwork appolo
 
-
+y-axis
 mutation :- when we insert into graphql
 query:- when we fetch data from server
 resolver:- logic we write in resolver.
 
+15000 - 30000
+30+ 18 gst
+5 discount
+uae job linkedin, job template job search apply consolutl all things
+dedicate consult
 
+dec last week 
+last 30+ 
 
+vissa
+80% sponser
 
+work vissa apply if not sponser other benefit
 
+20-25k
+vissa approved
 
-
+medical testing
+4-5 test

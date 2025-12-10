@@ -279,3 +279,59 @@ let arr1=[1,2,3,0,0,0];
 let arr2=[2,5,6];
 merge(arr1, 3, arr2, 3);
 console.log(arr1);
+
+
+
+function numberToWordsIndian(num) {
+  const ones = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+                "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+                "sixteen", "seventeen", "eighteen", "nineteen"];
+
+  const tens = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+
+  if (num === 0) return "zero";
+
+  let result = "";
+
+  function belowThousand(n) {
+    let str = "";
+    if (n >= 100) {
+      str += ones[Math.floor(n / 100)] + " hundred ";
+      n = n % 100;
+    }
+    if (n >= 20) {
+      str += tens[Math.floor(n / 10)] + " ";
+      n = n % 10;
+    }
+    if (n > 0) {
+      str += ones[n] + " ";
+    }
+    return str;
+  }
+
+  // Crore
+  if (num >= 10000000) {
+    result += belowThousand(Math.floor(num / 10000000)) + "crore ";
+    num = num % 10000000;
+  }
+
+  // Lakh
+  if (num >= 100000) {
+    result += belowThousand(Math.floor(num / 100000)) + "lakh ";
+    num = num % 100000;
+  }
+
+  // Thousand
+  if (num >= 1000) {
+    result += belowThousand(Math.floor(num / 1000)) + "thousand ";
+    num = num % 1000;
+  }
+
+  // Remaining Hundreds / Tens / Ones
+  result += belowThousand(num);
+
+  return result.trim();
+}
+
+// Example usage
+console.log(numberToWordsIndian(2000100));

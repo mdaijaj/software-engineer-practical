@@ -95,7 +95,7 @@ export default App;
 
 7 hooks:-
 useState:  Manages state. 
-useEffect: Manages side effects
+useEffect: Manages side effects life cycle method
 useMemo: Memoizes values for performance optimization
 useCallback: Memoized the functions.
 useRef: Accesses DOM elements or persists values 

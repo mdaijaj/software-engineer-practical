@@ -93,7 +93,7 @@ console.log(multiArgFunction(1, 2, 3)); // 6
 // console.log("add3", add3)
 
 //curry example function call
-// let res=Addition1(5)(7)(5)
+// let res=Addition1(5)(7)(8)
 // console.log("res", res)
 
 
@@ -115,7 +115,7 @@ y="aman"
 
 let copyObj= originalObj;   //call by refrence
 copyObj.city="benglore"
-// console.log("originalObj", originalObj)  // updated  object  (copy of memeory it effect of original object) 
+// console.log("originalObj", originalObj) 
 // console.log("copyObj", copyObj) //updated object (copy of memeory ) //call by refrence
 
 //so there is problem to object copy now going to solution we used shallow copy and deep copy
@@ -153,7 +153,7 @@ shallowCopy.address.city = "mumbai" ;
 // console.log(original.address.city);      // mumbai
 // console.log(shallowCopy.address.city);   // mumbai
 
-// so this is effected original obj when we use nested object not copy shallow copy then we use
+// so this is effected original obj when we use nested object not shallow copy then we use deep copy
 let deepCopy = JSON.parse(JSON.stringify(original));  // deep copy
 deepCopy.address.city = mumbai;
 // console.log(original.address.city);      // pune
@@ -476,7 +476,7 @@ Promise.any([promise1, promise2, promise3])
 // toString()
 
 let bikes=["r15", "apache", "yamaha", "honda", "bajaj", "tvs"]
-// console.log(bikes.toString());  //r15,apache,yamaha,honda,bajaj,tvs
+// console.log(());bikes.toString  //r15,apache,yamaha,honda,bajaj,tvs
 // console.log(bikes.join(""));  //r15apacheyamahahondabajajtvs
 // console.log(bikes.join("-")); //r15-apache-yamaha-honda-bajaj-tvs
 
@@ -602,7 +602,7 @@ console.log(person.age);  // Output: 30
 
 // object.freeze:-
 // New properties cannot be added.
-// Existing properties cannot be deleted.
+// Existing properties c.annot be deleted
 // Existing properties cannot be modified (even if they are writable).
 
 let person = {

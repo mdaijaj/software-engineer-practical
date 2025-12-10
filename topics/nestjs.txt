@@ -293,3 +293,60 @@ Performance	Lightweight, very fast	Express/Fastify-based, fast with minimal over
 
 
 
+
+10 dec 2025
+there are 4 type of scope in nestjs
+global scope
+module scope
+control scope
+routes scope
+
+4 super power functionality these are right now in global scope (application context me) we con use also control level and  request handle 
+middleware:- request handle control pahnunchne se pahle middleware hota hai we do modify kar sakte hai
+guard:- use in authenticated koi request aa raha hai use fullfill karna hai
+interceptors:- same as middleware but req and response we can modify and middleware only modify request time.
+pipes:= transform ke liye use hota hai jo data aata hai use transform kar sakte hai
+
+exception filter :-
+whole application any exception filter anywhere in error exception filter handle this error.
+
+interceptors:-
+
+req and response handling. 
+any request comes from client how is flow request response handle
+client request
+global scope all part
+controller layers all middleware
+request handler all middleware
+service business logic perform karne ke liye
+any exception or error middle of process in whole application goes into exception filters all projected
+response kaise jaiga
+request handle return to control before interceptors
+controller ka interceptors then pass to global interceptors
+client get response
+
+
+4 super power functionality
+alag alag jagah par control and global par and request handle
+unhi user ko process request ko handle karega jo authenticated ho
+control unhi user ko process karage jab user active ho. same multiple cases
+
+
+application structure
+module with control
+module without control
+
+bootstraping main app where we start app main.ts
+app module:-
+all module 
+control
+configs
+all services
+
+
+
+
+
+
+
+
