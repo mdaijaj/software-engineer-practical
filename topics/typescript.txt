@@ -30,3 +30,81 @@ file run on typescript continues
 npx tsc app.ts --watch
 
 
+typescript features:-
+define data type
+Interfaces
+decorators
+generics
+namespaces
+type inference
+advanced features 
+code quality
+
+
+typescript category:-
+primitive data type
+object data type
+special data type
+advanced types
+function types
+
+primitive data type:-
+number
+string
+boolean
+null
+undefined
+bigint
+symbol
+
+object data type:-
+array 
+tuple
+object
+
+special type:-
+any
+unknown
+void 
+never
+
+advanced type:-
+union 
+intersection
+type alias
+enum
+literal types
+
+function type:-
+
+
+typescript to js generate
+tsc
+when we command tsc then all typescript file generate ts file
+
+outDir in tsconfig
+folter name mention then generate all typescript into same folter which you mention all files
+
+
+if using not using default export then import varaible same if use default then use any name export and import
+
+
+Interfaces make a structure class object any others
+
+static:- when we use static then not able to use instance property access
+we can access class name and property
+
+
+typeguard in typescript:-
+typeof use in variable or method
+instanceof  use in class
+custom type use in Interfaces type check
+
+
+generics:- it is a dynamic type for seprate pass arugment in function
+
+index signature:-
+dynamic key some key comes or not
+
+utility type:-
+not required all properties using Partial

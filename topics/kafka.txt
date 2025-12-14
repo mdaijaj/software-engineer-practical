@@ -1,0 +1,2 @@
+ops= operation per seconds
+through put:- kitne second me operation perform karte hai

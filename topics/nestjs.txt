@@ -344,6 +344,19 @@ configs
 all services
 
 
+dto: data Transfer objects
+
+ioc container:-
+
+factory:-
+use-cases
+factory functions dynamic or conditions value,  class instance
+
+injector:-
+ready for dependencies
+
+provider:-
+jo bhi chij dependencies ke lite use hoti hai use hi provider kahte hai
 
 
 
