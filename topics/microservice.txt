@@ -15,6 +15,18 @@ Are rejected by another queue exchange
 Have been read and rejected too many times 
 
 
+<<<<<<< HEAD
 monolithic:-
 same codebase single language
+=======
+usecase of microservice
+use multple language
+
+
+if package.json file
+type: model
+then import file should be filename.js
+
+
+>>>>>>> e57275584672098438483c1c4c75e15e90c10ab8
 

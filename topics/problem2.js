@@ -332,6 +332,16 @@ function numberToWordsIndian(num) {
 
   return result.trim();
 }
+<<<<<<< HEAD
 
 // Example usage
 console.log(numberToWordsIndian(2000100));
+=======
+// Example usage  find intersection
+const strs = ["flower", "flow", "flight"];
+// const result = longestCommonPrefix(strs);
+//   console.log(result);
+
+
+
+>>>>>>> e57275584672098438483c1c4c75e15e90c10ab8
