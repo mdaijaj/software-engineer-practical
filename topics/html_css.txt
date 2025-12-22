@@ -78,3 +78,11 @@ Space inside border
 10. What is the difference between <script> and <link> tags?
 <script> loads JavaScript
 <link> loads CSS files
+
+
+
+html & css
+// simendig tag
+// blog
+// div
+// spam

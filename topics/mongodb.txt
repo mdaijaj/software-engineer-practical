@@ -33,16 +33,16 @@ Data Integrity – Enforces strong consistency with constraints like primary key
 Replication & Clustering – Supports master-slave and master-master replication.
 
 Constraints (Cons):
-Rigid Schema – Altering table structure can be complex.
+Difficult multple table Schema – Altering table structure can be complex.
 Slower for Unstructured Data – Not optimized for large, flexible data models.
 Scalability Issues – Vertical scaling is costly; horizontal scaling requires sharding.
-Performance Bottlenecks – Slower than NoSQL for large, read-heavy applications.
+Performance slows down progress – Slower than NoSQL for large, read-heavy applications.
 
 Pros:
 ✅ Best for structured, transactional applications.
 ✅ High security with strong data consistency.
 ✅ Excellent for applications needing complex queries and joins.
-✅ Ideal for financial, banking, and e-commerce applications.
+✅ Sutable for financial, banking, and e-commerce applications.
 
 
 MongoDB (NoSQL Database)
@@ -76,7 +76,7 @@ Choose MySQL if your application requires strong consistency, structured relatio
 Choose MongoDB if your application needs high flexibility, scalability, and fast performance for large volumes of unstructured data (e.g., real-time analytics, social media, IoT).
 
 SQL vs. NoSQL: Key Differences
-SQL (Structured Query Language) and NoSQL (Not Only SQL) are two different types of database management systems designed for different use cases. Here's a detailed comparison:
+SQL (Structured Query Language) and NoSQL (Not Only SQL) are two different types of database management systems.
 
 Feature	SQL (Relational Databases)	NoSQL (Non-Relational Databases)
 Data Structure	Uses structured tables with predefined schemas (rows & columns).	Uses flexible, schema-less data models like key-value, document, column, or graph.
@@ -176,10 +176,11 @@ example:- sales
   { "_id": 5, "product": "Tablet", "quantity": 6, "price": 600 }
 ]
 
+// Group by 'product'
 db.sales.aggregate([
   {
     $group: {
-      _id: "$product",              // Group by 'product'
+      _id: "$product",              
       totalQuantity: { $sum: "$quantity" }, // Sum the 'quantity' for each group
       averagePrice: { $avg: "$price" }      // Calculate the average 'price' for each group
     }
@@ -222,7 +223,7 @@ It is used when a single MongoDB server cannot handle large amounts of data or t
 Sharding or shard ( using load balancer) handle of user traffic  (using Horizontal Scaling)
 Sharding is a data distribution process and stores a single data set into multiple database using Round-Robin algo 
 Vertical scalling adding more resourses as on demand
-Horizontal scalling adding more processing or physical machine\
+Horizontal scalling adding more processing or physical machine
 
 Why Use Sharding?
 ✅ Supports large-scale applications
@@ -460,7 +461,7 @@ output:-
 
 
 Query Optimization in MongoDB:-
-1.Optimizing queries in MongoDB is essential to improve performance, 
+1.improve performance, 
 2.reduce response time 
 3.minimize resource usage:
 4.Using Covered Queries
@@ -469,6 +470,19 @@ Query Optimization in MongoDB:-
 7.Using $exists and $type Efficiently
 8.Analyzing Queries with .explain()
 
+Using $exists and $type Efficiently
+db.users.find({
+  age: { $exists: true }
+})
+output:-
+Rahul, Amit, Neha
+
+
+db.users.find({
+  age: { $type: "number" }
+})
+👉 Matches:
+Rahul, Neha
 
 1.Using Indexes
 db.users.createIndex({ email: 1 });
@@ -511,6 +525,11 @@ After indexing, the query avoids full collection scans.
 ✅ 2. Use explain() to Analyze Queries
   db.users.find({ age: { $gt: 30 } }).explain("executionStats");
   This shows if MongoDB is scanning the entire collection or using an index.
+  You can answer:
+✔ Is index used?
+✔ Is query slow?
+✔ How many docs scanned?
+✔ How to optimize?
 
 ✅ 3. Fetch Only Required Fields (Projection)
 db.users.find({}, { name: 1, email: 1, _id: 0 });
@@ -591,3 +610,7 @@ example:-
   "lastLogin": Timestamp(1711185652, 1),
   "profilePic": BinData(0, "base64_encoded_data")
 }
+
+
+
+multiple module 

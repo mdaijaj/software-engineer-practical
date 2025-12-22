@@ -3,7 +3,8 @@ const products = [
   { type: 'vegetable', name: 'carrot', quantity: 3 },   
   { type: 'fruit', name: 'banana', quantity: 2 },   
   { type: 'dairy', name: 'milk', quantity: 1 },   
-  { type: 'vegetable', name: 'broccoli', quantity: 4 } ];
+  { type: 'vegetable', name: 'broccoli', quantity: 4 } 
+];
   
   
 const response = products.reduce((acc,curr)=>{

@@ -74,7 +74,10 @@ console.log(Math.abs(0.1 + 0.2 - 0.3) < Number.EPSILON); // true
 
 const a = [1,2,3];
 const b = [1,2,3];
-const c = '1,2,3';
+c = '1,2,3';
+
+var d = a;
+console.log(d==a)
 
 // console.log(a.toString())
 // console.log(c)

@@ -1,44 +1,14 @@
 20	javascript	
 20	nodejs	
-20	mongodb	
-20	mysql with postgres
+20	database mongodb mysql with postgress 10  10 
 20  reactjs
-20	typescript	
+20	typescript
 problem 1 top 30
 
 
-what is nodejs features and why we use nodejs for backend?
-what is callback?
-callback hell  How can you avoid callback hells
-promise and type
-event loop   
-how to handle multile req if nodejs single thread?  how to handle multile user reqeust Handle
-What Is EventEmitter In NodeJs
-middleware
-synchonous vs asynchonous?
-What are JWT?  What are disadvantages of using jwt based authentication?
-buffer example
-cookies session localstorage
-What are disadvantages of using session based authentication? 
-What Are The Key Features Of NodeJs?
-core module ?
-What are streams in Nodejs Explain the different types of streams present in Nodejs What is Piping in
-packages json vs packages.lock.json
-List down the major security implementations within Node.js
-repl example
-with async await
-What Is A Child process Module In NodeJs?
-between spawn() and fork() methods in Node.js?
-what is npm? 
-cluster 
-worker thread ? 
 
-
-
-javascript:- 25 top
-what is js fearture  
-advantage of JavaScript
-ecma script es6 with class 14 example (arrow vs regular function)
+javascript:- 20 top
+what is js fearture or advantage 
 high order function 
 pure inpure function
 first class function first order function
@@ -48,83 +18,9 @@ clourser
 array method function  slice vs splice  array method map, foreach, filter, reduce
 call bind apply
 What is IIFE(Immediately Invoked Function Expression)
-What is scope in javascript
 undefined vs null vs NaN  undeclared
 What is the difference between Shallow and Deep copy
 == and === operators
 hoisting
-What is an anonymous function
 What is memoization?
 What is the use of setTimeout and setInterval clearTimeout method and clearInterval 
-
-
-
-
-
-
-reactjs: 25 top
-what is reactjs fearture 
-reactjs vs anguler why use reactjs for fronted
-life cycle method both useeffect
-state vs props
-useMemo() vs use callback()
-virtual dom real dom?
-what is jsx
-axios vs fetch?
-What is hooks? all
-what is reduce, useContext how it works?
-what is redux
-How to update state in redux?
-How do we pass props from child to parent in react
-useState vs useContext?
-What is Bebel?
-Stateful vs stateless class funtion
-lazyLoad of components
-Prop drilling in react
-Thunk in redux
-// ● How can you improve performance of your react app?
-// ● Event Bubbling?
-// What is the use of preventDefault method?  stop redirect page or reload
-// What is the use of stopPropagation method?
-// ● What are interceptors in React?  ?
-
-class function component
-What is useRef ?
-practical knowledge problem solve question
-top 10 question problem1
-
-
-
-mysql: 25?
-what is normalisatioin?
-all join right left full join inner join self CARTESIAN join CROSS JOIN
-what is mysql props and const
-what is Mongodb props and const
-second highest salary?
-db connection flow?
-what is orm why we use?
-what is migration
-mysql vs nosql?
-mysql vs sql?
-when we use groupby and having query?
-what is index how to create index with example in both
-Vertical Scaling and Horizontal Scaling?
-what is transection?
-raw query any type practical?
-
-what is aggregate pipeling with example
-what is replica?
-waht is Sharding?
-14 What are the mongoose middlewares?  pre or post in schema that is call middlewares
-virtual properties?
-Embedded documents
-what is Projection?
-
-
-
-html & css
-// simendig tag
-// blog
-// div
-// spam
-

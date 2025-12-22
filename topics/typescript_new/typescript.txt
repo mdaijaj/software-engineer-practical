@@ -50,7 +50,7 @@ function types
 
 primitive data type:-
 number
-string
+string 
 boolean
 null
 undefined
@@ -97,14 +97,34 @@ we can access class name and property
 
 typeguard in typescript:-
 typeof use in variable or method
-instanceof  use in class
+instanceof use in class
 custom type use in Interfaces type check
 
 
 generics:- it is a dynamic type for seprate pass arugment in function
+jo arugment me data type pass karenge use hi mantainance karenge
 
 index signature:-
 dynamic key some key comes or not
 
 utility type:-
-not required all properties using Partial
+not required all properties using Partial you can pass single, double or empty not required
+not add extra fileds.
+partial
+required
+readonly
+pick:  select any value with mention
+
+
+omit is opposite of pick not coming this fileds which mention
+
+keyOf operator:-
+which is mention type in interface they accept only these key;
+
+
+namespaces:-
+
+
+decorators:- using class and variable use @ these are call decorators
+
+

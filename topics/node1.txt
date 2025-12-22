@@ -1,3 +1,33 @@
+what is nodejs features and why we use nodejs for backend?
+what is callback?
+callback hell  How can you avoid callback hells
+promise and type
+event loop   
+how to handle multile req if nodejs single thread?  how to handle multile user reqeust Handle
+What Is EventEmitter In NodeJs
+middleware
+synchonous vs asynchonous?
+What are JWT?  What are disadvantages of using jwt based authentication?
+buffer example
+cookies session localstorage
+What are disadvantages of using session based authentication? 
+What Are The Key Features Of NodeJs?
+core module ?
+What are streams in Nodejs Explain the different types of streams present in Nodejs What is Piping in
+packages json vs packages.lock.json
+List down the major security implementations within Node.js
+repl example
+with async await
+What Is A Child process Module In NodeJs?
+between spawn() and fork() methods in Node.js?
+what is npm? 
+cluster 
+worker thread ? 
+what is helmet?
+
+
+
+
 answer:-
 1. What Are The Key Features Of NodeJs?
 1. Asynchronous and Non-blocking I/O
@@ -75,9 +105,10 @@ Active Community: Node.js has a large and active community that contributes to i
 
 2.event loop?  How does Node.js work? its a part of libuv
 A Node.js application creates a single thread on its invocation. Whenever Node.js receives a request, it first completes its processing before moving on to the next request.
-Node.js works asynchronously by using the event loop and callback functions, to handle multiple requests coming in parallel. An Event Loop is a functionality which handles and processes all your external events and just converts them to a callback function. It invokes all the event handlers at a proper time. Thus, lots of work is done on the back-end, while processing a single request, so that the new incoming request doesn't have to wait if the processing is not complete.
-While processing a request, Node.js attaches a callback function to it and moves it to the back-end. Now, whenever its response is ready, an event is called which triggers the associated callback function to send this response.
-
+Node.js works asynchronously by using the event loop and callback functions, to handle multiple requests coming in parallel. An Event Loop is a functionality which handles and processes all your external events and just converts them to a callback function. 
+stack
+webapi
+messsage queque
 
 
 3 What are the core modules of Node.js?
@@ -156,8 +187,10 @@ Cluster	This module is used by Node.js to take advantage of multi-core systems, 
 
 4 What are streams in Nodejs Explain the different types of streams present in Nodejs?
 Streams are objects that allow the reading of data from the source and writing of data to the destination as a continuous process.
+a Stream is used to handle data piece-by-piece (chunks) instead of loading everything into memory at once. 
+This is very useful for large files, network data, videos, etc.
 There are four types of streams.
-facilitate the reading operation.
+facilitate reading operation.
 facilitate the writing operations
 facilitate both read and write operations. (use pipe line stream)
 Duplex stream that performs computations based on the available input.
@@ -481,7 +514,8 @@ all related functions into a single file
 
 23 NPM stands for Node Package Manager. It provides two main functionalities.
 It works as an Online repository for node.js packages/modules which are present at <nodejs.org>.
-It works as Command line utility to install packages, do version management and dependency management of Node.js packages. NPM comes bundled along with Node.js installable. We can verify its version using the following command-
+It works as Command line utility to install packages, do version management and dependency management of Node.js packages. NPM comes bundled along with Node.js installable. 
+We can verify its version using the following command-
 
 
 24. What is load balancer and how it works?
@@ -558,9 +592,25 @@ event listener
 event handlers
 
 
-setTimeout
-setInterver
-setimmediate
+setTimeout:
+Runs once after a delay
+setTimeout(callback, delayInMs);
+
+setInterver:
+Runs repeatedly after every interval
+setInterval(callback, intervalInMs);
+
+setimmediate check
+Runs immediately after the current I/O cycle (Check phase of Event Loop)
+setImmediate(() => {
+  console.log("setImmediate executed");  2
+});
+console.log("Main code executed");   1
+
+
+these are timers used to control when code runs in the Event Loop.
+
+
 
 
 import csurf from "csurf";
@@ -619,3 +669,96 @@ Cluster Mode	Runs multiple Node.js instances to utilize multi-core CPUs.
 JS is a single threaded, behaviour is sync.
 How we can make it asynchronous via promises, callback, timers function.
 DOM, Event Loop in javascript
+
+
+
+how to secure api in nodejs?
+1. Use HTTPS (Must)
+Always serve APIs over HTTPS to encrypt data.
+ex:-
+Nginx / Apache
+Cloud providers (AWS ALB, Cloudflare, Vercel, etc.)
+
+2. Secure Headers with Helmet
+Helmet protects against common attacks like XSS, clickjacking.
+ex:-
+import helmet from "helmet";
+app.use(helmet());
+✔ Adds headers like:
+  X-Content-Type-Options
+  X-Frame-Options
+  Content-Security-Policy
+
+3. Authentication (JWT – Most Common)
+Use JWT (JSON Web Token) for API authentication.
+import jwt from "jsonwebtoken";
+const token = jwt.sign({ userId: user._id },process.env.JWT_SECRET,{ expiresIn: "1h" });
+
+4. Authorization (Role-Based Access Control)
+
+5. Password Security (bcrypt)
+Never store plain passwords.
+import bcrypt from "bcryptjs";
+const hashedPassword = await bcrypt.hash(password, 12);
+const isMatch = await bcrypt.compare(password, user.password);
+
+6. Input Validation (Prevent Injection)
+Use express-validator or Joi.
+
+7. Rate Limiting (Prevent Brute Force)
+Protect login & public APIs.
+import rateLimit from "express-rate-limit";
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+});
+app.use("/api", limiter);
+
+8. Protect Against NoSQL Injection
+Use mongoose safely.
+app.use(express.json({ limit: "10kb" }));
+import mongoSanitize from "express-mongo-sanitize";
+app.use(mongoSanitize());
+
+9. Enable CORS Properly
+Don’t allow all origins in production.
+import cors from "cors";
+app.use(cors({
+  origin: ["https://yourfrontend.com"],
+  methods: ["GET", "POST"],
+  credentials: true,
+}));
+
+10. Hide Secrets Using Environment Variable
+Never hardcode secrets.
+JWT_SECRET=supersecretkey
+DB_URL=mongodb://...
+import dotenv from "dotenv";
+dotenv.config();
+
+11. Logging & Monitoring
+Track suspicious activity.
+import morgan from "morgan";
+app.use(morgan("combined"));
+Use:
+  Winston
+  CloudWatch
+  Datadog
+
+12. Error Handling (No Stack Traces)
+app.use((err, req, res, next) => {
+  res.status(500).json({
+    message: "Something went wrong"
+  });
+});
+
+final Production Security Checklist
+✔ HTTPS
+✔ Helmet
+✔ JWT Auth
+✔ Role Authorization
+✔ Rate Limiting
+✔ Input Validation
+✔ Secure Passwords
+✔ Env Variables
+✔ CORS Restriction

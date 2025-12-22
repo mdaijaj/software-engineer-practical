@@ -13,21 +13,17 @@ function createTaxCalculator(state, taxRate) {
 
 // Creating tax calculators for different states
 const californiaTaxCalculator = createTaxCalculator('California', 0.0725);  // 7.25% tax rate
-const texasTaxCalculator = createTaxCalculator('Texas', 0.0625);            // 6.25% tax rate
 const newYorkTaxCalculator = createTaxCalculator('New York', 0.08875);      // 8.875% tax rate
 
 // Calculating taxes for an amount in different states
 const amount = 100;  // Example amount
 
 const californiaTax = californiaTaxCalculator(amount);  
-const texasTax = texasTaxCalculator(amount);
 const newYorkTax = newYorkTaxCalculator(amount);
 
 // Output results
 console.log(`Tax in California for $${amount}: $${californiaTax.toFixed(2)}`);
-console.log(`Tax in Texas for $${amount}: $${texasTax.toFixed(2)}`);
 console.log(`Tax in New York for $${amount}: $${newYorkTax.toFixed(2)}`);
-
 
 
 
@@ -71,7 +67,8 @@ inviteEmployee1("Hello", "How are you?"); // Hello John Rodson, How are you?
 inviteEmployee2("Hello", "How are you?"); // Hello Jimmy Baily, How are you?
 
 
-// 13. What is the currying function
+
+// 3. What is the currying function
 // Currying is the process of taking a function with multiple arguments and turning it into a sequence of functions 
 // each with only a single argument
 const multiArgFunction = (a, b, c) =>  a+b+c  
@@ -152,11 +149,11 @@ var shallowCopy = { ...original } ;   //spread operator (…)
 shallowCopy.address.city = "mumbai" ;
 // console.log(original.address.city);      // mumbai
 // console.log(shallowCopy.address.city);   // mumbai
-
 // so this is effected original obj when we use nested object not shallow copy then we use deep copy
+
 let deepCopy = JSON.parse(JSON.stringify(original));  // deep copy
 deepCopy.address.city = mumbai;
-// console.log(original.address.city);      // pune
+// console.log(original.address.city)basic;      // pune
 // console.log(deepCopy.address.city);   // mumbai 
 
 
@@ -183,6 +180,7 @@ let copyobject = _.cloneDeep(original2)
 copyobject.address.city="noida"
 // console.log(original2);      // Pune
 // console.log(copyobject);   // noida
+
 
 
 // 5. scope example
@@ -245,11 +243,9 @@ const firstOrder = () => console.log("I am a first order function!");
 function operation(operator, x, y) {
   return operator(x, y);
 }
-
 function add(x, y) {
   return x + y;
 }
-
 function multiply(x, y) {
   return x * y;
 }
@@ -334,7 +330,6 @@ function doTask3() {
 
 
 
-
 //12. using promise:-
 function doTask1() {
   return new Promise((resolve) => {
@@ -372,7 +367,7 @@ function doTask3() {
 // runTasks();
 
 
-// 1. basic promise
+// 13. basic promise
 const myPromise = new Promise((resolve, reject) => {
   let success = true; // Change to false to test rejection
   console.log("Promise is in Pending state...");
@@ -476,7 +471,7 @@ Promise.any([promise1, promise2, promise3])
 
 
 //////////////////////////////////////////////////////////////////////////
-//array method:-
+// 14.array method:-
 // toString()
 
 let bikes=["r15", "apache", "yamaha", "honda", "bajaj", "tvs"]
@@ -505,7 +500,7 @@ let scooty=["jupitor", "honda", "hero"]
 
 
 
-//13 Memoization
+//15 Memoization
 // Memoization is the optimization tachnique that can we used to reduce 
 //time-consuming calculation by saving previous input to something called cache and returning the result from it.
 
@@ -546,7 +541,7 @@ console.timeEnd();
 
 
 
-//14 What is a pure function
+//16 What is a pure function
 // A Pure function is a function where the return value is only determined by its arguments without any side effects. i.e, 
 // If you call a function with the same arguments 'n' number of times and 'n' number of places in the application then it will always return the same value.
 //pure function
@@ -558,7 +553,8 @@ function add(a, b) {
 // console.log(add(2, 3)); // 5
 
 
-//15 Impure function
+
+//17 Impure function
 let counter = 0;
 function increment() {
     counter += 1;
@@ -575,7 +571,8 @@ function increment() {
 // Easy to read and debug	                Difficult to read and debug because they are affected by extenal code
 
 
-//16 map vs forEach:-
+
+//18 map vs forEach:-
 // Purpose: It creates a new array by applying a function to each element of the original array.
 // Return Value: It returns the new array.
 // const arr = [1, 2, 3];
@@ -588,6 +585,8 @@ const arr = [1, 2, 3];
 console.log(arr.forEach(curr => curr * curr)); // Output: undefined
 
 
+
+//19 freeze vs seal:-
 let person = {
   name: 'John',
   age: 30
@@ -600,9 +599,8 @@ console.log(person.name);  // Output: 'Jane'
 person.gender = 'male';  // This is not allowed (adding new property)
 console.log(person.gender);  // Output: undefined
 
-delete person.age;  // This is not allowed (deleting property)
+delete person;  // This is not allowed (deleting property) need to define property
 console.log(person.age);  // Output: 30
-
 
 // object.freeze:-
 // New properties cannot be added.
@@ -625,7 +623,7 @@ delete person.age;  // This is not allowed (deleting property)
 console.log(person.age);  // Output: 30
 //
 
-//16 prototype:-
+//20 prototype:-
 // javascript has a special properties called prototype that is either null or refrences other object.
 // in Javascript, every function and object has property named prototype by default;
 // Constructor function for creating Person objects
@@ -699,7 +697,7 @@ while(flag){
 }
 
 
-//17 spread vs rest
+// 21 spread vs rest
 // 1. Spread Operator (...)
 // The spread operator is used to expand an iterable (array, object, string) into individual elements.
 
@@ -735,7 +733,7 @@ userInfo("John", 30, "Reading", "Gaming", "Traveling");
 // Output: Name: John, Age: 30, Hobbies: Reading, Gaming, Traveling
 
 
-// 1. Microtasks
+// 22. Microtasks vs macrotasks in JavaScript
 // Microtasks are executed immediately after the current execution context and before any macrotasks.
 // Microtasks include:
 // Promises (.then(), .catch(), .finally())

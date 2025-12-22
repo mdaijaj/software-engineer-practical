@@ -52,8 +52,7 @@ class Auth{
 
 class Student extends Auth{
     result(marks: number){
-        if(marks>= 
-             40){
+        if(marks>= 40){
             return "Pass"
         }else{ 
             return "Failed"

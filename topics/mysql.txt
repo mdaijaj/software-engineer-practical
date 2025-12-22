@@ -1,3 +1,28 @@
+what is normalisatioin?
+all join right left full join inner join self CARTESIAN join CROSS JOIN
+what is mysql props and const
+what is Mongodb props and const
+second highest salary?
+db connection flow?
+what is orm why we use?
+what is migration
+mysql vs nosql?
+mysql vs sql?
+when we use groupby and having query?
+what is index how to create index with example in both
+Vertical Scaling and Horizontal Scaling?
+what is transection?
+raw query any type practical?
+
+what is aggregate pipeling with example
+what is replica?
+waht is Sharding?
+14 What are the mongoose middlewares?  pre or post in schema that is call middlewares
+virtual properties?
+Embedded documents
+what is Projection?
+
+
 Vertical Scaling vs Horizontal Scaling (With Examples)
 Scaling is the process of increasing system capacity to handle more traffic or workload. There are two main types of scaling:
 
@@ -48,6 +73,9 @@ Each server stores part of the data (e.g., users A-M on one server, N-Z on anoth
 
 Difference between WHERE and HAVING Clause in SQL
 Both WHERE and HAVING clauses are used to filter data in SQL, but they serve different purposes and operate at different stages of query processing:
+Used for
+Filtering individual rows 
+Filtering groups
 
 WHERE Clause
 Purpose: Filters rows before any grouping or aggregation is performed.

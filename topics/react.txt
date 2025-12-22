@@ -36,6 +36,36 @@
 // // how can we change the local server port
 // // ● How to optimize React js app
 // // ● What is difference between React js and Angular js
+reactjs: 25 top
+what is reactjs fearture 
+reactjs vs anguler why use reactjs for fronted
+life cycle method both useeffect
+state vs props
+useMemo() vs use callback()
+virtual dom real dom?
+what is jsx
+axios vs fetch?
+What is hooks? all
+what is reduce, useContext how it works?
+what is redux
+How to update state in redux?
+How do we pass props from child to parent in react
+useState vs useContext?
+What is Bebel?
+Stateful vs stateless class funtion
+lazyLoad of components
+Prop drilling in react
+Thunk in redux
+// ● How can you improve performance of your react app?
+// ● Event Bubbling?
+// What is the use of preventDefault method?  stop redirect page or reload
+// What is the use of stopPropagation method?
+// ● What are interceptors in React?  ?
+
+class function component
+What is useRef ?
+practical knowledge problem solve question
+top 10 question problem1
 
 
 // // doubt
@@ -422,6 +452,7 @@ state varible use manage state or updating state
 
 jsx:-
 its all html in component inside html in js used thats called jsx(html js ka mukut)
+by using jsx, you can write html structure in the same file that contain javascript code
 
 
 conditional rendering:-
@@ -496,6 +527,8 @@ virtual dom is a light-wight in memoray represent of actual dom.
 it is use improve performance
 virtual dom is replica of original dom
 and modification any particular things
+when the state of an object changes, virtual dom changes only that object in the real dom instead of 
+updating all the objects
 
 
 shadow dom :=

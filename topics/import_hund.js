@@ -124,14 +124,14 @@ let z=2
  
 
 
-// // let data= "size";
-// // const bird={
-// //     size: "small"
-// // }
-// // console.log(bird[data])    //small  we can use only variable  []
-// // console.log(bird["size"])  //small
-// // console.log(bird.size)      //small
-// // console.log(bird.data)  //undefine no access data  variable ko obj. ke sath access nhi kar sakte  only obj ke inside hi karte hai
+// let data= "size";
+// const bird={
+//     size: "small"
+// }
+// console.log(bird[data])    //small  we can use only variable  []
+// console.log(bird["size"])  //small
+// console.log(bird.size)      //small
+// console.log(bird.data)  //undefine no access data  variable ko obj. ke sath access nhi kar sakte  only obj ke inside hi karte hai
 
 
 // //57
@@ -151,7 +151,7 @@ let z=2
 // function fruit(){
 //     console.log("woofs")
 // }
-// fruit.name="banana"  //no effect because obj ki property me kuch data define kar rahe hai.
+// fruit.name="banana"  //no effect because obj ki property me kuch data define kar rahe hai but fruit is a function.
 // // fruit()
 
 
@@ -165,9 +165,10 @@ let z=2
 // // console.log(typeof typeof (1))    //string bc type of 1 number and its written in english so string
 
 
-// // console.log(!!null)  //condtion first true and final false
-// // console.log(!!"")   //condtion first true and final false
-// // console.log(!!1) //true
+// console.log(!!null)  //condtion first false and final false
+// console.log(!!"")   //condtion first false and final false
+// console.log(!!" ")   //condtion first true and final true
+// console.log(!!1) //true
 
 
 // console.log([..."adilkhan"])   // same using split()  earch char in arr
@@ -293,7 +294,7 @@ console.log(result)
 // let a=10;
 // let b=12
 // console.log(a || b)  // 10  or condition first value
-// console.log(a && b)  // 12 if all true value then last value and if 
+// console.log(a && b)  // 12 if all true value then last value
 
 
 // let a=10;
@@ -311,12 +312,6 @@ console.log(0.1 + 0.2 === 0.3)  //false  //not equal
 
 
 
-<<<<<<< HEAD
-// Expression	Result	Why
-console.log([1,2,3] + [4,5,6])	//"1,2,34,5,6"	Arrays converted to strings & concatenated
-[1,2] + 5	//"1,25"	Array becomes "1,2"
-5 + [1,2]   //	"51,2"	Number converted to string
-=======
 //If you want asynchronous behavior inside the loop, you need to use await with a promise or some asynchronous operation.
 async function abc() {
     for (let i = 0; i < 10; i++) {
@@ -325,7 +320,6 @@ async function abc() {
         console.log(i);
     }
 }
->>>>>>> e57275584672098438483c1c4c75e15e90c10ab8
 
 abc();
 

@@ -176,4 +176,10 @@ const sumOftwoNumber= (arr, target)=>{
 
 let arr=[1,2,3,4,5,6];
 let target=10;
-console.log(sumOftwoNumber(arr, target))
+// console.log(sumOftwoNumber(arr, target))
+
+
+const fs = require('fs');
+
+const data = fs.readFileSync('node1.txt', 'utf8');
+console.log("data", data);

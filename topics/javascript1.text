@@ -35,6 +35,29 @@ What is a polyfill
 What are the differences between cookie, local storage and session storage
 session base authenticaton and cookie base authenticaton
 31. What is the 'Strict' mode in JavaScript and how can it be enabled
+javascript:- 25 top
+what is js fearture  
+advantage of JavaScript
+ecma script es6 with class 14 example (arrow vs regular function)
+high order function 
+pure inpure function
+first class function first order function
+hosting   What is the Temporal Dead Zone
+curry
+clourser
+array method function  slice vs splice  array method map, foreach, filter, reduce
+call bind apply
+What is IIFE(Immediately Invoked Function Expression)
+What is scope in javascript
+undefined vs null vs NaN  undeclared
+What is the difference between Shallow and Deep copy
+== and === operators
+hoisting
+What is an anonymous function
+What is memoization?
+What is the use of setTimeout and setInterval clearTimeout method and clearInterval 
+
+
 
 // es6
 // 1. Arrow Functions

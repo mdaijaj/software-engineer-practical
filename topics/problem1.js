@@ -7,15 +7,9 @@ function bubbleSort(array) {
       //each loop sorted last item so -i big value sorted send on last item
       if (array[j] > array[j + 1]) {
         //swaping value
-<<<<<<< HEAD
-        let temp = array[j]; //big value store temp
-        array[j] = array[j + 1];
-        array[j + 1] = temp;
-=======
         let temp=array[j];  //big value store temp
         array[j]= array[j+1];
         array[j+1]= temp 
->>>>>>> e57275584672098438483c1c4c75e15e90c10ab8
       }
     }
   }
@@ -73,17 +67,10 @@ function SecondMax(arr2) {
     console.log("second_max", second_max);
   }
 }
-let arr2 = [7, 8, 9, 4, 25, 56, 78, 71, 12, 70];
+// let arr2 = [7, 8, 9, 4, 25, 56, 78, 71, 12, 70];
 //  SecondMax(arr2)
 
 //3 duplicate remove value
-<<<<<<< HEAD
-function removeDuplicates(arrOfNum) {
-  const set = new Set(arrOfNum);
-  // console.log("set", [...set])
-}
-// removeDuplicates(arr2).
-=======
   function removeDuplicates(arrOfNum) {
       const set = new Set(arrOfNum); 
       // console.log("set", [...set])
@@ -91,7 +78,6 @@ function removeDuplicates(arrOfNum) {
   // removeDuplicates(arr2).
 
 
->>>>>>> e57275584672098438483c1c4c75e15e90c10ab8
 
 // const arr = [1,2,3,4,4,1,2, 4];
 // const b=[];
@@ -102,7 +88,7 @@ for (let i = 0; i < arr.length; i++) {
 }
 console.log("removed duplicate array value", b);
 
-// cons t input = [1, 2, 3, 3, 4, 5,2, 6,3,6,1];
+// cons t input = [1, 2, 3, 3, 4, 5,2, 6,3,6,1];  //without using predefined function
 // function removeDuplicate(arr) {
 //     const tempArr = [];
 //     const obj = {};
@@ -127,11 +113,8 @@ let mainarr = [
   { name: "aijaj", email: "aijaj535@gmail.com", city: "delhi" },
   { name: "aijaj", email: "aijaj535@gmail.com", city: "delhi" },
 ];
-let uniqueArr = mainarr.filter(
-  (obj, index, self) =>
-    index ===
-    self.findIndex(
-      (item) =>
+let uniqueArr = mainarr.filter((obj, index, self) =>
+  index === self.findIndex((item) =>
         item.name === obj.name &&
         item.email === obj.email &&
         item.city === obj.city
@@ -265,6 +248,16 @@ console.log("checked", checked);
 // console.log(areAnagrams("listen", "silent")); // true
 
 //8 factorial number recursion using without loop   total= 5*4*3*2*1
+
+function factorial(n) {
+  let result = 1;
+  for (let i = 1; i <= n; i++) {
+    result *= i;
+  }
+  return result;
+}
+
+console.log(factorial(5)); // 120
 let total = 1;
 function factorial(number) {
   total *= number;
@@ -396,9 +389,9 @@ function binaryNumber(nums) {
   }
   return ans;
 }
-let result = 15;
+// let result = 15;
 binaryNumber(result);
-let num = 10;
+// let num = 10;
 for (var i = 0; i < num; i++) {
   console.log(binaryNumber(i));
 }
@@ -500,7 +493,7 @@ Pairsum_target(arr, target);
 // console.log(result)
 
 let arr2 = [1, 2, 3, [4, 5, 6], [7, 8, [9, 10, 11], 12], [13, 14, 15]];
-let result = [];
+// let result = [];
 
 function flattenArray(arr) {
   for (let i = 0; i < arr.length; i++) {
@@ -512,10 +505,6 @@ function flattenArray(arr) {
   }
   return result;
 }
-
-<<<<<<< HEAD
-console.log(flattenArray(arr2));
-=======
 console.log(flattenArray(arr2))  
 
 
@@ -579,15 +568,17 @@ console.log(flattenObject(obj2)); // Output: { "a": 1, "b.c": [2, 3, 4] }
 
 
 // Show zero at last 
-let arr1 = [2,0,1,2,0,2,1,0]
-let nonZeroIndex = 0;
-for(let i=0;i<arr1.length;i++){
-  if(arr1[i]!==0){
-    [arr1[nonZeroIndex],arr1[i]] = [arr1[i],arr1[nonZeroIndex]];
-    nonZeroIndex++
+let arr = [2, 0, 1, 2, 0, 2, 1, 0];
+let index = 0;
+for (let i = 0; i < arr.length; i++) {
+  if (arr[i] !== 0) {
+    arr[index++] = arr[i];
   }
 }
-console.log(arr1)// Another Efficient Way with Two Pointers (in-place):
+while (index < arr.length) {
+  arr[index++] = 0;
+}
+console.log(arr);
 
 // show zeroes in beginning
 // if(arr1[i]==0)
@@ -603,4 +594,3 @@ console.log(arr1)// Another Efficient Way with Two Pointers (in-place):
 // const actualArray = modifyArr.concat(newArr)
 // console.log(actualArray)
 // output - [2,1,2,2,1,0,0,0]
->>>>>>> e57275584672098438483c1c4c75e15e90c10ab8

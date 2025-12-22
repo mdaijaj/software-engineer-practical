@@ -288,3 +288,7 @@ problem
 docker desktop download
 docker hub is like github repo
 collections of images as collection of projects
+
+
+docker kubernetes default port 2181
+kafka default port 9092
