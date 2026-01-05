@@ -109,3 +109,289 @@ s3 bucket pricing
 data transfer uploading ka charge nhi lagta but downloading ka charge lagta hai
 there will be charge of storage
 
+
+interview question:- 30 interview foundation
+2️⃣ What are the main AWS service categories?
+Compute (EC2, Lambda)
+Storage (S3, EBS)
+Database (RDS, DynamoDB)
+Networking (VPC, Route 53)
+Security (IAM, KMS)
+Monitoring (CloudWatch)
+
+What is EC2?
+EC2 is a virtual server in the cloud.
+
+What is S3?
+S3 is an object storage service.
+
+Difference between S3 and EBS?
+S3	                EBS
+Object storage	Block storage
+Unlimited size	Attached to EC2
+Used for files	Used for OS, 
+
+What is IAM?
+IAM manages users, roles, and permissions.
+
+IAM User vs Role?
+User: Human access (login)
+Role: Service-to-service access
+
+What is RDS?
+Managed relational database service.
+Run MySQL/PostgreSQL for your backend without managing backups.
+
+
+RDS vs DynamoDB?
+RDS	DynamoDB
+SQL	NoSQL
+Fixed schema	Flexible
+Joins	No joins
+
+
+What is DynamoDB?
+Fully managed NoSQL key-value database.
+Store session data or user activity logs.
+
+
+What is Auto Scaling?
+Automatically increases or decreases EC2 instances.
+Example
+Scale your app during high traffic automatically.
+
+
+What is Elastic Beanstalk?
+Platform-as-a-Service for app deployment.
+Example:
+Deploy Node.js app without managing EC2 directly.
+
+What is Lambda?
+Serverless compute service.
+Example:
+Resize images automatically when uploaded to S3.
+
+EC2 vs Lambda?
+EC2	Lambda
+Server management	No server
+Long-running	Short tasks
+Manual scaling	Auto scaling
+
+What is CloudWatch?
+Monitoring and logging service.
+Example:
+Track CPU usage and app logs.
+
+What is CloudFront?
+Content Delivery Network (CDN).
+Example:
+Serve React build files faster globally.
+
+What is an AMI?
+Template to launch EC2 instances.
+
+What is EBS?
+Persistent disk storage for EC2.
+
+What is Snapshot?
+Backup of EBS volume.
+
+What is MFA?
+Multi-Factor Authentication for security.
+
+What is SQS?
+Message queue service.
+Example
+Process background jobs like email sending.
+
+SQS	            SNS
+Queue	        Pub/Sub
+One consumer	Multiple subscribers
+
+What is API Gateway?
+Creates REST APIs for Lambda.
+
+What is Docker in AWS?
+Used with ECS, EKS, or EC2.
+
+What is Elastic IP?
+Static public IP for EC2.
+
+What is Blue-Green Deployment?
+Zero-downtime deployment strategy.
+
+What is Canary Deployment?
+Release to small % of users first.
+
+How to secure S3?
+Private bucket
+IAM policy
+Bucket policy
+Encryption
+
+What is Public vs Private Subnet?
+Public → Internet access
+Private → No direct internet
+
+What is Region?
+Geographical location.
+
+How do you deploy a Node.js app on AWS?
+EC2 + Nginx + PM2
+OR Elastic Beanstalk
+OR Docker + ECS
+OR Lambda + API Gateway
+
+
+AWS Interview Q&A (3–5 Years Experience)
+
+How do you design a highly available system in AWS?
+Multi-AZ deployment
+Auto Scaling Group
+Load Balancer
+RDS Multi-AZ
+Health checks
+
+Difference between ALB and NLB?
+ALB	NLB
+Layer 7	Layer 4
+HTTP/HTTPS	TCP/UDP
+Path-based routing	Ultra low latency
+
+
+How do you secure an EC2 instance?
+Use IAM Role instead of access keys
+Security Groups (least privilege)
+Disable root login
+Use private subnet
+Patch OS regularly
+
+How do you secure RDS?
+Private subnet
+Security Group only allows app servers
+Enable encryption
+Enable backups
+Use Secrets Manager
+
+When to use DynamoDB instead of RDS?
+High throughput
+Flexible schema
+Low latency
+No joins required
+
+How do you handle secrets in AWS?
+AWS Secrets Manager
+Parameter Store
+IAM Role-based access
+
+How do you reduce AWS cost?
+Use Auto Scaling
+Reserved Instances / Savings Plans
+S3 lifecycle rules
+Spot Instance
+Right-size EC2
+
+How do you monitor applications in AWS?
+CloudWatch metrics
+CloudWatch Logs
+Alarms
+X-Ray (for tracing)
+
+
+How do you deploy without downtime?
+Blue-Green deployment
+Rolling deployment
+Canary release
+
+How do you expose private EC2 to internet securely?
+ALB in public subnet
+EC2 in private subnet
+
+Explain IAM Policy types
+Identity-based
+Resource-based
+Inline vs Managed
+
+How does Auto Scaling work?
+Scaling policies
+Health checks
+Launch templates
+
+How do you backup data in AWS?
+RDS automated backups
+EBS snapshots
+S3 versioning
+AWS Backup
+
+How do you manage logs centrally?
+CloudWatch Logs
+Centralized S3 bucket
+OpenSearch
+
+What is EventBridge?
+Event-driven service for automation.
+
+How do you design a serverless architecture?
+API Gateway
+Lambda
+DynamoDB
+S3
+CloudWatch
+
+Lambda cold start?
+Delay when Lambda runs first time.
+Mitigation:
+Provisioned concurrency
+Smaller package
+
+How do you handle file uploads securely?
+Pre-signed S3 URLs
+Private buckets
+
+How do you manage environment configs?
+Parameter Store
+Secrets Manager
+Env variables
+
+Difference between ECS and Elastic Beanstalk?
+ECS	            Beanstalk
+Container-based	App-based
+More control	Less control
+
+How do you handle high traffic?
+CloudFront
+Auto Scaling
+Caching (Redis)
+
+How do you restrict S3 access?
+Block public access
+Bucket policy
+IAM role
+
+How do you debug a failing EC2 instance?
+Check CloudWatch logs
+System status checks
+SSH logs
+
+How do you handle async processing?
+SQS
+Lambda
+EventBridge
+
+What is CloudTrail?
+Tracks API activity.
+
+What is Blue-Green vs Canary?
+Blue-Green	Canary
+Full switch	Gradual release
+
+How do you deploy Docker apps?
+ECS
+EKS
+EC2
+
+Most common AWS production issues?
+Misconfigured security groups
+IAM permission errors
+High cost due to no scaling
+No monitoring
