@@ -468,9 +468,9 @@ function Pairsum_target(arr, target) {
   }
   return 0;
 }
-let arr = [7, 8, 4, 2, 5, 9];
+let arr4 = [7, 8, 4, 2, 5, 9];
 let target = 6;
-Pairsum_target(arr, target);
+Pairsum_target(arr4, target);
 
 //19 intersection element from two array
 // function intersection(arr1, arr2) {

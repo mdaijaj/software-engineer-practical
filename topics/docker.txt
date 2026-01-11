@@ -1,294 +1,132 @@
+docker container: 
+its single bundle or unit along with all dipendency in single unit pack.
+app + dependency add things
+we can share a unit any oher device
 
-virtual machine
-server 10$ per month
-server within server
+property:-
+    1. portable:- we can share images
+    2. lightweight:- it has very less it is simple we can easly create, delete
 
-docker container
-image blue print
+docker image and container is same relation as class and object.
+all the resourse use container not images
 
-docker image
-docker image use docker container
+docker run -it ubantu   (pull image it means intractive)
 
-vmwhere 
-window virtual machine
+docker image:  
 
-container
+docker hub:-
+we can also create own images or custom images create and public docker hub like github repository
 
-example
-gmail 
-email send
+command
+docker run image_name  (image run and automatic random container name created )
+docker run -it image_name working directory
+when we exit automatic exit and stop container
 
+check all container
+docker ps -a   all container
+docker ps   running container
+docker start containerid or name
+docker stop
 
-/////////////////////////////////
+docker run -d image name  (-d means "detach mode" we can run in backgrond)
 
+docker network:-
+intract two port without port mapping 
+docker network ls
+docker network create networkName
 
-docker is a container its a common seprate all file packages project infomation
-which we can use other machine use easily we did not install all things or version.
+docker compose
+docker compose is a tool for defining and running multiple container applications.
+we can define yaml file where we can define multiple container services
 
+command
+docker compose -f fileName.yaml up -d 
+docker compose -f fileName.yaml down -d
 
-images:- its is template of project.
-    not update only create or read
-    all tools is availble
+dockerizing our app
+there is dockerfile where is mention all service instruction.
 
-container:- its a instance of images.
-    container is a process
-    container is a isolate process
-    container is work independence not effect what version you have
-    
+docker volumes:-
+if container stop or restart then all data will be reset or empty so on that case we use docker volumes for save data.
+voulues are persistence data stores for containers.
 
-docker hub || docker desktop all tools availble
-for download image 
-    git pull tool name
+name volume
+anonymous valumes
+blind mount
 
+name and anonymous manage by docker hi manage karta hai 
+but blind mount host machine ka os manage karta hai
 
-base image and parent image
+docker volume prune:-
+when docker container delete and anonyms volume is persist then using prune we delete these volumes automatic delete kar dete hai
 
-parent image:-
-    we build images of project.
-base image:-
-    allready maid like programing laguage node react angular python this is base image which is allready build images
 
 
-practical demo:-
-create image
-create container
-action click run button port assigned || manual or random port 0
-app running server
 
 
-create docker image:-
-docker build -t basic-app .
+interview question:-
+🔹 What is Docker?
+Docker is a containerization platform that packages an application with its code, dependencies, and environment into a container.
 
-you can delete unUsed image;
 
-if use then delete first container then delete image
+Why Docker?
+Before Docker:
+    Environment issues
+    Dependency conflicts
+    Hard deployments
+With Docker:
+    Same environment everywhere
+    Fast startup
+    Lightweight compared to VM
 
-command:-
-docker image rm basic-app 
-docker image rm basic-app -f for using image
-
-
-container delete
-docker container rm basic-app
-
-
-manage version in images:-
-
-delete all container and images command:-
-docker system prune -a
-refresh page
-
-
-run docker update file
-docker run --name basic-container -p 5500:5500 --rm -v absultePath file path :/app basic-app
-
-
-
-
-
-1. mkdir DockerFiles inside touch DockerFile
-
-2. instruction in DockerFile:
-#getting base image ubuntu 
-FROM ubuntu
-
-MAINTAINER aijaj khan<automation.aijaj535@gmail.com>
-
-FROM apt-get update
-
-CMD ["echo", "Hello World!", "from my first docker image"]
-
-3. exits
-
-4.command in ubuntu docker build or images:-
-# docker build . (same directory)
-docker build -t myimage1:1.0 .
-
-5. check docker images
-docker images
-
-docker run myimage1 or imageId
-
-
-
-what is problem why we use docker?
-same environment use another laptop envirment after 3 years replication enviroment some are package work only window when we setup in mac or ubuntu 
-then not possible to work this mac or ubuntu
-multiple environment ko replication is very difficult
-so docker solve this problem?
-
-
-container
-jitni bhi enviroment hota hai hum kisi bhi os me use kar sakte hai 
-its litght waight share and multiple repla
-
-
-docker desktop its like docker-UI
-
-deamon its whole work of docker like container create images create all activities work using this tool.
-
-
-command:-
-docker run -it ubuntu   (intractive mode) 
-unable to find container so its auto installing container.
-
-docker container ls (all container list)
-docker start or stop containerName
-
-docker exec dockerName bash (in local)
-
-i want to attach local to server directory docker server
-docker exec -it dockerName bash
-
-docker run -it imageName
-docker exec containerName command
-
-docker images or docker image ls
-
-docker run -it node  (it open repl shell)
-
-
-hub.com its like github
-
-images:-
-image ko run karne ke liye container ki jarurut pardti hai
-image like a os behaviour
-single image work different container
-data is a isolated 
-
-
-port mapping:- exposed
-docker run -it -p 1025:1025 mailhog
-mapping port to 6000:9000  (docker is working 9000 port but we are port mapping on 6000 port example.  	
-
-you can pass environment variable like that:-
-docker run -it -p 1025:1025 -e key=value -e key=value mailhog
-mapping port to 6000:9000  (docker is working 9000 port but we are port mapping on 6000 port example.  	
-
-make a dockerFile
-
-create custom image in local command:-
-docker build -t imageName . (. is path and install automatic)
-
-docker run -it -p 8000:8000   youtube-nodejs(imagename)
-
-docker hub.io 
-docker push container or images in hub.io 
-
-
-docker composed:-
-multiple container ko use kar sakte hai
-docker-compose.yml file
-docker compose up (composing all container or images make or linux command ahead use sudo window no need);
-docker compose down (remove all container or images)
-docker compose up -d (working on background )
-cntl+c to stop container or images
-
-
-
-
-
-docker details:-
-docker desktop download and docker cli
-docker intall CMD
-docker --version ||  docker -v
-docker run -it ubuntu(image_name)  //default install container if not install or exits
-docker exec containerName command
-
-
-container:- its like a machine
-image:- its like a operating system(op) which work on container. 
-
-docker start docker_name
-docker stop dockerName
-docker images:- show all images
-docker run -it node  //install nodejs image
-docker exec <container_name> <command>
-docker container ls  //show all containers
-docker is replication of envirment variable
-
-multiple containers different type postgres,node, mongodb,redis,mailhog
-we have to exec single container we got problem
-
-solution:-
-docker compose se multiple container create, setup, destroy
-docker compose up:- all container installing
-docker compose down:- all container removed
-docker compose up -d:-  run on background
-
-
-
-piyoush garg docker:-
 problem:-
-envirment setup to other system  munual its hacktic to all users so when we setup all these things
-same envirment  multiple user setup very difficult so thats why solved this problem
+    install each dependcy
+    version issue if not same version
+    if cli command work specefic version and other device not working sometime
+
+solution
+    any divice work
+
+Docker vs Virtual machine?
+| Feature      | Docker             | VM      |
+| ------------ | ------------------ | ------- |
+| Startup time | Seconds            | Minutes |
+| Size         | MBs                | GBs     |
+| Performance  | Near native        | Slower  |
+| OS           | Shares host kernel | Full OS |
 
 
-docker deamon:-
-    its a tool which all work operation like image create, image pull
-docker desktop:-
-    its docker status check on desktop
-
-hub.com
-there is all github for all containers
-docker container ls -a (using a show all container list which is not active)
+When to Use Docker?
+✔ Microservices
+✔ CI/CD pipelines
+✔ Local dev consistency
+✔ Cloud deployments
 
 
-docker exec -it container_name bash (for attach specific container)
+☸️ Kubernetes (K8s)
+🔹 What is Kubernetes?
+Kubernetes is a container orchestration platform that deploys, scales, manages, and heals Docker containers automatically.
+    👉 Docker runs containers.
+    👉 Kubernetes manages containers at scale.
+
+🔹 Why Kubernetes?
+Problems Docker alone can’t solve:
+Auto-scaling
+Self-healing
+Load balancing
+Zero-downtime deployment
+Kubernetes solves all of these.
+
+🔹 Kubernetes Architecture
+Master Node
+ ├─ API Server
+ ├─ Scheduler
+ ├─ Controller Manager
+ └─ etcd
+
+Worker Node
+ ├─ Pod
+ ├─ Container
+ └─ kubelet
 
 
-docker images
-docker images ls
-docker run -it node
-
-
-docker run -it -p 6000: 9000 image_name  (port mapping image container port to local port)
-if port not mapping not working any port.
-
-docker run -it -p 6000: 9000 -e key : value -e key : value image_name   (envirment variable mapping)
-
-
-
-
-
-
-basic nodejs app
-
-docker build -t (tags)  nodejs_demo .  (custom images)
-
-docker run -it -p 8000:8000 image_name
-docker exec -it imageId bash
-docker run -it -e port =4000 -p 4000: 4000 image_name (port mapping assigned)
-
-
-hub.docker.com (make free account)
-image push on docker like github
-
-docker compose up  (here is all multpple containers)
-docker compose down (remove all containers.)
-docker compose up -d
-
- 
-
-
-
-
-//20 nov
-problem
-    lots of install munual dependency
-    install invidually each laptop big org
-    same env replication to production or other device
-
-    docker container single bundle
-    portable 
-    litght wieght
-    docker image 
-
-
-docker desktop download
-docker hub is like github repo
-collections of images as collection of projects
-
-
-docker kubernetes default port 2181
-kafka default port 9092

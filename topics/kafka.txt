@@ -1,2 +1,84 @@
 ops= operation per seconds
 through put:- kitne second me operation perform karte hai
+
+
+What is Kafka?
+Apache Kafka is a distributed event-streaming platform used to publish, store, process, and consume large volumes of data in real time.
+Kafka is used to send data from one system to many systems reliably, fast, and at scale.
+
+Why Kafka Exists (Problem It Solves)
+Traditional systems:
+Tight coupling between producer & consumer
+Hard to scale
+Data loss risk
+Slow for real-time systems
+Kafka solves this by acting as a durable, scalable message/event log.
+
+
+Core Kafka Components:-
+1️⃣ Producer
+Sends messages (events) to Kafka
+Example: Order service sends order_created event
+
+2️⃣ Topic
+Logical channel where messages are stored
+order-events
+payment-events
+
+3️⃣ Partition
+Each topic is split into partitions
+Enables parallelism & scalability
+Topic: order-events
+Partition 0
+Partition 1
+Partition 2
+
+
+✔ Ordering is guaranteed within a partition
+4️⃣ Broker
+
+Kafka server
+
+Stores partitions & serves data
+
+Kafka cluster = multiple brokers
+
+5️⃣ Consumer
+
+Reads messages from Kafka
+
+Example: Email service consumes order events
+
+6️⃣ Consumer Group
+
+Group of consumers working together
+
+Each partition is read by only one consumer in a group
+
+7️⃣ Offset
+
+Position of a message in a partition
+
+Kafka tracks which messages are consumed
+
+⚙️ How Kafka Works (Flow)
+Producer → Topic → Partition → Broker → Consumer
+
+
+1️⃣ Producer sends event
+2️⃣ Kafka stores it in a partition
+3️⃣ Event is persisted to disk
+4️⃣ Consumer reads it using offset
+
+
+Where have you used Kafka
+I have used Kafka in a microservices-based system for event-driven communication, 
+handling high-throughput asynchronous events like order processing, notifications, 
+and audit logging to decouple services and improve scalability.
+
+
+🔹 Kafka Benefits We Achieved
+Loose coupling between services
+High throughput (handled millions of events/day)
+Fault tolerance (event replay using offsets)
+Scalability (partition-based parallelism)

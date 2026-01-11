@@ -51,7 +51,7 @@ associate ip no charge
 
 static ip set:-
 associate ip from elastic ip
-when you are not using aws services then     not use elastic ip release else payment
+when you are not using aws services then     not use elastic ip release else it will be payment
 
 
 instance create
@@ -129,7 +129,8 @@ Difference between S3 and EBS?
 S3	                EBS
 Object storage	Block storage
 Unlimited size	Attached to EC2
-Used for files	Used for OS, 
+Used for files	Used for OS, p associate (no bill) or release ip (no bill) if ip generate not use (bill)
+
 
 What is IAM?
 IAM manages users, roles, and permissions.
@@ -211,8 +212,6 @@ One consumer	Multiple subscribers
 What is API Gateway?
 Creates REST APIs for Lambda.
 
-What is Docker in AWS?
-Used with ECS, EKS, or EC2.
 
 What is Elastic IP?
 Static public IP for EC2.
@@ -288,7 +287,6 @@ How do you reduce AWS cost?
 Use Auto Scaling
 Reserved Instances / Savings Plans
 S3 lifecycle rules
-Spot Instance
 Right-size EC2
 
 How do you monitor applications in AWS?
@@ -302,10 +300,6 @@ How do you deploy without downtime?
 Blue-Green deployment
 Rolling deployment
 Canary release
-
-How do you expose private EC2 to internet securely?
-ALB in public subnet
-EC2 in private subnet
 
 Explain IAM Policy types
 Identity-based
@@ -326,7 +320,7 @@ AWS Backup
 How do you manage logs centrally?
 CloudWatch Logs
 Centralized S3 bucket
-OpenSearch
+
 
 What is EventBridge?
 Event-driven service for automation.
@@ -381,10 +375,6 @@ EventBridge
 What is CloudTrail?
 Tracks API activity.
 
-What is Blue-Green vs Canary?
-Blue-Green	Canary
-Full switch	Gradual release
-
 How do you deploy Docker apps?
 ECS
 EKS
@@ -395,3 +385,38 @@ Misconfigured security groups
 IAM permission errors
 High cost due to no scaling
 No monitoring
+
+
+serverless:-
+only you have to write code no need to management server
+how much api heat then api hit per req charge 
+and after heat no call then it goes to sleep mode and first time call then it take some time because
+sleeping mode. 
+thats call per invocation.
+
+
+but ec2 per hour charge until machice is working then it will take charge.
+
+
+
+deployment in serverless:-
+login
+make yml file
+create users
+give access Attach policies directly
+administrator access
+user create successfully
+create access key (use in cli for access)
+you got access key and secrets key
+using access key and secrets key deploy serverless
+on terminal command-
+export AWS_ACCESS_KEY_ID=
+export AWS_SECRET_ACCESS_KEY=
+sls deploy | serverless deploy
+after deploy you get url
+now you can check aws lambda function you get function
+on first time it take all steps else only this command
+sls deploy | serverless deploy
+if you don't want to deploy any other function then remove from yml funcion and deploy again
+
+

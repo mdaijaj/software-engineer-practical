@@ -1,0 +1,173 @@
+what is rabbitmq
+rabbitmq vs kafka
+what is kafka
+maximum size of threads? 128 default 4 
+how nodejs handle cpu-intensive task?what is threadpool? and what is the maximum size of threadpool?
+diff between worker threads and child process?
+what is the diff between nodejs and js?
+what is node js && how it works
+how nodejs understand which code is synchronous and asynchrous?
+when does event loop comes in picture if node js async?
+what are the types of queues in event loop?
+when event loop execute micro and macro task?
+what the purpose of micro and macro task
+types of child process and how to it works and have use ?
+git vs github
+socket.io - working and some scenario based questions
+if there is multiple instances of servers then how you manages it for socket?
+🏗️ Monolithic vs Microservices Architecture
+what is horizantal scalling?
+how can do horizantal scalling in nodejs?
+what is ngnix? and  it working?
+how it works as load balancer?
+why we use redis
+which one is fast redis vs mongodb
+where do we use redis?
+why need to use store token in redis?
+what is engine of mongodb?how it handles query?
+how to identify slow query?
+why we use indexing in mongodb and how it works in depth?
+what is compund indexing? how does it works?
+if I have created index on userId and emailId but serching with only userId then which indexing should use here?
+why indexing is fast?
+what is maximum size of doument we can store in mongodb?
+how can we store data which size is more than maximum document limit in mongodb?
+what is ES-6?
+what is the diff between arrow function and normal function?
+what is promises?
+is js synchronous?
+what is the diff between promises and async await?
+Implement the redis cache to get the key using the regex.
+algolia:fashion:topwear={}
+algolia:fashion:bottomwear={}
+algolia:grocery:fruits={}
+Output: (algolia:fashion:*)
+Write a query by using the above 2 tables (Order & Customer), to get the total order amount of the customer in sorting order.
+Kafka
+Node js code optimization
+database optimization
+Docker and Kubernetes
+authentication and autherization how to implement it.
+how to debug the issue
+ 
+NodeJs
+Where have you used Kafka
+Rate limiting
+Explain in mongoldb
+Indexing
+Redis
+Slice vs Splice
+Why arrow function?
+Why let?
+ 
+Javascript:
+Problem - Didnt solve
+Closures - answered
+Hoisting - answered
+Problem 2 - didnt solve in less time complexity
+ 
+Node:
+Node architecture - answered
+Code Snippet  - answered
+Promises - didnt answer
+Prototypes - Didnt answer
+AWS S3 - used but not in depth knowledge
+ 
+Mongo:
+SQL vs NoSQL - answered
+Aggregation - answered
+Joins - didnt answer
+ 
+ 
+1. const arr = [1,2,4,5,5];
+figure a pair whose sum is 7; or any target sum
+if sum is 5 then 4 & 1 will be the pair;
+function checkSum(arr, target) find all the posible pairs
+2. Atomic design pattern
+3. Button component reusable based on type for theme
+4. SSR
+5. Animations & Transitions
+6. Pseudo classes
+7. SPA
+8. Router dom
+9. What'll happen if I run a react js file with around 60+ routes, how it'll act and what'll the process
+10. Redux flow
+11. Why react over vanilla js
+12. Why we write code in jsx
+13. Few questions were based on css
+14. In react when we map e list what should be the key prop, why prop.id over index id (L1 question)
+15. How to handle load on screen
+16. Caching
+ 
+1. We have a React/Next.js website and we get 1M requests — how do we manage load for this?
+2. What is a CDN?
+3. On a website, a user is facing an issue but it is not showing in your system — how do you solve this?
+4. How do you make a carousel using plain CSS?
+5. How do you create a custom library? Have you created one?
+6. What is caching in React.js?
+7 . How do you design a caching layer for a high-traffic React/Next.js app to reduce database load?
+ 
+ 
+ssr & csr
+all type of hooks
+why not to use context
+redux ? setup and how it works
+reconciliation
+diffing in react
+stages of react
+usememo & useCallback
+react.memo
+virtualDom
+Promises
+eventloop
+eventqueue
+shallow & deep object
+
+css
+create 2 circles one inside another and place all in center of screen
+create counter using hook
+while increasing & decresing effect should not be triggered
+priority of the given console logs
+jsx? and why
+ 
+for(var i = 1; i <= 3; i++){
+console.log(i)
+} how and why
+ 
+console.log(1)
+setTimeout(() => {console.log(3)})
+Promise.then((result) => {console.log(4)})
+console.log(2)
+ 
+reverse the string without using inbuilt methods
+ 
+for(const k in [10,20]){
+console.log(k)
+} how and why
+ 
+for(const k of [10,20]){
+console.log(k)
+} how and why
+ 
+console.log(0 || "A"); how and why
+console.log(0 ?? "A"); how and why
+ 
+how to format Date Time;
+ 
+const [count, setcount] = usestate(0);
+const obj = {a: 1)
+useEffect(() => {
+console.log("Effect ran");
+[obj]); This effect should not be triggered while clicking in jsx, prevent this !
+ 
+About your project experince and your role ?
+ 
+ 
+RBAC ?
+WEbPack ?
+Authantication and Authrization, is there any diff ??
+How login works ?
+where we store token ?
+what're the standard patterns that we follow for reactJs code?
+ 
+ 

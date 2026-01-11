@@ -11,7 +11,7 @@ on = (data recieved)  lister
 socket = (invidual socket id)
 io.on =(intire socket)
 
-socket.broadcast.emit("message")   except all message
+socket.broadcast.emit("msg", "Hello everyone");   send all client message  except self or sender
 socket.to ()   to trigger event for particular room 
 socket.join(groupName) 
 
@@ -107,3 +107,93 @@ io.on("connection", (socket)=>{   //new join connection
 
     })
 })
+
+
+
+interview question;-
+🔹 What is Socket.IO?
+Socket.IO is a real-time, bidirectional communication library built on top of:
+WebSocket
+HTTP long-polling (fallback)
+It enables instant communication between client ↔ server.
+
+
+How Socket.IO Works (Step-by-Step)
+1️⃣ Connection Handshake
+    Client connects using HTTP
+    Server responds with a session ID
+    Socket.IO upgrades to WebSocket
+    If WebSocket fails → fallback to polling
+
+2️⃣ Persistent Connection
+    Single TCP connection
+    No repeated HTTP requests
+    Low latency
+
+3️⃣ Event-Based Communication
+    Uses custom events
+    Both client & server can emit and listen
+    socket.emit("message", data);
+    socket.on("message", handler);
+
+4️⃣ Rooms & Namespaces
+    Rooms → group of sockets
+    Namespaces → multiple logical connections
+
+🏠 Rooms vs 🌐 Namespaces
+    Rooms
+    socket.join("room1");
+    io.to(socketId).emit("private", "Hello"); //send private message
+
+    📌 Use for:
+    Chat groups
+    Private rooms
+    Game lobbies
+    
+    Namespaces
+    const admin = io.of("/admin");
+
+    admin.on("connection", socket => {
+    socket.emit("msg", "Admin connected");
+    });
+
+    📌 Use for:
+    Admin vs user separation
+    Versioning APIs
+
+    
+
+1️⃣ How do you send a message to all users except sender?
+socket.broadcast.emit("msg", "Hello everyone");
+
+2️⃣ How to send a private message to one user?
+io.to(socketId).emit("private", "Hello");
+
+3️⃣ How to handle authentication in Socket.IO?
+io.use((socket, next) => {
+  const token = socket.handshake.auth.token;
+  if (token === "valid") next();
+  else next(new Error("Unauthorized"));
+});
+
+
+4️⃣ What happens if WebSocket fails?
+👉 Socket.IO automatically falls back to:
+    HTTP Long Polling
+No manual handling required.
+
+5️⃣ How to scale Socket.IO to multiple servers?
+
+👉 Use Redis Adapter
+const { createAdapter } = require("@socket.io/redis-adapter");
+
+Redis enables:
+Cross-server events
+Shared rooms
+
+6️⃣ Difference: io.emit vs socket.emit
+Method	Meaning
+socket.emit	To current client
+io.emit	To all clients
+socket.broadcast.emit	To all except sender
+

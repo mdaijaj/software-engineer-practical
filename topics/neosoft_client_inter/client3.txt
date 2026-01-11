@@ -1,0 +1,32 @@
+ here is interview question:-
+
+    What is Datatype in javascript?
+
+    What is interface in typescript?
+
+    What is default constructor?
+
+    What is inheritance?
+
+    What is encapsulation?
+
+    What is promise and type?
+
+    What is cluster?
+
+    What is event loop?
+
+    What is event loop phase?
+
+    What is libuv?
+
+    How javascript code execute?
+
+    Which language written libuv?
+
+
+Problem solved
+
+    Remove duplicate value without inbuild method
+
+    sorting without inbuild method

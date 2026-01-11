@@ -1,0 +1,42 @@
+topic:-
+what is rabitmq
+message broker
+install docker
+publishing and consuming
+message acknowledgement
+amqp mqtt protocole and 
+topic routing
+dlx dql
+exchange of queque
+queque durability
+scalalibility and load balancing
+priority queque
+full stack project
+
+
+notes:-
+what is rabitmq?
+rabitmq is message broker.
+what it work?
+product se data lena and consumer ko data dena
+
+
+exchange: exchange is a machenism he know that which queque have data filled or send
+exchange type:
+    direct 
+    topic
+    fanout
+    headers 
+queque type:
+    priority
+    lazy
+    delay   
+    overqueque
+
+binding key: exchange and queque is binding or connecting to each other.
+routing key: routing key is that it help to exchange which queque you have to filled or send data
+producer: which produce the data.
+consumer: which consuming the data
+
+
+

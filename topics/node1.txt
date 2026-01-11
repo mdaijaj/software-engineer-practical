@@ -6,7 +6,7 @@ event loop
 how to handle multile req if nodejs single thread?  how to handle multile user reqeust Handle
 What Is EventEmitter In NodeJs
 middleware
-synchonous vs asynchonous?
+synchonous vs asynchonous?b
 What are JWT?  What are disadvantages of using jwt based authentication?
 buffer example
 cookies session localstorage
@@ -113,7 +113,7 @@ messsage queque
 
 3 What are the core modules of Node.js?
 Node.js has a set of core modules that are part of the platform and come with the Node.js installation. These modules can be loaded into the program by using the require function.
-some of the important core modules in Node.js.
+some of the important core modules in Node.js.Microservices
 1. http      
 const http = require('http');
 const server = http.createServer((req, res) => {
@@ -304,6 +304,10 @@ There are lots of ways to solve the issue of callback hells:
 7 What Is EventEmitter In NodeJs?
 Events module in Node.js allows us to create and handle custom events. The Event module contains “EventEmitter” class 
 which can be used to raise and handle custom events.
+Core Node.js module
+Allows:
+  emit() → trigger an event
+  on() → listen for an event
 
 const EventEmitter = require('events');
 // Create a new instance of EventEmitter
@@ -316,6 +320,8 @@ eventEmitter.on('greet', (name) => {
 
 // Emit the 'greet' event and pass a parameter to the listener
 eventEmitter.emit('greet', 'Alice');
+
+
 
 
 
@@ -463,11 +469,13 @@ console.log("End");
 
 
 14. What is the difference between spawn and fork methods in Node.js?
-The spawn() function is used to create a new process and launch it using the command line. What it does is that it creates a node module on the processor. Node.js invokes this method when the child processes return data.
+The spawn() function is used to create a new process and launch it using the command line. 
+What it does is that it creates a node module on the processor. Node.js invokes this method when the child processes return data.
 
 The following is the syntax for the spawn() method:
 child_process.spawn(command[, args][, options])
-Coming to the fork() method, it can be considered as an instance of the already existing spawn() method. Spawning ensures that there is more than one active worker node to handle tasks at any given point in time.
+Coming to the fork() method, it can be considered as an instance of the already existing spawn() method. 
+Spawning ensures that there is more than one active worker node to handle tasks at any given point in time.
 
 The following is the syntax for the fork() method:
 child_process.fork(modulePath[, args][, options])
@@ -556,7 +564,6 @@ Successful responses (200 – 299)
 Redirection messages (300 – 399)
 Client error responses (400 – 499)
 Server error responses (500 – 599)
-
 
 different engine in nodejs
 chrome v8
@@ -665,11 +672,7 @@ Thread Pool (libuv)	Manages file system, database, and network tasks.
 Cluster Mode	Runs multiple Node.js instances to utilize multi-core CPUs.
 
 
-
 JS is a single threaded, behaviour is sync.
-How we can make it asynchronous via promises, callback, timers function.
-DOM, Event Loop in javascript
-
 
 
 how to secure api in nodejs?
@@ -755,10 +758,205 @@ app.use((err, req, res, next) => {
 final Production Security Checklist
 ✔ HTTPS
 ✔ Helmet
-✔ JWT Auth
-✔ Role Authorization
+✔ JWT Authentication
+✔ Role Authorization rbac
 ✔ Rate Limiting
 ✔ Input Validation
 ✔ Secure Passwords
 ✔ Env Variables
 ✔ CORS Restriction
+
+
+How Many Phases of the Event Loop?
+1.Timers Phase
+┌─────────────┐
+│ Timers      │ → setTimeout, setInterval
+├─────────────┤
+│ Pending     │ → deferred system callbacks
+├─────────────┤
+│ Idle/Prepare│ → internal use
+├─────────────┤
+│ Poll        │ → I/O callbacks (fs, net, http)
+├─────────────┤
+│ Check       │ → setImmediate
+├─────────────┤
+│ Close       │ → socket.on("close")
+└─────────────┘
+
+1️⃣ Timers Phase
+setTimeout
+setInterval
+
+setTimeout(() => {
+  console.log("Timers phase");
+}, 0);
+
+2️⃣ Pending Callbacks Phase
+Some system-level callbacks 
+TCP errors
+(Not commonly used directly)
+
+3️⃣ Idle, Prepare Phase
+Internal Node.js operations
+Not accessible
+
+4️⃣ Poll Phase (🔥 Most Important)
+Handles:
+I/O callbacks (fs, http, db)
+
+Decides whether to:
+wait for I/O
+move to check phase
+
+const fs = require("fs");
+fs.readFile(__filename, () => {
+  console.log("Poll phase (fs)");
+});
+
+5️⃣ Check Phase
+setImmediate
+setImmediate(() => {
+  console.log("Check phase");
+});
+📌 setImmediate always runs after poll phase
+
+6️⃣ Close Callbacks Phase
+socket.on("close")
+server.close()
+
+const net = require("net");
+const server = net.createServer();
+server.listen(3000);
+server.close(() => {
+  console.log("Close phase");
+});
+
+⚡ Microtasks (IMPORTANT – Run Between Phases)
+These run after every phase
+
+process.nextTick() (highest priority)
+Promise.then()
+
+process.nextTick(() => console.log("nextTick"));
+Promise.resolve().then(() => console.log("promise"));
+
+
+
+diff between worker threads and child process?
+Worker Threads → multiple threads inside the same process
+Child Processes → multiple separate Node.js processes
+
+
+What are Micro & Macro Tasks?
+🔹 Microtasks (Higher Priority)
+Executed as soon as possible
+Includes:
+  process.nextTick() (Node.js only – highest priority)
+  Promise.then / catch / finally
+  queueMicrotask()
+
+🔹 Macrotasks
+Executed in event loop phases
+Includes:
+  setTimeout, setInterval → Timers phase
+  setImmediate → Check phase
+  I/O callbacks (fs, HTTP) → Poll phase
+  Close callbacks → Close phase
+
+
+What is a Child Process?
+A child process is a separate Node.js or system process created by a parent process to:
+  Run tasks in parallel
+  Execute CPU-heavy or blocking work
+  Run system commands
+  Achieve fault isolation
+Each child process has:
+  Its own memory
+  Its own V8 instance
+  Its own event loop
+
+🧠 Types of Child Processes in Node.js
+
+
+Node js code optimization
+1️⃣ Don’t Block the Event Loop (MOST IMPORTANT)
+2️⃣ Always Use Async / Non-Blocking APIs
+  ✅ Non-blocking
+    await fs.promises.readFile("file.txt");
+
+3️⃣ Use Promise.all() for Parallel Tasks
+
+❌ Sequential (slow)
+const a = await api1();
+const b = await api2();
+
+✅ Parallel (fast)
+const [a, b] = await Promise.all([api1(), api2()]);
+✔ Reduces total response time
+
+4️⃣ Avoid Unnecessary await
+return await service();
+✅
+return service();
+
+5️⃣ Use Proper Error Handling
+❌
+try { await fn(); } catch {}
+✅
+try {
+  await fn();
+} catch (err) {
+  logger.error(err);
+}
+
+✔ Prevents silent failures
+6️⃣ Memory Optimization (Prevent Memory Leaks)
+Global variables
+Uncleared timers
+Large arrays in memory
+setInterval(() => {}, 1000); // never cleared
+
+✅ Fix
+const id = setInterval(() => {}, 1000);
+clearInterval(id);
+
+7️⃣ Use Streaming for Large Data
+❌ Loads entire file in memory
+fs.readFile("big.log", cb);
+
+✅ Stream
+fs.createReadStream("big.log").pipe(res);
+✔ Saves memory
+
+8️⃣ Efficient Loops & Data Structures
+❌ O(n²)
+arr.includes(x);
+
+✅ O(1)
+const set = new Set(arr);
+set.has(x);
+
+9️⃣ Use Caching (Redis / In-Memory)
+const cached = await redis.get(key);
+if (cached) return JSON.parse(cached);
+
+// fetch from DB
+await redis.setEx(key, 60, JSON.stringify(data));
+
+✔ Reduces latency
+✔ Saves DB calls
+
+🔟 Use Cluster Mode (Multi-Core)
+const cluster = require("cluster");
+const os = require("os");
+if (cluster.isMaster) {
+  for (let i = 0; i < os.cpus().length; i++) {
+    cluster.fork();
+  }
+}
+
+
+How to Handle Millions of Client Requests
+horizantal scalling
+
+

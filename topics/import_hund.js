@@ -89,9 +89,9 @@
 
 
 
-let x=1;
-let y=1
-let z=2
+let x = 1;
+let y = 1
+let z = 2
 // console.log("arthematic", x === y === --z)   //boolean and number   //false
 // console.log("arthematic", x === y == --z)   //boolean and number   //false
 // Then, true === --z is evaluated, which results in false because true (a boolean) is not strictly equal to 1 (a number).
@@ -121,7 +121,7 @@ let z=2
 // console.log(typeof("aijajkhan"))  //string
 // console.log(+true)    //  1 // when + string or boolean ke aage lagane par convert into number
 // console.log(typeof(+true)) // number 
- 
+
 
 
 // let data= "size";
@@ -250,12 +250,12 @@ let z=2
 // .then(() => {
 //     console.log("1")
 // })
- 
+
 // queueMicrotask(() => console.log("2"))   //micro task
 // setTimeout(() => {      //macro task stack
 //     console.log("3")
 // }, 0);
- 
+
 // console.log("4")
 // new Promise(() => console.log("5"));   //micro task
 // (async () => console.log("6"))()       //micro task
@@ -284,8 +284,8 @@ let z=2
 
 
 //filter not return falsy value but map return all data
-let arr=[-1,0,1,2,3,4,5, undefined, null, "", " ", "aijaj"]
-let result=arr.filter((item)=> item)
+let arr = [-1, 0, 1, 2, 3, 4, 5, undefined, null, "", " ", "aijaj"]
+let result = arr.filter((item) => item)
 console.log(result)
 
 
@@ -325,6 +325,10 @@ abc();
 
 // Explanation of the output of the following code snippet:
 Promise.resolve(1)  // Creates a resolved promise with value 1
-.then(() => 2)      // The .then() callback ignores the previous value 1 and returns 2
-.then(10)           // expects a function, but here we pass the number 10 so ignored 10 value keep 2 value
-.then(x => console.log(x)); //So this line is function and keep value 2 and log 2.
+    .then(() => 2)      // The .then() callback ignores the previous value 1 and returns 2
+    .then(10)           // expects a function, but here we pass the number 10 so ignored 10 value keep 2 value
+    .then(x => console.log(x)); //So this line is function and keep value 2 and log 2.
+
+
+console.log(0 || "A"); //A  //or operator first true value return
+console.log(0 ?? "A"); //0 first false value return

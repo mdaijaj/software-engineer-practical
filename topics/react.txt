@@ -1,41 +1,42 @@
-// // ● What is hooks?
-// // ● What is virtual DOM shadow  how does it differ from real DOM?
-// // ● How do you manage state in React?
-// // ● What is JSX? 
-// // ● What is Bebel?
-// // ● What is useState?
-// // ● What is useMemo?
-// // ● What is useRef ?
-// // ● What is useContext?
-// // ● What is useEffect?
-// // ● What is useDispatch?
-// // ● How to update state in redux?
-// // ● How to update state using useState?
-// // ● What are component lifecycle methods?
-// // ● How do we pass props from child to parent in react   
-// // ● How can we stop re-rendering in react?  //using useMemo
-// // ● Stateful vs stateless class funtion
-// // ● lazyLoad of components
-// // ● Prop drilling in react
-// // ● Difference in axios and fetch?
-// // ● What are interceptors in React?  ?
-// // ● What are middlewares in react?
-// // ● What is difference in pure component an higher order components?
-// // ● What is difference in memo(), useMemo() and usecallback()
-// // ● How can you improve performance of your react app?
-// // ● Event Bubbling?
-// // ● What is useeffect cleanup
-// // ● What is Redux?
-// // What is the use of preventDefault method?  stop redirect page or reload
+● What is hooks?
+● What is virtual DOM shadow  how does it differ from real DOM?
+● How do you manage state in React?
+● What is JSX? 
+● What is Bebel?
+● What is useState?
+● What is useMemo?
+● What is useRef ?
+● What is useContext?
+● What is useEffect?
+● What is useDispatch?
+● How to update state in redux?
+● How to update state using useState?
+● What are component lifecycle methods?
+● How do we pass props from child to parent in react   
+● How can we stop re-rendering in react?  //using useMemo
+● Stateful vs stateless class funtion
+● lazyLoad of components
+● Prop drilling in react
+● Difference in axios and fetch?
+● What are interceptors in React?  ?
+● What are middlewares in react?
+● What is difference in pure component an higher order components?
+● What is difference in memo(), useMemo() and usecallback()
+● How can you improve performance of your react app?
+● Event Bubbling?
+● What is useeffect cleanup
+● What is Redux?
+// What is the use of preventDefault method?  stop redirect page or reload
 // // What is the use of stopPropagation method?
-// // ● Explain data flow in Redux
-// // ● What is Redux-Thunk
+● Explain data flow in Redux
+● What is Redux-Thunk
 // // What is fragment in React js
-// // ● What is react router in React js
-// // ● What is the default localhost server port in react js.
+● What is react router in React js
+● What is the default localhost server port in react js.
 // // how can we change the local server port
-// // ● How to optimize React js app
-// // ● What is difference between React js and Angular js
+● How to optimize React js app
+● What is difference between React js and Angular js
+
 reactjs: 25 top
 what is reactjs fearture 
 reactjs vs anguler why use reactjs for fronted
@@ -61,15 +62,13 @@ Thunk in redux
 // What is the use of preventDefault method?  stop redirect page or reload
 // What is the use of stopPropagation method?
 // ● What are interceptors in React?  ?
-
 class function component
-What is useRef ?
 practical knowledge problem solve question
 top 10 question problem1
 
 
-// // doubt
-// useState, useEffect, useContext, useReducer, useRef, useCallback, useMemo, useLayoutEffect useDispatch
+// doubt
+// useState, useEffect, useContext, useReducer, useCallback, useMemo, useLayoutEffect useDispatch
 // // ● How to update state in redux?
 // // ● What are middlewares in react?
 // // ● What is difference in memo(), useMemo() and usecallback()
@@ -238,13 +237,8 @@ export default App;
 
 
 7 hooks:-
-<<<<<<< HEAD
-useState:  Manages state. 
-useEffect: Manages side effects life cycle method
-=======
 useState:  state Manages . 
 useEffect: Manages side effects
->>>>>>> e57275584672098438483c1c4c75e15e90c10ab8
 useMemo: Memoizes values for performance optimization
 useCallback: Memoized the functions.
 useRef: Accesses DOM elements or persists values 
@@ -291,7 +285,6 @@ function store in cache same useMemo funcionality in funcion
 memoize the function
 code optimization handle performance manage stop loop or rerendor 
 optimization component reredering
-refrential equality of function
 application well performance 
 stop unnessessary or unwantage funcion invoke 
 
@@ -299,11 +292,10 @@ stop unnessessary or unwantage funcion invoke
 useMemo():-
 1 well application performance from cache
 2 result ko cache me store kar raha hai next time wo caches se utha lega
-3 unwantage function call not use event call so use memokj
-  memoize the function value
-  code optimization handle
-  optimization component reredering
-  refrential equality of function
+3 unwantage function call not use event call so use usemomo
+4 memoize the function value
+5 code optimization handle
+6 optimization component reredering
 
 
 useContext:-
@@ -323,10 +315,8 @@ useReducer:-
 useRef:- when click then highlight color
   rerender do'nt lost state object 
   access dom property or funcion
-  rerender component stop unwantage reredering or stop reredering
-  style color focus value etc handle using hooks
-  it like a useState only and its preserve the value. No rerender
-  use ref change property
+  stop reredering component
+  its preserve the value. No rerender component
   form validation, colors, focus while use only emergency
 
 function CustomTextInput(props) {
@@ -469,7 +459,7 @@ const TodoDisplay = () => {
       <label htmlFor="change">
         <input
           type="checkbox"
-          id="change"
+          id="change"createStore
           onChange={() => setIsPreview(!isPreview)}
         />
         Change
@@ -509,7 +499,7 @@ reuse multiple component
 webpack:-
 when we create setup react proeject it automatic install webpack and bebel it is a format bundal a files that is called webpack. 
 sari files ko ek bunle ke form me rakhti hai
-when we proeject setu p npx create react app application all files bundle using webpack
+when we proeject setup npx create react app application all files bundle using webpack
 
 
 bebel
@@ -598,12 +588,14 @@ state can not be predictable.
 
 fetch vs axios:-
 fetch:-
+fetch is a built-in browser API used to make HTTP requests.
 json.stringfy()
 fetch me two parameter(url, option)
 after response convert to json.stringfy()
 body: me json.stringfy()  data pass hota hai
 
 axios:-
+axios is a third-party JavaScript library for making HTTP requests.
 only one parameter(option)
 data: normal object;
 response status.code we can error handle click easily.
@@ -785,3 +777,146 @@ const SearchComponent = () => {
 };
 
 export default SearchComponent;
+
+
+🔹 What is CSR (Client-Side Rendering)?
+  The browser downloads a minimal HTML file
+  JavaScript runs in the browser
+  UI is rendered on the client
+
+Flow (CSR)
+Request → HTML (empty div)
+        → JS bundle loads
+        → JS calls API
+        → Browser renders UI
+
+✅ Pros of CSR
+✔ Fast navigation after first load
+✔ Smooth SPA experience
+✔ Reduced server load
+✔ Good for dashboards, admin panels
+
+❌ Cons of CSR
+ Slower first page load
+ Poor SEO (without extra setup)
+ JS-heavy apps impact performance
+
+🔹 What is SSR (Server-Side Rendering)?
+Server renders HTML with data
+Browser receives fully populated HTML
+JS hydrates the page
+
+Flow (SSR)
+Request → Server fetches data
+        → Server renders HTML
+        → Browser shows content
+        → JS hydrates page
+
+Example (Next.js – SSR)
+export async function getServerSideProps() {
+  const data = await fetch("api/data");
+  return { props: { data } };
+}
+
+✅ Pros of SSR
+✔ Faster first content paint
+✔ SEO friendly
+✔ Better performance on low-end devices
+✔ Social media previews work well
+
+❌ Cons of SSR
+ Higher server load
+ Slower page transitions
+ More complex setup
+
+📌 When to Use What?
+Use CSR when:
+  Admin dashboards
+  Authenticated apps
+  Internal tools
+
+Use SSR when:
+  Blogs
+  E-commerce
+  Marketing websites
+  SEO-critical apps
+
+
+What is React Router DOM?
+React Router DOM is a client-side routing library for React that allows you to create Single Page Applications 
+(SPA) with multiple routes/pages without page reloads.
+
+
+How to Handle Load on Screen?
+Handling load on screen means managing UI behavior while data, components, or resources are loading, 
+so the user gets feedback instead of a blank screen
+1️⃣ Loading Spinner / Loader (Most Common)
+  if (loading) return <Loader />;
+
+2️⃣ Skeleton Screens (Better UX)
+Shows placeholder UI instead of a spinner.
+  {loading ? <SkeletonCard /> : <ProductList />}
+
+3️⃣ Lazy Loading Components (Code Splitting)
+Load components only when needed.
+  const Dashboard = React.lazy(() => import("./Dashboard"));
+  <Suspense fallback={<Loader />}>
+    <Dashboard />
+  </Suspense>
+
+4️⃣ Pagination / Infinite Scroll
+Avoid loading huge data at once.
+  GET /api/products?page=1&limit=20
+
+5️⃣ Debouncing / Throttling API Calls
+Avoid unnecessary calls (search inputs).
+  debounce(fetchResults, 300);
+
+6️⃣ Caching (Client Side)
+Cache API responses.
+  React Query
+  Redux Toolkit Query
+  SWR
+
+7️⃣ Virtualization (Large Lists)
+Render only visible items.
+
+8️⃣ Error & Retry Handling
+Always handle API failure.
+  if (error) return <ErrorMessage />;
+
+What is a CDN (Content Delivery Network)?
+A CDN is a network of geographically distributed servers that deliver content to users from the nearest server, 
+instead of from a single origin server.
+📌 Goal: Reduce latency, improve performance,Scalability,Availability and handle high traffic
+
+How a CDN Works (Step-by-Step)
+User → Nearest CDN Edge Server → Response
+            ↓ (if not cached)
+         Origin Server
+
+
+What is Reconciliation?
+Reconciliation is the process by which React updates the DOM efficiently when a component’s state or props change.
+  Instead of updating the entire DOM, React:
+  Compares the previous Virtual DOM with the new Virtual DOM
+  Calculates the minimum number of changes
+  Updates only what changed in the real DOM
+
+How Reconciliation Works (Step-by-Step)
+State / Props change
+        ↓
+New Virtual DOM created
+        ↓
+Diffing Algorithm compares old vs new VDOM
+        ↓
+Find minimal changes
+        ↓
+Update Real DOM
+
+
+What is Diffing?
+Diffing is the algorithm React uses during reconciliation to compare the previous Virtual DOM tree with 
+the new Virtual DOM tree and determine what has changed.
+👉 Diffing helps React update the real DOM efficiently with minimum operations.
+

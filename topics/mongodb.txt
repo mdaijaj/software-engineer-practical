@@ -131,7 +131,7 @@ db.employees.aggregate([
   { $limit: 1 }                     // Get the second highest salary
 ]);
 
-const highestSalary = await collection.findOne({}, { sort: { salary: -1 }, projection: { salary: 1, _id: 0 } });
+const highestSalary = await collection.findOne({}, { sort: { salary: -1 }, { salary: 1, _id: 0 } });
 const secondHighestSalary = await collection.find({ salary: { $lt: highestSalary } })
   .sort({ salary: -1 })
   .limit(1)
@@ -247,12 +247,30 @@ db.collection_name.find({}, key: 1)
 {_id: 87455478897, title: "how are you"},
 
 only display the title 
-db.collection_name.find({}, title: 1, _id: 0)
+db.employees.find({},{title:1, _id: 0});
+
 
 show all document only key title not others
 {title: "ksisis"},
 {title: "rahul"},
 {title: "how are you"},
+
+
+db.employees.insertMany([
+  {_id: 1, name: 'Clark', dept: 'Sales' },
+  {_id: 2, name: 'Dave', dept: 'Accounting' },
+  {_id: 3, name: 'Ava', dept: 'Sales' }
+]);
+
+db.employees.aggregate([
+  {
+    $project: {
+      name: 1,
+      _id: 0
+    }
+  }
+])
+
 
 
 
@@ -518,9 +536,23 @@ db.users.find({ age: { $gt: 25 } }, { name: 1, email: 1, _id: 0 });
 
 
 Query Optimization Technique in MongoDB
+Without Index (Collection Scan)
+db.users.find({ email: "a@test.com" })
+MongoDB scans every document
+Time complexity: O(n)
+
+Very slow for large collections
 ✅ 1. Use Indexing
   db.users.createIndex({ email: 1 });
 After indexing, the query avoids full collection scans.
+MongoDB directly jumps to matching documents
+Indexing is fast because it avoids scanning all records and uses optimized data structures (like B-Trees)
+Time complexity: O(log n)
+Index (B-Tree)
+  18 → docId1
+  25 → docId7
+  30 → docId3
+  40 → docId9
 
 ✅ 2. Use explain() to Analyze Queries
   db.users.find({ age: { $gt: 30 } }).explain("executionStats");
@@ -556,10 +588,45 @@ mongoose.connect("mongodb://localhost:27017/myDB", {
 });
 ✅ This speeds up multiple concurrent queries.
 
+7. Compound Index (Correct Order Matters)
+db.users.createIndex({ userId: 1, email: 1 });
+{ userId: 1, email: 1 }
+
+8. Caching (Redis)
+// Read-through cache
+const cached = await redis.get(key);
+if (cached) return JSON.parse(cached);
+// DB call
+await redis.setEx(key, 300, JSON.stringify(data));
+
+
+🔟 Caching (Redis)
+// Read-through cache
+const cached = await redis.get(key);
+if (cached) return JSON.parse(cached);
+// DB call
+
+1️⃣1️⃣ Sharding (Horizontal Scaling)
+MongoDB
+sh.shardCollection("db.users", { userId: "hashed" });
+✔ Large datasets
+✔ High traffic systems
+
+1️⃣2️⃣ Replication (Read Scaling + HA)
+Writes → Primary
+Reads → Replica
+✔ Fault tolerance
+✔ Faster reads
+
+1️⃣3️⃣ Avoid Over-Indexing
+❌ Too many indexes:
+  Slow writes
+  More memory
+✔ Balance read vs write workload
 
 
 MySQL vs MongoDB Query Optimization (Comparison)
-Optimization Technique	MySQL	MongoDB
+Optimization Technique	  MySQL	                 MongoDB
 Indexing	                ✅ (B-Tree Indexes)	  ✅ (B-Tree, Compound Indexes)
 Explain Query Execution	  ✅ (EXPLAIN)	          ✅ (explain())
 Limit Result Set	        ✅ (LIMIT)	            ✅ (limit() & skip())
@@ -611,6 +678,18 @@ example:-
   "profilePic": BinData(0, "base64_encoded_data")
 }
 
-
-
 multiple module 
+
+
+what is engine of mongodb?how it handles query?
+🔹 MongoDB Storage Engine
+
+
+What is Compound Indexing?
+Definition
+A compound index in MongoDB is an index that includes multiple fields in a single index, stored in a specific order.
+db.users.createIndex({ status: 1, createdAt: -1 })
+📌 This index is on two fields: status and createdAt
+
+
+

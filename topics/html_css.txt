@@ -86,3 +86,18 @@ html & css
 // blog
 // div
 // spam
+
+What is a Pseudo-Class?
+A pseudo-class is a keyword added to a selector that defines a special state of an element.
+It starts with a single colon (:)
+exam:-
+a:link
+a:visited
+a:hover
+a:active
+
+🆚 Pseudo-Class vs Pseudo-Element
+Pseudo-Class	  Pseudo-Element
+:hover	        ::before
+State-based	    Part of element
+Single :	      Double ::

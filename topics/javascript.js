@@ -1,15 +1,14 @@
 //1. clouser :-    
 // A closure is the combination of a function and the lexical environment within that function was declared. 
-//a function along with its laxical scope bundal together its call clouse 
+//a function along with its laxical scope bundal together its call clouser
 //a clouser give the access to the outer from inner function.
 
 // Function to create a tax calculator for a specific state using closure
 function createTaxCalculator(state, taxRate) {
-  return function(amount) {
-    console.log(`Calculating tax for ${state}...`);
+  return function (amount) {
     return amount * taxRate;
-  };  
-}   
+  };
+}
 
 // Creating tax calculators for different states
 const californiaTaxCalculator = createTaxCalculator('California', 0.0725);  // 7.25% tax rate
@@ -17,8 +16,7 @@ const newYorkTaxCalculator = createTaxCalculator('New York', 0.08875);      // 8
 
 // Calculating taxes for an amount in different states
 const amount = 100;  // Example amount
-
-const californiaTax = californiaTaxCalculator(amount);  
+const californiaTax = californiaTaxCalculator(amount);
 const newYorkTax = newYorkTaxCalculator(amount);
 
 // Output results
@@ -34,14 +32,14 @@ console.log(`Tax in New York for $${amount}: $${newYorkTax.toFixed(2)}`);
 // bind method use take variable function define;
 // call apply and bind method use access only once define other function property not repeating function code
 
-var student = { 
-  firstName: "John", 
-  lastName: "Rodson" ,
+var student = {
+  firstName: "John",
+  lastName: "Rodson",
   age: 25
 };
-var teacher = { 
-  firstName: "Jimmy", 
-  lastName: "Baily" ,
+var teacher = {
+  firstName: "Jimmy",
+  lastName: "Baily",
   age: 35
 };
 
@@ -71,7 +69,7 @@ inviteEmployee2("Hello", "How are you?"); // Hello Jimmy Baily, How are you?
 // 3. What is the currying function
 // Currying is the process of taking a function with multiple arguments and turning it into a sequence of functions 
 // each with only a single argument
-const multiArgFunction = (a, b, c) =>  a+b+c  
+const multiArgFunction = (a, b, c) => a + b + c
 console.log(multiArgFunction(1, 2, 3)); // 6
 
 
@@ -99,9 +97,9 @@ console.log(multiArgFunction(1, 2, 3)); // 6
 // when we copy of object it its copy of memeory location not value (call by refrence)
 // when we copy of variable then its copy of value  (call by value)
 
-let x= "rahul";
-let y=x;
-y="aman"
+let x = "rahul";
+let y = x;
+y = "aman"
 // console.log("x", x)  //rahul   //call b  y value
 // console.log("y", y)  //aman
 
@@ -110,17 +108,17 @@ y="aman"
 //   city: "New York"
 // }
 
-let copyObj= originalObj;   //call by refrence
-copyObj.city="benglore"
+let copyObj = originalObj;   //call by refrence
+copyObj.city = "benglore"
 // console.log("originalObj", originalObj) 
-// console.log("copyObj", copyObj) //updated object (copy of memeory ) //call by refrence
+// console.log("copyObj", copyObj) //updated object (copy of memeory location ) //call by refrence
 
 //so there is problem to object copy now going to solution we used shallow copy and deep copy
 
 //shallow copy
 // A shallow copy of an object is a copy of the object’s structure, but not the elements or value. 
 // This means that changes copy objects that will not affect the original object.
-let originalObj= {
+let originalObj = {
   city: "New York"
 }
 
@@ -129,10 +127,10 @@ let originalObj= {
 // console.log(originalObj.city); // New York: )
 // console.log(shallowCopy.city); // mumbai: )
 
-let originalObj2= {
+let originalObj2 = {
   city: "New York"
 }
-var shallowCopy = { ...originalObj2 } ;   // 2. using spread operator (…) 
+var shallowCopy = { ...originalObj2 };   // 2. using spread operator (…) 
 // shallowCopy.city = "jaipur" ;
 // console.log(originalObj2.city); // New York: )
 // console.log(shallowCopy.city); // jaipur: )
@@ -141,12 +139,12 @@ var shallowCopy = { ...originalObj2 } ;   // 2. using spread operator (…)
 let original = {
   name: "Alice",
   address: {
-      state: "Maharastra",
-      city: "Pune"
+    state: "Maharastra",
+    city: "Pune"
   }
 };
-var shallowCopy = { ...original } ;   //spread operator (…)    
-shallowCopy.address.city = "mumbai" ;
+var shallowCopy = { ...original };   //spread operator (…)    
+shallowCopy.address.city = "mumbai";
 // console.log(original.address.city);      // mumbai
 // console.log(shallowCopy.address.city);   // mumbai
 // so this is effected original obj when we use nested object not shallow copy then we use deep copy
@@ -157,27 +155,27 @@ deepCopy.address.city = mumbai;
 // console.log(deepCopy.address.city);   // mumbai 
 
 
-let  original2  = {
+let original2 = {
   name: "Alice",
   address: {
-      state: "Maharastra",
-      city: "Pune"  
+    state: "Maharastra",
+    city: "Pune"
   },
-  getData: function(){
+  getData: function () {
     return "api is calling!"
   }
 };
 
 
 let deepCopy = JSON.parse(JSON.stringify(original2));
-deepCopy.address.city="gurgaon"
+deepCopy.address.city = "gurgaon"
 // console.log(original2);      // object
 // console.log(deepCopy);   // vanish or not show getData function from obj.
 
 
 //so this is method or function not working deep copy of object so solution is we use lodash library solved this problem.
 let copyobject = _.cloneDeep(original2)
-copyobject.address.city="noida"
+copyobject.address.city = "noida"
 // console.log(original2);      // Pune
 // console.log(copyobject);   // noida
 
@@ -185,18 +183,18 @@ copyobject.address.city="noida"
 
 // 5. scope example
 // // let  block level
-let name="prince khan";   
-function getName(){  //let is block level scope 
-    console.log("name", name)   //error cannot access before initilize
-    var name="rahul khan"
+let name = "prince khan";
+function getName() {  //let is block level scope 
+  console.log("name", name)   //if let or const error cannot access before initilize if var then undefine
+  var name = "rahul khan"
 }
-getName() 
+getName()
 
 
 let a = 14;
 function getData(a) {
-    a = 20
-    // console.log(a) // 20
+  a = 20
+  // console.log(a) // 20
 }
 console.log(a)
 // getData(a) //14
@@ -212,7 +210,7 @@ console.log(a)
 const handler = () => console.log("This is a click handler function");
 // handler()
 
- //2// Assigning a function to a variable
+//2// Assigning a function to as a variable
 // const square = function(x) {
 //   return x * x;
 // };
@@ -264,15 +262,15 @@ console.log(resultMultiply);   // Output: 12
 // we can use single line synctax
 // not hoisting in let or const keyboards
 
-function add(a,b){
+function add(a, b) {
   console.log("arguments.............", arguments)  //work normal function as arguments
-  return a+b;
+  return a + b;
 }
 // add(7,5)
 
-const add=(a, b)=>{
+const add = (a, b) => {
   console.log("arguments.............", arguments)  //not get arguments
-  return a+b
+  return a + b
 };
 // add(7,5)
 
@@ -281,13 +279,13 @@ const add=(a, b)=>{
 // 10 callback
 // callback function is a function that takes a callback as an argument and invokes it in side this function its called callback fucntion.
 function fetchData(callback) {
-    setTimeout(()=>{
-        let data= "data fetching successfully!"  //4
-        callback(data);		
-    }, 3000)
+  setTimeout(() => {
+    let data = "data fetching successfully!"  //4
+    callback(data);
+  }, 3000)
 }
 
-function handleData (data) { 
+function handleData(data) {
   console.log("callback function: ", data);    //3
 }
 
@@ -373,24 +371,24 @@ const myPromise = new Promise((resolve, reject) => {
   console.log("Promise is in Pending state...");
 
   setTimeout(() => {
-      if (success) {
-          resolve("Promise Resolved!");
-      } else {
-          reject("Promise Rejected!");
-      }
+    if (success) {
+      resolve("Promise Resolved!");
+    } else {
+      reject("Promise Rejected!");
+    }
   }, 2000);
 });
 
 // Handling the Promise
 myPromise
   .then((result) => {
-      console.log("Fulfilled:", result);
+    console.log("Fulfilled:", result);
   })
   .catch((error) => {
-      console.log("Rejected:", error);
+    console.log("Rejected:", error);
   })
   .finally(() => {
-      console.log("Promise is Settled.");
+    console.log("Promise is Settled.");
   });
 
 
@@ -401,15 +399,15 @@ const firstPromiseData = new Promise((resolve, reject) => {
 });
 firstPromiseData
   .then((result) => {
-      console.log(result); // Output: 10
-      return result * 2;
+    console.log(result); // Output: 10
+    return result * 2;
   })
   .then((result) => {
-      console.log(result); // Output: 20
-      return result * 2;
+    console.log(result); // Output: 20
+    return result * 2;
   })
   .then((result) => {
-      console.log(result); // Output: 40
+    console.log(result); // Output: 40
   });
 
 
@@ -430,7 +428,7 @@ firstPromiseData
 // })
 
 
-// // 4. Promise.race (First Promise to Resolve or Reject as soon as return promise)
+// 4. Promise.race (First Promise to Resolve or Reject as soon as return promise)
 // const promise1 = new Promise((resolve) => setTimeout(resolve, 500, "one"));
 // const promise2 = new Promise((resolve) => setTimeout(resolve, 100, "two"));
 // const promise3 = new Promise((resolve, reject) => setTimeout(reject, 200, "error handling"));
@@ -462,11 +460,11 @@ const promise2 = new Promise((resolve) => setTimeout(resolve, 200, "Success"));
 const promise3 = new Promise((resolve) => setTimeout(resolve, 300, "Another Success"));
 
 Promise.any([promise1, promise2, promise3])
-.then((value) => {
+  .then((value) => {
     console.log(value); // Output: "Success" (first fulfilled promise)
-}).catch((error) => {
+  }).catch((error) => {
     console.error(error); // Will only run if all promises reject
-});
+  });
 
 
 
@@ -474,7 +472,7 @@ Promise.any([promise1, promise2, promise3])
 // 14.array method:-
 // toString()
 
-let bikes=["r15", "apache", "yamaha", "honda", "bajaj", "tvs"]
+let bikes = ["r15", "apache", "yamaha", "honda", "bajaj", "tvs"]
 // console.log(());bikes.toString  //r15,apache,yamaha,honda,bajaj,tvs
 // console.log(bikes.join(""));  //r15apacheyamahahondabajajtvs
 // console.log(bikes.join("-")); //r15-apache-yamaha-honda-bajaj-tvs
@@ -482,8 +480,8 @@ let bikes=["r15", "apache", "yamaha", "honda", "bajaj", "tvs"]
 
 
 // let cars=["ducati", "jaguar", "tvs", "swift"]
-let bike=["r15", "apache", "yamaha", "honda", "bajaj", "tvs"]
-let scooty=["jupitor", "honda", "hero"]
+let bike = ["r15", "apache", "yamaha", "honda", "bajaj", "tvs"]
+let scooty = ["jupitor", "honda", "hero"]
 
 // let allvehicals=cars.concat(bike, scooty)
 // console.log("allvehicals",allvehicals)  
@@ -504,34 +502,35 @@ let scooty=["jupitor", "honda", "hero"]
 // Memoization is the optimization tachnique that can we used to reduce 
 //time-consuming calculation by saving previous input to something called cache and returning the result from it.
 
-let sum=0;
-function calculate(n){
-  for (let i=0; i<=n; i++){
-    sum+=i
+let sum = 0;
+function calculate(n) {
+  for (let i = 0; i <= n; i++) {
+    sum += i
   }
   return sum;
 }
 
 
-const memoized=(fun)=>{
-  let cache={};
-  return function(...args){
-    let n= args[0]
-    if (n in cache){
+const memoized = (fun) => {
+  let cache = {};
+  return function (...args) {
+    bike
+    let n = args[0]
+    if (n in cache) {
       console.log("caching......")
-      return cache[n]; 
+      return cache[n];
     }
-    else{
+    else {
       console.log("calculation first time..")
-      let result= fun(n)
-      cache[n]= result;
+      let result = fun(n)
+      cache[n] = result;
       return cache
     }
   }
 }
 
 console.time();
-let ifficient= memoized(calculate)
+let ifficient = memoized(calculate)
 console.log(ifficient(5));  //first time function called   
 console.timeEnd();
 
@@ -557,8 +556,8 @@ function add(a, b) {
 //17 Impure function
 let counter = 0;
 function increment() {
-    counter += 1;
-    return counter;
+  counter += 1;
+  return counter;
 }
 // console.log(increment()); // 1
 // console.log(increment()); // 2
@@ -599,7 +598,7 @@ console.log(person.name);  // Output: 'Jane'
 person.gender = 'male';  // This is not allowed (adding new property)
 console.log(person.gender);  // Output: undefined
 
-delete person;  // This is not allowed (deleting property) need to define property
+// delete person;  // This is not allowed (deleting property) need to define property
 console.log(person.age);  // Output: 30
 
 // object.freeze:-
@@ -608,8 +607,8 @@ console.log(person.age);  // Output: 30
 // Existing properties cannot be modified (even if they are writable).
 
 let person = {
-    name: 'John',
-    age: 30
+  name: 'John',
+  age: 30
 };
 Object.freeze(person);
 
@@ -644,20 +643,20 @@ var person1 = new Person('John', 'Doe');
 var person2 = new Person('Jane', 'Smith');
 
 // Calling the method from the prototype on the instances
-    // this.firstName = firstName;
-    // this.lastName = lastName;
+// this.firstName = firstName;
+// this.lastName = lastName;
 
-  
-  // Adding a method to the Person constructor's prototype
-  Person.prototype.getFullName = function () {
-    return this.firstName + ' ' + this.lastName;
-  };
-  
-  // Creating instances of the Person object
-  var person1 = new Person('John', 'Doe');
-  var person2 = new Person('Jane', 'Smith');
-  
-  // Calling the method from the prototype on the instances
+
+// Adding a method to the Person constructor's prototype
+Person.prototype.getFullName = function () {
+  return this.firstName + ' ' + this.lastName;
+};
+
+// Creating instances of the Person object
+var person1 = new Person('John', 'Doe');
+var person2 = new Person('Jane', 'Smith');
+
+// Calling the method from the prototype on the instances
 //   console.log(person1.getFullName()); // Output: "John Doe"
 //   console.log(person2.getFullName()); // Output: "Jane Smith"
 
@@ -686,13 +685,13 @@ var person2 = new Person('Jane', 'Smith');
 // console.log("language", a.language)
 
 
-let flag=true
+let flag = true
 
-setTimeout(()=>{
+setTimeout(() => {
   console.log("aijaj")
-},  )
+},)
 
-while(flag){
+while (flag) {
   console.log("hello world")   //infinite print
 }
 
@@ -710,7 +709,7 @@ console.log(combinedArr); // Output: [1, 2, 3, 4, 5, 6]
 // Example 2: Adding/Overriding Properties in Objects
 const user = { name: "Alice", age: 25 };
 const updatedUser = { ...user, age: 26, city: "Delhi" };
-console.log(updatedUser); 
+console.log(updatedUser);
 // Output: { name: 'Alice', age: 26, city: 'Delhi' }
 
 
@@ -718,15 +717,15 @@ console.log(updatedUser);
 // The rest parameter collects multiple values into an array. It is mainly used in function arguments.
 
 // Example 1: Function with Rest Parameter
-const sum = (...numbers) => {
-    return numbers.reduce((acc, num) => acc + num, 0);
+const sum2 = (...numbers) => {
+  return numbers.reduce((acc, num) => acc + num, 0);
 };
-console.log(sum(1, 2, 3, 4)); // Output: 10
+console.log(sum2(1, 2, 3, 4)); // Output: 10
 // 👉 Gathers all function arguments into an array (numbers).
 
 // Example 2: Rest Parameters with Named Arguments
 const userInfo = (name, age, ...hobbies) => {
-    console.log(`Name: ${name}, Age: ${age}, Hobbies: ${hobbies}`);
+  console.log(`Name: ${name}, Age: ${age}, Hobbies: ${hobbies}`);
 };
 
 userInfo("John", 30, "Reading", "Gaming", "Traveling");
@@ -740,42 +739,48 @@ userInfo("John", 30, "Reading", "Gaming", "Traveling");
 // MutationObserver
 // queueMicrotask()
 
-example:-
-console.log("Script start");
+example: -
+  console.log("Script start");
 Promise.resolve().then(() => {
-    console.log("Microtask 1");
+  console.log("Microtask 1");
 });
 
 queueMicrotask(() => {
-    console.log("Microtask 2");
+  console.log("Microtask 2");
 });
 console.log("Script end");
 
-output:-
-// Script start
-// Script end
-// Microtask 1
-// Microtask 2
+output: -
+  // Script start
+  // Script end
+  // Microtask 1
+  // Microtask 2
 
 
 
-// 2. Macrotasks
-// Macrotasks (or simply Tasks) are scheduled by:
-setTimeout
+  // 2. Macrotasks
+  // Macrotasks (or simply Tasks) are scheduled by:
+  setTimeout
 setInterval
-setImmediate (Node.js)
-I/O operations
+setImmediate(Node.js)
+// I / O operations
 MessageChannel
-requestAnimationFrame (Browser)
+requestAnimationFrame(Browser)
 
-example:-
-console.log("Script start");
+example: -
+  console.log("Script start");
 setTimeout(() => {
-    console.log("Macrotask (setTimeout)");
+  console.log("Macrotask (setTimeout)");
 }, 0);
 console.log("Script end");
 
-output:-
+// output: -
 // Script start
 // Script end
 // Macrotask (setTimeout) 
+
+
+// Is JavaScript synchronous?
+// ✅ Short answer (Interview-ready)
+// JavaScript is synchronous and single-threaded by default, but it can handle asynchronous operations using the event loop.
+

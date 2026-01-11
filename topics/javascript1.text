@@ -503,3 +503,11 @@ console.log(bool);              // Output: true
 
 let str = String(100);          // Explicit coercion: number to string
 console.log(str);               // Output: '100'
+
+
+What is the Event Queue?
+The Event Queue is a data structure that stores callbacks and tasks waiting to be executed by the event loop after the call stack becomes empty.
+👉 It helps JavaScript handle asynchronous operations in a single-threaded environment.
+
+css
+create 2 circles one inside another and place all in center of screen

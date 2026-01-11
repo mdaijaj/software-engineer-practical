@@ -12,7 +12,7 @@ what is js fearture or advantage
 high order function 
 pure inpure function
 first class function first order function
-hosting   What is the Temporal Dead Zone
+hosting What is the Temporal Dead Zone
 curry
 clourser
 array method function  slice vs splice  array method map, foreach, filter, reduce
@@ -24,3 +24,5 @@ What is the difference between Shallow and Deep copy
 hoisting
 What is memoization?
 What is the use of setTimeout and setInterval clearTimeout method and clearInterval 
+
+

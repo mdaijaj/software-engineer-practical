@@ -1,0 +1,17 @@
+what is rabbitmq
+rabbitmq vs kafka
+what is kafka
+Thread Pool in Node.js (libuv)
+Promise. try cahtch finally()
+types of child process and how to it works and have use ?
+what is horizantal scalling?
+what is ngnix? and  it working?
+4️⃣ Pub/Sub (Real-Time Messaging)
+AWS S3 - used but not in depth knowledge
+Redux flow
+7 . How do you design a caching layer for a high-traffic React/Next.js app to reduce database load?
+
+throttling , debouncing, difference
+3. Regarding Projects
+
+given the question of finding a number in rotated shorted array, could code the basic solution, can't think of the optimized solution, unfamilier with the concept of binary search
