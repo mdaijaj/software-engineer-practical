@@ -1,0 +1,22 @@
+1 Let say you need to develop collaborative editor says 1000+ concurrent user may not work on same folder but must work on same file so how will you design the database completely.
+2 Now if two peoples are working on the same line then how will you designed it and manage it.
+3 How will you scale the 1000+ scaling user in database in the same scenario
+4 What type of rest API will be built here explain me in depth 
+5 Name as the same scenario we have to communicate with server how will you put down the updating with the server for 1000+ users
+6 What are observative tools and how you have used them explain 
+7 What do you mean by APM and what is CRDT used for 
+8 We have second scenario like you are having a conversation with ChatGPT now you send 1000+ messages not a time one by one so it start lagging which LLM modal will work here and how will you stop the lagging part  
+9 What is normalisation and denormalization state 
+10 Create a schema of models for collaborative environment for the chat modal as well as editor 
+11 How to final document will get updated in real-time and tell me whether it will over ride or not 
+12 What LLM modals have you worked on and what is LLM Modals
+13 Dry run the whole schema and explain me 
+14 Walk me through a secure application process.
+15 Let say your JWT token is stole so what damage is possible and how will you come up from that 
+16 How do you keep updated yourself with latest tool and dev
+17 Why we use nextjs 
+18 What is different between CURSOR AI and different AI which is in the market
+ 
+ 
+These are question which was asked by the interviewer 
+ 

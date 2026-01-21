@@ -25,13 +25,13 @@ console.log(`The HCF of ${gcd(num1, num2)}`); // Output: 14
 
 
 // 5.  //fibonacci serie
-function fibonaccieSerries(n){
-    let arr=[0,1]
-    for (var i=2; i<n; i++){
+function fibonaccieSerries(n) {
+    let arr = [0, 1]
+    for (var i = 2; i < n; i++) {
         // let current= arr[arr.length-1]
         // let previous=arr[arr.length-2]
         // current+= previous
-        let sum= arr[arr.length-1] + arr[arr.length-2]   // currentValue + previousValue of arr   //formulla fn= (fn-1) + (fn-2)
+        let sum = arr[arr.length - 1] + arr[arr.length - 2]   // currentValue + previousValue of arr   //formulla fn= (fn-1) + (fn-2)
         arr.push(sum)
     }
     console.log(arr)
@@ -40,32 +40,32 @@ fibonaccieSerries(10)
 
 
 // //fibonacci series using recursion
-function fibonaccieSerries(n, arr){
-    let sum= arr[arr.length-1] + arr[arr.length-2] 
+function fibonaccieSerries(n, arr) {
+    let sum = arr[arr.length - 1] + arr[arr.length - 2]
     arr.push(sum)
-    if(n<=3){
+    if (n <= 3) {
         console.log(arr)
         return arr;
     }
-    fibonaccieSerries(n-1, arr)
+    fibonaccieSerries(n - 1, arr)
 }
-let arr=[0,1]
+let arr = [0, 1]
 fibonaccieSerries(5, arr)
 
 
 //7. matrix Driver code
-let A = [   
-    [1, 1, 1, 1], 
-    [2, 2, 2, 2], 
-    [3, 3, 3, 3], 
-    [4, 4, 4, 4]        
-]; 
-let B = [   
-    [1, 1, 1, 1], 
-    [2, 2, 2, 2], 
-    [3, 3, 3, 3], 
+let A = [
+    [1, 1, 1, 1],
+    [2, 2, 2, 2],
+    [3, 3, 3, 3],
     [4, 4, 4, 4]
-]; 
+];
+let B = [
+    [1, 1, 1, 1],
+    [2, 2, 2, 2],
+    [3, 3, 3, 3],
+    [4, 4, 4, 4]
+];
 
 //     let NT = 4; 
 //     // This function adds A[][] and B[][], and stores 
@@ -147,30 +147,30 @@ var romanToInt = function (item) {
 
 
 function toRoman(num) {
-  const romanMap = [
-    { value: 1000, symbol: "M" },
-    { value: 900, symbol: "CM" },
-    { value: 500, symbol: "D" },
-    { value: 400, symbol: "CD" },
-    { value: 100, symbol: "C" },
-    { value: 90, symbol: "XC" },
-    { value: 50, symbol: "L" },
-    { value: 40, symbol: "XL" },
-    { value: 10, symbol: "X" },
-    { value: 9, symbol: "IX" },
-    { value: 5, symbol: "V" },
-    { value: 4, symbol: "IV" },
-    { value: 1, symbol: "I" }
-  ];
+    const romanMap = [
+        { value: 1000, symbol: "M" },
+        { value: 900, symbol: "CM" },
+        { value: 500, symbol: "D" },
+        { value: 400, symbol: "CD" },
+        { value: 100, symbol: "C" },
+        { value: 90, symbol: "XC" },
+        { value: 50, symbol: "L" },
+        { value: 40, symbol: "XL" },
+        { value: 10, symbol: "X" },
+        { value: 9, symbol: "IX" },
+        { value: 5, symbol: "V" },
+        { value: 4, symbol: "IV" },
+        { value: 1, symbol: "I" }
+    ];
 
-  let result = "";
-  for (let i = 0; i < romanMap.length; i++) {
-    while (num >= romanMap[i].value) {
-      result += romanMap[i].symbol;
-      num -= romanMap[i].value;
+    let result = "";
+    for (let i = 0; i < romanMap.length; i++) {
+        while (num >= romanMap[i].value) {
+            result += romanMap[i].symbol;
+            num -= romanMap[i].value;
+        }
     }
-  }
-  return result;
+    return result;
 }
 
 console.log(toRoman(1994)); // Output: MCMXCIV
@@ -179,19 +179,19 @@ console.log(toRoman(58));   // Output: LVIII
 
 // 9. happy number
 function isHappy(num) {
-  let seen = new Set();
+    let seen = new Set();
 
-  while (num !== 1 && !seen.has(num)) {
-    seen.add(num);
+    while (num !== 1 && !seen.has(num)) {
+        seen.add(num);
 
-    num = num
-      .toString()
-      .split("")
-      .map(n => n * n)
-      .reduce((a, b) => a + b, 0);
-  }
+        num = num
+            .toString()
+            .split("")
+            .map(n => n * n)
+            .reduce((a, b) => a + b, 0);
+    }
 
-  return num === 1;
+    return num === 1;
 }
 
 console.log(isHappy(19)); // true
@@ -258,7 +258,7 @@ function permute(str) {
 
 
 // merged sorted array
-var merge = function(nums1, m, nums2, n) {
+var merge = function (nums1, m, nums2, n) {
     let i = m - 1;         // end of nums1's initial portion
     let j = n - 1;         // end of nums2
     let k = m + n - 1;     // end of nums1
@@ -275,62 +275,62 @@ var merge = function(nums1, m, nums2, n) {
     }
 };
 
-let arr1=[1,2,3,0,0,0];
-let arr2=[2,5,6];
+let arr1 = [1, 2, 3, 0, 0, 0];
+let arr2 = [2, 5, 6];
 merge(arr1, 3, arr2, 3);
 console.log(arr1);
 
 
 
 function numberToWordsIndian(num) {
-  const ones = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
-                "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
-                "sixteen", "seventeen", "eighteen", "nineteen"];
+    const ones = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+        "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+        "sixteen", "seventeen", "eighteen", "nineteen"];
 
-  const tens = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+    const tens = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 
-  if (num === 0) return "zero";
+    if (num === 0) return "zero";
 
-  let result = "";
+    let result = "";
 
-  function belowThousand(n) {
-    let str = "";
-    if (n >= 100) {
-      str += ones[Math.floor(n / 100)] + " hundred ";
-      n = n % 100;
+    function belowThousand(n) {
+        let str = "";
+        if (n >= 100) {
+            str += ones[Math.floor(n / 100)] + " hundred ";
+            n = n % 100;
+        }
+        if (n >= 20) {
+            str += tens[Math.floor(n / 10)] + " ";
+            n = n % 10;
+        }
+        if (n > 0) {
+            str += ones[n] + " ";
+        }
+        return str;
     }
-    if (n >= 20) {
-      str += tens[Math.floor(n / 10)] + " ";
-      n = n % 10;
+
+    // Crore
+    if (num >= 10000000) {
+        result += belowThousand(Math.floor(num / 10000000)) + "crore ";
+        num = num % 10000000;
     }
-    if (n > 0) {
-      str += ones[n] + " ";
+
+    // Lakh
+    if (num >= 100000) {
+        result += belowThousand(Math.floor(num / 100000)) + "lakh ";
+        num = num % 100000;
     }
-    return str;
-  }
 
-  // Crore
-  if (num >= 10000000) {
-    result += belowThousand(Math.floor(num / 10000000)) + "crore ";
-    num = num % 10000000;
-  }
+    // Thousand
+    if (num >= 1000) {
+        result += belowThousand(Math.floor(num / 1000)) + "thousand ";
+        num = num % 1000;
+    }
 
-  // Lakh
-  if (num >= 100000) {
-    result += belowThousand(Math.floor(num / 100000)) + "lakh ";
-    num = num % 100000;
-  }
+    // Remaining Hundreds / Tens / Ones
+    result += belowThousand(num);
 
-  // Thousand
-  if (num >= 1000) {
-    result += belowThousand(Math.floor(num / 1000)) + "thousand ";
-    num = num % 1000;
-  }
-
-  // Remaining Hundreds / Tens / Ones
-  result += belowThousand(num);
-
-  return result.trim();
+    return result.trim();
 }
 
 // Example usage

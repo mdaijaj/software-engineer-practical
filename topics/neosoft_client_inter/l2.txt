@@ -1,0 +1,11 @@
+how to secure data in db? like user infomation how to secure in database?
+2️⃣ Use Encryption for Sensitive Data
+
+how to optimization api?
+if 10 api run and 1 api is falling how to identity which api getting error and what is the issue?
+using promise allSettle
+
+there is 10 template in ui some are seperate fields how to make common single template which can we optimized?
+
+
+

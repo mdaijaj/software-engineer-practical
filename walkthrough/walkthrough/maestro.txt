@@ -1,0 +1,3 @@
+add new userfiled where is effected 
+real time booking sysyem a, b same time request how to handle request which is first processing
+postgres and graphql listing

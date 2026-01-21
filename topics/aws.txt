@@ -82,7 +82,7 @@ add bucket policy edit statement for public accesss
 	add resource (all resourses)
 	add static web app (property)
 
-using pre sign url private backet upload or downloadd using token and signature
+using pre sign url private backet upload or download:d using token and signature
 
 project setup (pre sign url)
 create user (access s3 group access)

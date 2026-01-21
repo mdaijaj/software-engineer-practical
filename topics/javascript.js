@@ -94,7 +94,7 @@ console.log(multiArgFunction(1, 2, 3)); // 6
 
 
 //4. call by value and call by refrence
-// when we copy of object it its copy of memeory location not value (call by refrence)
+// when we copy of object its copy of memeory location not value (call by refrence)
 // when we copy of variable then its copy of value  (call by value)
 
 let x = "rahul";
@@ -394,9 +394,7 @@ myPromise
 
 
 // 2. chaining promise
-const firstPromiseData = new Promise((resolve, reject) => {
-  setTimeout(() => resolve(10), 1000);
-});
+setTimeout(() => resolve(10), 1000);
 firstPromiseData
   .then((result) => {
     console.log(result); // Output: 10
@@ -473,7 +471,7 @@ Promise.any([promise1, promise2, promise3])
 // toString()
 
 let bikes = ["r15", "apache", "yamaha", "honda", "bajaj", "tvs"]
-// console.log(());bikes.toString  //r15,apache,yamaha,honda,bajaj,tvs
+// console.log(());    r15,apache,yamaha,honda,bajaj,tvs
 // console.log(bikes.join(""));  //r15apacheyamahahondabajajtvs
 // console.log(bikes.join("-")); //r15-apache-yamaha-honda-bajaj-tvs
 
@@ -622,25 +620,26 @@ delete person.age;  // This is not allowed (deleting property)
 console.log(person.age);  // Output: 30
 //
 
-//20 prototype:-
+//20 :-
 // javascript has a special properties called prototype that is either null or refrences other object.
 // in Javascript, every function and object has property named prototype by default;
+// Prototype allows objects to share properties and methods.
 // Constructor function for creating Person objects
-function Person() {
-  this.firstName = firstName;
-  this.lastName = lastName;
-  this.age
+
+function Person(name) {
+  this.name = name;
 }
 
-
-// Adding a method to the Person constructor's prototype
-Person.prototype.getFullName = function () {
-  return this.firstName + ' ' + this.lastName;
+// add method using prototype
+Person.prototype.sayHello = function () {
+  console.log("Hello, my name is " + this.name);
 };
 
-// Creating instances of the Person object
-var person1 = new Person('John', 'Doe');
-var person2 = new Person('Jane', 'Smith');
+const p1 = new Person("Aijaj  ");
+const p2 = new Person("Rahul");
+
+p1.sayHello(); // Hello, my name is Aijaj
+p2.sayHello(); // Hello, my name is Rahul
 
 // Calling the method from the prototype on the instances
 // this.firstName = firstName;
@@ -661,30 +660,6 @@ var person2 = new Person('Jane', 'Smith');
 //   console.log(person2.getFullName()); // Output: "Jane Smith"
 
 
-// example2 prototype
-
-// let a={
-//   name: "aijaj khan",
-//   language: "Javascript",
-//   run: ()=>{
-//     console.log("self proto running..")
-//   }
-// }
-// // console.log(a)
-
-// let p={
-//   run: ()=>{
-//     console.log("proto running..")
-//   }
-// }
-// p.__proto__={
-//   language: "python"
-// }
-// a.__proto__= p
-// a.run();
-// console.log("language", a.language)
-
-
 let flag = true
 
 setTimeout(() => {
@@ -694,8 +669,6 @@ setTimeout(() => {
 while (flag) {
   console.log("hello world")   //infinite print
 }
-
-
 // 21 spread vs rest
 // 1. Spread Operator (...)
 // The spread operator is used to expand an iterable (array, object, string) into individual elements.
@@ -773,6 +746,7 @@ setTimeout(() => {
   console.log("Macrotask (setTimeout)");
 }, 0);
 console.log("Script end");
+
 
 // output: -
 // Script start

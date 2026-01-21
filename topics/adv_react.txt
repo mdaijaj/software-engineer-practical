@@ -1,0 +1,378 @@
+Authentication & Security (JWT)
+What is JWT?
+What is the structure of a JWT?
+What is the typical character length of a JWT?
+How can JWT token size be reduced?
+Does JWT have a default expiry?
+What are access tokens and refresh tokens?
+JWT vs Session-based authentication
+Where should JWT be stored in a React app?
+React Versions & Architecture
+What is the difference between React 16 and React 18?
+Why was React Fiber introduced?
+What is React Fiber architecture?
+How does Fiber prioritize rendering work?
+What are render and commit phases in React?
+How does Fiber enable concurrent rendering?
+React Performance & Rendering
+What is automatic batching in React?
+How did batching work before React 18?
+How can you opt out of automatic batching?
+What are concurrent features in React?
+What is useTransition and when is it used?
+State Management (Redux)
+Where does Redux store data in a React application?
+Does Redux store data in the backend?
+What happens to Redux state on page refresh?
+Is there a default memory limit for Redux store?
+What should not be stored in Redux?
+Redux vs Context API
+Server State Management (React Query)
+What is React Query?
+What problem does React Query solve?
+What is useQuery in React Query?
+How does React Query handle caching?
+React Query vs Redux
+What is query invalidation?
+How does React Query handle background refetching?
+React Server Components (RSC)
+What are React Server Components?
+Why were Server Components introduced?
+What are the main features of React Server Components?
+What are the limitations of Server Components?
+Difference between Server Components and Client Components
+How do Server Components improve performance?
+How do Server Components reduce bundle size?
+Can Server Components use hooks?
+System Design / Backend Concepts
+What is a load balancer?
+Why is a load balancer needed?
+Types of load balancers (Layer 4 vs Layer 7)
+Load balancer role in a MERN stack application
+What happens when a backend server goes down?
+Progressive Web & Optimization (React POV)
+What does “progressive” mean in web applications?
+What is progressive enhancement in React?
+How does React support progressive loading?
+What is code splitting in React?
+How does lazy loading improve performance?
+How does React help in building PWAs?
+
+
+
+
+
+Where to Store JWT in React?
+Storage	Secure?	    Recommended
+HttpOnly Cookies	      Best
+Memory (Context/Redux)	Good
+localStorage	  Avoid if possible
+
+Why avoid localStorage?
+  Vulnerable to XSS attacks
+  Token can be stolen via malicious scripts
+
+Why Refresh Tokens?
+Short-lived access tokens (15–30 min)
+Long-lived refresh token 7-10 days
+
+Flow:
+  Access token expires
+  Refresh token requests new access token
+  User stays logged in
+
+“A JWT has three parts: 
+  Header (algorithm info),  HS256,RS256, algo
+  Payload (claims like user data and expiry),
+  Signature (used to verify token integrity).”   using secret verify
+
+📏 Typical JWT Length Ranges
+Algorithm	Typical Length
+HS256 (HMAC)	150 – 300 characters
+RS256 (RSA)	300 – 600 characters
+Minimal payload	~120–150 chars
+Large payload (roles, permissions, metadata)	700+ chars
+
+
+How can JWT token size be reduced?
+  Keep the Payload Minimal (Most Important)
+  {
+  "uid": "123",
+  "role": "admin",
+  "exp": 1700003600
+}
+✔️ Store only identifiers, not full data
+✔️ Fetch user details from DB when needed
+
+Use Short Claim Names
+JWT claims are plain JSON → shorter keys = smaller token.
+  Long	Short
+  userId	uid
+  permissions	p
+  createdAt	iat
+  expiresAt	exp
+{
+  "uid": "123",
+  "r": "a",
+  "exp": 1700003600
+}
+
+Avoid Arrays & Large Objects
+"permissions": ["read", "write", "delete"]
+
+Prefer HS256 Over RS256 (When Possible)
+Algorithm	Token Size
+HS256	Smaller
+RS256	Larger (public/private key)
+
+Shorten Token Lifetime (Indirect Benefit)
+  Short-lived tokens:
+  Reduce need for extra metadata
+  Improve security
+  Example:
+  expiresIn: "15m"
+
+
+  Architecture Flow with HTTP
+User Action
+   ↓
+HTTP Request (fetch / axios)
+   ↓
+State Update (useState)
+   ↓
+Virtual DOM Update
+   ↓
+Fiber Reconciliation
+   ↓
+Real DOM Update
+
+
+
+React Versions (Evolution)
+  React 15 (Old)
+  Stack Reconciler
+  Synchronous rendering
+  Slow for large apps
+  ❌ No hooks
+
+
+React 16+ →
+Fiber Architecture ✅
+Better error handling (Error Boundaries)
+Still class components + lifecycle methods
+
+React 16.8+ →
+Hooks introduced ✅
+useState, useEffect, useContext
+Function components became first-class
+Easier HTTP/API handling
+
+React 17
+No major new features
+Internal improvements
+
+React 18 → Concurrent Rendering
+Concurrent Rendering
+Automatic batching
+startTransition
+Suspense improved
+Better performance for HTTP-heavy apps
+
+
+What is React Fiber Architecture?
+React Fiber is React’s internal rendering and reconciliation architecture, introduced in React 16, designed to make React faster, interruptible, and more responsive.
+Fiber breaks rendering work into small pieces so React can pause, resume, and prioritize updates instead of blocking the UI.
+
+Why Fiber was needed?
+Before Fiber (React ≤15):
+Rendering was synchronous
+Large updates blocked the UI
+No prioritization (typing, animation, data updates treated the same)
+
+
+What Fiber Does
+1️⃣ Breaks work into small units
+Each component is represented as a Fiber node.
+Component → Fiber → small unit of work
+
+React can:
+Pause rendering
+Handle user input
+Resume rendering later
+✔ Smooth UI
+✔ No freezing
+
+How does React Fiber prioritize rendering work?
+
+React Fiber prioritizes rendering by assigning priority levels to updates and scheduling them so urgent work runs first, keeping the UI responsive.
+
+🔍 Big Idea (Simple)
+
+Not all updates are equal.
+Typing and clicks are urgent, while rendering big lists or API data can wait.
+Fiber decides what to render now vs later.
+
+
+
+What are render and commit phases in React?
+In React (especially since React 16+ with Fiber), updates are split into two main phases:
+Render phase and Commit phase
+1️⃣ Render Phase (Reconciliation Phase)
+  Important characteristics
+  Pure & side-effect free
+  Can be paused, interrupted, or restarted
+  May run multiple times
+  Happens asynchronously in concurrent mode
+
+2️⃣ Commit Phase
+  🔹 What happens here?
+  React applies the calculated changes to the real DOM.
+  Updates the DOM
+  Applies refs
+  Runs lifecycle methods
+  Runs effects
+  This phase cannot be interrupted.
+
+
+
+What is automatic batching in React?
+🔹 What is Automatic Batching in React?
+
+Automatic batching is a React 18 feature that groups multiple state updates into a single re-render for better performance.
+
+👉 Before React 18, batching happened only inside React event handlers.
+👉 In React 18, batching works everywhere by default.
+
+🔹 Before React 18 (No Automatic Batching)
+setTimeout(() => {
+  setCount(c => c + 1);
+  setFlag(f => !f);
+}, 1000);
+
+
+❌ Result: 2 re-renders
+(one for each setState)
+
+🔹 React 18 (Automatic Batching)
+setTimeout(() => {
+  setCount(c => c + 1);
+  setFlag(f => !f);
+}, 1000);
+
+
+✅ Result: 1 re-render
+(both updates are batched automatically)
+
+
+🔹 What is useTransition in React?
+useTransition is a React 18 hook that lets you mark some state updates as non-urgent (low priority) so React keeps the UI responsive.
+It helps when updates are slow or expensive.
+🔹 Syntax
+const [isPending, startTransition] = useTransition();
+startTransition → wrap low-priority updates
+isPending → true while transition is running
+
+🔹 Why useTransition is Needed
+Without it, heavy updates block the UI.
+Example: filtering a large list on every keystroke.
+
+🔹 Without useTransition (UI lag ❌)
+const handleChange = (e) => {
+  setText(e.target.value);   // urgent
+  setFilteredList(filter(e.target.value)); // expensive
+};
+
+🔹 With useTransition (smooth UI ✅)
+const handleChange = (e) => {
+  setText(e.target.value); // urgent
+
+  startTransition(() => {
+    setFilteredList(filter(e.target.value)); // low priority
+  });
+};
+
+
+Where does Redux store data in a React application?
+Redux stores all application data in a single JavaScript object called the Store, which lives in memory (RAM) — 
+not in the DOM, not in the component tree, and not in the database.
+🔹 Redux Store (Core Answer)
+
+Redux data is stored in a centralized JS object
+The store exists outside React components
+React accesses it via <Provider>
+Data is lost on page refresh unless persisted
+
+
+🔹 What happens to Redux state on page refresh?
+By default, Redux state is completely lost when the page refreshes 🔄
+
+🔹 Why does Redux state reset?
+Redux store lives in browser memory (RAM)
+Page refresh clears memory
+App reloads → new Redux store is created
+
+
+🔹 What actually limits Redux store size?
+1️⃣ Browser / JS Engine Memory
+
+Controlled by the browser (Chrome, Firefox, etc.)
+Depends on device RAM
+Usually hundreds of MB to a few GB
+
+2️⃣ What You Store in Redux
+Large arrays
+Big API responses
+Images / binary data ❌ (bad practice)
+Redux is for state, not data storage.
+
+3️⃣ Persistence Limits (If Used)
+If you persist Redux state:
+Storage	Approx Limit
+localStorage	~5–10 MB
+sessionStorage	~5 MB
+IndexedDB	Much larger
+
+
+Redux vs Context API
+🔹 Context API – Best For
+✅ Theme (dark/light)
+✅ Auth user info
+✅ Language / locale
+✅ Small to medium apps
+❌ Not ideal for frequently changing data
+
+🔹 Redux – Best For
+✅ Large applications
+✅ Complex state logic
+✅ Frequent updates
+✅ API-heavy apps
+✅ Debugging & time-travel
+
+
+
+
+what is progressive web app?
+  responsive
+  work in offline mode(without internet)
+  look like native mobile app
+  push notification
+  update the date in background
+  can use gps and access hardware component 
+
+service working?
+A service is a plain JavaScript module that handles logic like API calls, data processing, authentication, or utilities — outside React components.
+
+
+Why do we need services in React?
+Without services, components become:
+Too large
+Hard to test
+Difficult to reuse
+Tightly coupled to APIs
+Services help achieve:
+✅ Separation of concerns
+✅ Cleaner components
+✅ Reusability
+✅ Easier testing
+✅ Better scalability (important in large apps)
+

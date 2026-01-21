@@ -120,9 +120,9 @@ Version control the database schema using migration tools.
 
 
 What is Database Normalization?
-Normalization is the process of organizing a database to reduce data redundancy and improve data integrity. It involves structuring 
-the tables and their relationships to minimize duplication and ensure logical data dependencies. The goal is to design a schema 
-that avoids anomalies during insert, update, or delete operations. 
+Normalization is the process of organizing a database to reduce data redundancy and improve data integrity. 
+It involves structuring the tables and their relationships to minimize duplication and ensure logical data dependencies. 
+The goal is to design a schema that avoids anomalies during insert, update, or delete operations. 
 
 
 primary, unique key and forign key?
@@ -326,7 +326,8 @@ The SQL LIKE clause is used to compare a value to similar values using wildcard 
 conjunction with the LIKE operator.
 • The percent sign (%)
 • The underscore (_)
-The percent sign represents zero, one or multiple characters. The underscore represents a single number or character. These
+The percent sign represents zero, one or multiple characters. 
+The underscore represents a single number or character. These
 symbols can be used in combinations.
 
 

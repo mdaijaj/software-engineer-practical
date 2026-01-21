@@ -193,7 +193,7 @@ There are four types of streams.
 facilitate reading operation.
 facilitate the writing operations
 facilitate both read and write operations. (use pipe line stream)
-Duplex stream that performs computations based on the available input.
+Duplex stream that performs computations base  d on the available input.  (doubt need to example)
 
 1. Reading from a streams:
 const fs = require("fs");
@@ -280,6 +280,12 @@ For example, a browser processes videos from streaming platforms like Netflix in
 Reading large log files and writing selected parts directly to another file without downloading the source file. For example, 
 you can go through traffic records spanning multiple years to extract the busiest day in a given year and save that data to a new file.
 
+
+Why Streams Are Important
+  Handle large files efficiently
+  Reduce memory consumption
+  Faster data processing
+  Used in file handling, network requests, videos, logs
 
 const fs = require('fs').promises;
 // Reading a file using Promises
@@ -446,9 +452,9 @@ fs.writeFile(file, [data, options], callback)
 
 
 13 Explain libuv?
-Libuv is a multi-platform support library of Node.js which majorly is used for asynchronous I/O. It was primarily developed for Node.js, 
-with time it is popularly practiced with other systems like as Luvit, pyuv, Julia, etc. Libuv is basically an abstraction around 
-libev/ IOCP depending on the platform, providing users an API based on libev. A few of the important features of libuv are:
+libuv provides the event loop, async I/O, and thread pool that make Node.js fast and scalable.
+libuv is the C library that powers Node.js’s event loop and asynchronous, 
+non-blocking I/O using an event-driven model and a thread pool.
 
 Full-featured event loop backend
 File system events
@@ -509,7 +515,7 @@ buffer=
 its a temporary memory location in nodejs while creating file nodejs need some memory location.
 
 
-21 How does Nodejs handle the child threads?
+21 How does Nodejs handle the child threads? (doubt need practical example)
 Node.js is a single threaded process and doesn’t expose the child threads or thread management methods. But you can still make use of the child threads 
 using spawn() for some specific asynchronous I/O tasks which execute in the background and don’t usually execute any JS code or hinder with the main event loop in the application. 
 If you still want to use the threading concept in your application you have to include a module called ChildProcess explicitly.
@@ -569,28 +575,6 @@ different engine in nodejs
 chrome v8
 safari chakra
 firefox  spiderman
-
-
-
-// const app=express();
-// const {middlewarename}= "/index"
-
-// let newFun= async ()=>{
-//     let userdata= await userInfo()
-//     console.log("userdata", userdata)
-//     // next()
-//     console.log("someting")
-// }
-
-// var userInfo=()=>{
-//     setTimeout(() => {
-//         console.log("api called")
-// }, 5000);
-// }
-
-// let newdata= newFun()
-// console.log("newdata", newdata)
-
 
 
 event driven architecture  (mouseEvent)   
@@ -820,6 +804,7 @@ setImmediate(() => {
 });
 📌 setImmediate always runs after poll phase
 
+
 6️⃣ Close Callbacks Phase
 socket.on("close")
 server.close()
@@ -845,6 +830,7 @@ Promise.resolve().then(() => console.log("promise"));
 diff between worker threads and child process?
 Worker Threads → multiple threads inside the same process
 Child Processes → multiple separate Node.js processes
+Worker Threads run in the same process and share memory, while Child Processes run in separate processes with isolated memory.
 
 
 What are Micro & Macro Tasks?
@@ -895,7 +881,7 @@ const [a, b] = await Promise.all([api1(), api2()]);
 ✔ Reduces total response time
 
 4️⃣ Avoid Unnecessary await
-return await service();
+  return await service();
 ✅
 return service();
 
@@ -911,6 +897,9 @@ try {
 
 ✔ Prevents silent failures
 6️⃣ Memory Optimization (Prevent Memory Leaks)
+what is memeory leack?
+A memory leak happens when a program keeps using memory that it no longer needs, but fails to release it, 
+causing memory usage to grow over time and eventually slow down or crash the application
 Global variables
 Uncleared timers
 Large arrays in memory
@@ -960,3 +949,6 @@ How to Handle Millions of Client Requests
 horizantal scalling
 
 
+libuv:-
+libuv is the engine that makes nodejs asynchonous , non-blocking and high performance.
+libuv is the engine behind Node.js that handles async operations and the event loop.

@@ -2,8 +2,8 @@
 // function
 // example1
 function greet(name, callback) {
-   callback();
-   console.log('Hi' + ' ' + name);
+    callback();
+    console.log('Hi' + ' ' + name);
 }
 
 // callback function
@@ -23,7 +23,7 @@ function callMe() {
 // }
 
 function sayName(name) {
-   console.log('Hello' + ' ' + name);
+    console.log('Hello' + ' ' + name);
 }
 
 // // calling the function
@@ -32,9 +32,9 @@ function sayName(name) {
 
 // example3:
 function greeting(name) {
-   alert(`Hello, ${name}`);
+    alert(`Hello, ${name}`);
 }
- // function processUserInput(callback) {
+// function processUserInput(callback) {
 //     const name = prompt("Please enter your name.");
 //     callback(name);
 // }
@@ -52,17 +52,17 @@ function greeting(name) {
 // argument is not allow
 // constructor is not allow 
 
-let ab= 20;
-let ba=10;
-const sum= ()=> ab+ba;
+let ab = 20;
+let ba = 10;
+const sum = () => ab + ba;
 // console.log("sum", sum())  
 
 
 
 
 // Scoping With “Let” and “Const” Keywords
-for(var i = 0; i < 10; i++) {
-    setTimeout(function() {
+for (var i = 0; i < 10; i++) {
+    setTimeout(function () {
         console.log("scope: ", i);
     }, 1000);
 }
@@ -90,20 +90,20 @@ const base = 'b';
 
 // 4. Enhanced Object Literals
 //es5
-function details(make, model, value){
-   return {
+function details(make, model, value) {
+    return {
         make: make,
         model: model,
         value: value
-   }
+    }
 }
 
-const detail=( make, model, value)=>{
-   return{
-       make,
-       model,
-       value
-   }
+const detail = (make, model, value) => {
+    return {
+        make,
+        model,
+        value
+    }
 }
 
 
@@ -133,25 +133,25 @@ const [y, z] = x;
 
 // 6. Default Parameter
 function multiply(a, b = 1) {
-   return a * b;
- }
- multiply(5, 2); // 10
- multiply(5); // 5
- multiply(5, undefined); // 5
-
- 
- // rest operator   combine 
- [names, basename, ...rest] = [10, 20, 30, 40, 50];
- // console.log(rest);
- // expected output: Array [30,40,50]
+    return a * b;
+}
+multiply(5, 2); // 10
+multiply(5); // 5
+multiply(5, undefined); // 5
 
 
- //rest operator like combine 
- function addNumber(a,b,c, ...other){
+// rest operator   combine 
+[names, basename, ...rest] = [10, 20, 30, 40, 50];
+// console.log(rest);
+// expected output: Array [30,40,50]
+
+
+//rest operator like combine 
+function addNumber(a, b, c, ...other) {
     console.log("other", other)
-    return a+b+c;
- }
- const restOper=addNumber(4,5,7,8,9)
+    return a + b + c;
+}
+const restOper = addNumber(4, 5, 7, 8, 9)
 //  console.log("restOper", restOper)
 
 
@@ -162,8 +162,8 @@ const numbersTwo = [4, 5, 6];
 const numbersCombined = [...numbersOne, ...numbersTwo];
 
 
-const event1= [2,4,6,8,10]
-const event2= [12,14,16,18,20]
+const event1 = [2, 4, 6, 8, 10]
+const event2 = [12, 14, 16, 18, 20]
 
 
 //one array inside two array
@@ -175,47 +175,47 @@ const event2= [12,14,16,18,20]
 
 
 const myVehicle = {
-   brand: 'Ford',
-   model: 'Mustang',
-   color: 'red'
- }
-  const updateMyVehicle = {
-   type: 'car',
-   year: 2021,
-   color: 'yellow'
- }
-
-//object spread operator
-const obj1={
-   username:"king khan"
+    brand: 'Ford',
+    model: 'Mustang',
+    color: 'red'
+}
+const updateMyVehicle = {
+    type: 'car',
+    year: 2021,
+    color: 'yellow'
 }
 
-const obj2={
-   email:"kingkhan@gmail.com"
+//object spread operator
+const obj1 = {
+    username: "king khan"
+}
+
+const obj2 = {
+    email: "kingkhan@gmail.com"
 }
 
 
 //one object inside two objects
-const userInf={
-   obj1, obj2
+const userInf = {
+    obj1, obj2
 }
 
 
 // all object in one object
-const userInf1={
-   ...obj1, ...obj2
+const userInf1 = {
+    ...obj1, ...obj2
 }
-const myUpdatedVehicle = {...myVehicle, ...updateMyVehicle}
+const myUpdatedVehicle = { ...myVehicle, ...updateMyVehicle }
 // console.log("myUpdatedVehicle", myUpdatedVehicle)
 
 
 
 
 // 8  Classes in ES6 oops
- function Dog(name){
-   this.name= name;
- }
- var fido= new Dog('fido')
+function Dog(name) {
+    this.name = name;
+}
+var fido = new Dog('fido')
 //   console.log(fido.name) //fido
 
 
@@ -232,24 +232,24 @@ const myUpdatedVehicle = {...myVehicle, ...updateMyVehicle}
 
 
 //inheritance
- class Car {
- constructor(brand) {
-   this.carname = brand;
- }
- present() {
-   return 'I have a ' + this.carname;
- }
+class Car {
+    constructor(brand) {
+        this.carname = brand;
+    }
+    present() {
+        return 'I have a ' + this.carname;
+    }
 }
 
 
 class Model extends Car {
- constructor(brand, mod) {
-   super(brand);
-   this.model = mod;
- }
- show() {
-   return this.present() + ', it is a ' + this.model;
- }
+    constructor(brand, mod) {
+        super(brand);
+        this.model = mod;
+    }
+    show() {
+        return this.present() + ', it is a ' + this.model;
+    }
 }
 
 
@@ -258,12 +258,12 @@ myCar.show();
 
 
 //method:-
-function Dog(name){
-   this.name= name;
+function Dog(name) {
+    this.name = name;
 }
 
-Dog.prototype.sayHI= function(){
-   return "woof"
+Dog.prototype.sayHI = function () {
+    return "woof"
 }
 
 
@@ -278,25 +278,25 @@ Dog.prototype.sayHI= function(){
 // // console.log("myPromise", myPromise)
 
 
-let promise = new Promise(function(resolve, reject) {
-   setTimeout(() => resolve("done!"), 1000);
- });
-  // resolve runs the first function in .then
- promise.then(
-   result => console.log(result), // shows "done!" after 1 second
-   error => console.log(error) // doesn't run
- );
+let promise = new Promise(function (resolve, reject) {
+    setTimeout(() => resolve("done!"), 1000);
+});
+// resolve runs the first function in .then
+promise.then(
+    result => console.log(result), // shows "done!" after 1 second
+    error => console.log(error) // doesn't run
+);
 
 
 
 // hoisting:-
 xyz()
-function xyz(){
-   var abc= "hello js"
-   console.log(abc)
+function xyz() {
+    var abc = "hello js"
+    console.log(abc)
 }
 
-host=5;
+host = 5;
 // console.log("aijaj", host)
 var host;  //its is working hoisting
 
@@ -335,18 +335,18 @@ var host;  //its is working hoisting
 
 // Object Literal Defining
 let person = {
-   first_name:'Mukul',
-   last_name: 'Latiyan',
-   //method
-   getFunction : function(){
-       return (`The name of the person is
+    first_name: 'Mukul',
+    last_name: 'Latiyan',
+    //method
+    getFunction: function () {
+        return (`The name of the person is
          ${person.first_name} ${person.last_name}`)
-   },
-   //object within object
-   phone_number : {
-       mobile:'12345',
-       landline:'6789'
-   }
+    },
+    //object within object
+    phone_number: {
+        mobile: '12345',
+        landline: '6789'
+    }
 }
 // console.log(person.getFunction());
 // console.log(person.phone_number.landline);
@@ -356,14 +356,14 @@ let person = {
 
 //2 Object Constructor:-
 //using a constructor
-function persons(first_name,last_name){
-   this.first_name = first_name;
-   this.last_name = last_name;
+function persons(first_name, last_name) {
+    this.first_name = first_name;
+    this.last_name = last_name;
 }
 //creating new instances of person object
-let person1 = new persons('Mukul','Latiyan');
-let person2 = new persons('Rahul','Avasthi');
- //  console.log(person1.first_name);
+let person1 = new persons('Mukul', 'Latiyan');
+let person2 = new persons('Rahul', 'Avasthi');
+//  console.log(person1.first_name);
 //  console.log(`${person2.first_name} ${person2.last_name}`);
 
 
@@ -383,19 +383,19 @@ let person2 = new persons('Rahul','Avasthi');
 
 // example traditional way of defining an Object and simulate them as classes.
 class Vehicle {
-   constructor(name, maker, engine) {
-     this.name = name;
-     this.maker =  maker;
-     this.engine = engine;
-   }
-   getDetails(){
-       return (`The name of the bike is ${this.name}.`)
-   }
- }
- // Making object with the help of the constructor
- let bike1 = new Vehicle('Hayabusa', 'Suzuki', '1340cc');
- let bike2 = new Vehicle('Ninja', 'Kawasaki', '998cc');
- 
+    constructor(name, maker, engine) {
+        this.name = name;
+        this.maker = maker;
+        this.engine = engine;
+    }
+    getDetails() {
+        return (`The name of the bike is ${this.name}.`)
+    }
+}
+// Making object with the help of the constructor
+let bike1 = new Vehicle('Hayabusa', 'Suzuki', '1340cc');
+let bike2 = new Vehicle('Ninja', 'Kawasaki', '998cc');
+
 //   console.log(bike1.name)userInf1;    // Hayabusa
 //   console.log(bike2.maker);   // Kawasaki
 //   console.log(bike1.getDetails());
@@ -403,23 +403,23 @@ class Vehicle {
 
 
 
- // Defining class in a Traditional Way.
-   // function Vehicle(name,maker,engine){
-   //     this.name = name,
-   //     this.maker = maker,
-   //     this.engine = engine
-   // };
-  
-   // Vehicle.prototype.getDetails = function(){
-   //     console.log('The name of the bike is '+ this.name);
-   // }
-  
-   // let bike3 = new Vehicle('Hayabusa','Suzuki','1340cc');
-   // let bike4 = new Vehicle('Ninja','Kawasaki','998cc');
-  
-   // console.log(bike3.name);
-   // console.log(bike4.maker);
-   // console.log(bike3.getDetails());
+// Defining class in a Traditional Way.
+// function Vehicle(name,maker,engine){
+//     this.name = name,
+//     this.maker = maker,
+//     this.engine = engine
+// };
+
+// Vehicle.prototype.getDetails = function(){
+//     console.log('The name of the bike is '+ this.name);
+// }
+
+// let bike3 = new Vehicle('Hayabusa','Suzuki','1340cc');
+// let bike4 = new Vehicle('Ninja','Kawasaki','998cc');
+
+// console.log(bike3.name);
+// console.log(bike4.maker);
+// console.log(bike3.getDetails());
 
 
 
@@ -429,19 +429,19 @@ class Vehicle {
 // Let’s understand encapsulation with an example.
 
 //encapsulation example
-class personB{
-   constructor(name,id){
-       this.name = name;
-       this.id = id;
-   }
-   add_Address(add){ 
-       this.add = add;
-   }
-   getDetails(){
-       console.log(`Name is ${this.name},Address is: ${this.add}`);
-   }
+class personB {
+    constructor(name, id) {
+        this.name = name;
+        this.id = id;
+    }
+    add_Address(add) {
+        this.add = add;
+    }
+    getDetails() {
+        console.log(`Name is ${this.name},Address is: ${this.add}`);
+    }
 }
-let person3 = new personB('Mukul',21);  //incapsulation
+let person3 = new personB('Mukul', 21);  //incapsulation
 // person3.add_Address('Delhi');
 // person3.getDetails();
 
@@ -451,21 +451,21 @@ let person3 = new personB('Mukul',21);  //incapsulation
 
 
 // Abstraction example
-function personA(fname,lname){
+function personA(fname, lname) {
     let firstname = fname;
     let lastname = lname;
 
-    let getDetails_noaccess = function(){
+    let getDetails_noaccess = function () {
         return (`First name is: ${firstname} Last
             name is: ${lastname}`);
     }
 
-    this.getDetails_access = function(){
+    this.getDetails_access = function () {
         return (`First name is: ${firstname}, Last
             name is: ${lastname}`);
     }
 }
-let person4 = new personA('Mukul','Latiyan');
+let person4 = new personA('Mukul', 'Latiyan');
 // console.log(person4.firstname);
 // console.log(person4.getDetails_noaccess);
 // console.log(person4.getDetails_access());
@@ -479,77 +479,77 @@ let person4 = new personA('Mukul','Latiyan');
 
 
 //Inheritance example
-   class personC{
-       //constructure
-       constructor(name){
-           this.name = name;
-       }
-       //method to return the string
-       toString(){
-           return (`Name of person: ${this.name}`);
-       }
-   }
-   class student extends personC{
-       constructor(name,id){
-           //super keyword for calling the above class constructor
-           super(name);
-           this.id = id;
-       }
-       toString(){
-           return (`${super.toString()},Student ID: ${this.id}`);
-       }
-   }
-   // let student1 = new student('Mukul',22);
-   // console.log(student1.toString());
+class personC {
+    //constructure
+    constructor(name) {
+        this.name = name;
+    }
+    //method to return the string
+    toString() {
+        return (`Name of person: ${this.name}`);
+    }
+}
+class student extends personC {
+    constructor(name, id) {
+        //super keyword for calling the above class constructor
+        super(name);
+        this.id = id;
+    }
+    toString() {
+        return (`${super.toString()},Student ID: ${this.id}`);
+    }
+}
+// let student1 = new student('Mukul',22);
+// console.log(student1.toString());
 
 
 
 
 //6 inheritance in js
-class Employee{
-    constructor(givenName, givenExp, givenDivision){
-        this.name= givenName
-        this.experience= givenExp
-        this.givenDivision= givenDivision
+class Employee {
+    constructor(givenName, givenExp, givenDivision) {
+        this.name = givenName
+        this.experience = givenExp
+        this.givenDivision = givenDivision
     }
-    slogan(){
+    slogan() {
         return `I am ${this.name} and my company is the best`
     }
-    joiningYear(){
+    joiningYear() {
         return 2022 - this.experience
     }
-    static add(a,b){
+    static add(a, b) {
         return a + b
     }
- }
- 
- class Programmer extends Employee{
-    constructor(givenName, givenExp, givenDivision, language, github){
+}
+
+class Programmer extends Employee {
+    constructor(givenName, givenExp, givenDivision, language, github) {
         super(givenName, givenExp, givenDivision, language)   //super means that previous class constructure use
-        this.language= language
-        this.github= github
+        this.language = language
+        this.github = github
     }
-    favouriteLanguage(){   //if use static not use this keyboard
-        if(this.language=="python"){
+    favouriteLanguage() {   //if use static not use this keyboard
+        if (this.language == "python") {
             return "pyton"
-        }else{
+        } else {
             return "javascript"
         }
     }
-    static multiply(a,b){
+    static multiply(a, b) {
         return a * b
     }
- }
- // console.log(Employee.add(4,8))
- const aijaj= new Programmer("aijaj", 2, "nodejs", "javascirpt", "mdaijaj")
- // console.log("aijaj", aijaj)
- // console.log("aijaj", aijaj.favouriteLanguage())
- // console.log("aijaj", Programmer.multiply(4,8))
- 
+}
+// console.log(Employee.add(4,8))
+const aijaj = new Programmer("aijaj", 2, "nodejs", "javascirpt", "mdaijaj")
+// console.log("aijaj", aijaj)
+// console.log("aijaj", aijaj.favouriteLanguage())
+// console.log("aijaj", Programmer.multiply(4,8))
 
 
 
- 
+
+
 
 
 //7 binding this keybard
@@ -569,12 +569,12 @@ class Employee{
 
 
 function init() {
- var name = 'Mozilla'; // name is a local variable created by init
- function displayName() {
-   // displayName() is the inner function, a closure
-   console.log(name); // use variable declared in the parent function
- }
- displayName();
+    var name = 'Mozilla'; // name is a local variable created by init
+    function displayName() {
+        // displayName() is the inner function, a closure
+        console.log(name); // use variable declared in the parent function
+    }
+    displayName();
 }
 init();
 
@@ -582,10 +582,10 @@ init();
 
 //example2
 //function inside return function that is call clouser
-function Addition(a){
-    return function(b){
-        return function(c){
-            return a+b+c
+function Addition(a) {
+    return function (b) {
+        return function (c) {
+            return a + b + c
         }
     }
 }
@@ -609,18 +609,18 @@ function Addition(a){
 
 
 // exm2
-let userObj={
+let userObj = {
     name: "adilkhan",
     address: "delhi"
 }
 
-function userInfo(obj){
-    return function(userdata){
+function userInfo(obj) {
+    return function (userdata) {
         return obj[userdata]
     }
 }
 
-let resp= userInfo(userObj)
+let resp = userInfo(userObj)
 console.log("curry", resp("address"))
 
 
@@ -656,9 +656,9 @@ console.log("curry", resp("address"))
 //     return x + y + z;
 //   }
 //   const newnumber = [1, 2, 3];
- //   console.log(sum(...newnumber));
+//   console.log(sum(...newnumber));
 //   // expected output: 6
- //   console.log(sum.apply(null, newnumber));
+//   console.log(sum.apply(null, newnumber));
 
 
 // let n= 2+3+4+"5"
@@ -675,28 +675,28 @@ console.log("curry", resp("address"))
 
 
 //promise
-let myPromise1 = new Promise((resolve, reject)=>{
-  let carName= "audi";
-  if(carName=="audi"){
-    resolve('successfully');
-  }
-  else{
-    reject('rejected');
-  }
+let myPromise1 = new Promise((resolve, reject) => {
+    let carName = "audi";
+    if (carName == "audi") {
+        resolve('successfully');
+    }
+    else {
+        reject('rejected');
+    }
 })
 myPromise1.then((msg) => {
-  console.log("then block -->", msg)
+    console.log("then block -->", msg)
 })
-.catch((msg) =>{
-  console.log("catch block -->", msg)
-});
+    .catch((msg) => {
+        console.log("catch block -->", msg)
+    });
 
 
 
 
 // callback
-const userLeft= true;
-const userwatchingCatMeme= false;
+const userLeft = true;
+const userwatchingCatMeme = false;
 
 
 // function watchTutorialCallback(errorCallback, callback){
@@ -837,7 +837,7 @@ const userwatchingCatMeme= false;
 //    </div>
 
 
- 
+
 //    <script>
 //        async function submitButton(){
 //           let username= document.getElementById('username').value
@@ -871,26 +871,26 @@ const userwatchingCatMeme= false;
 
 
 
-           // // using async await
-           // let response=await fetch(url)
-           // let data= await response.json()
-           // console.log("aijaj", data)
-           // data.results.map(element => {
-           //     console.log(element)
-           //     let userElement= document.createElement('p')
-           //     userElement.innerHTML=
+// // using async await
+// let response=await fetch(url)
+// let data= await response.json()
+// console.log("aijaj", data)
+// data.results.map(element => {
+//     console.log(element)
+//     let userElement= document.createElement('p')
+//     userElement.innerHTML=
 
 
-           //     `<ul>
-           //         ${element.original_title} 
-           //     </ul> `
-           //     mainDiv.append(userElement)
-           // })
+//     `<ul>
+//         ${element.original_title} 
+//     </ul> `
+//     mainDiv.append(userElement)
+// })
 //           }
-  
-         
+
+
 //        }
-      
+
 //    </script>
 // </body>
 // </html>
@@ -913,7 +913,7 @@ const userwatchingCatMeme= false;
 // //    <h1>User Information</h1>
 // //    <label>User Name</label>
 // //    <input type="text" id="name" placeholder="name"><br><br>
-  
+
 // //    <label>Gender:</label>
 // //    <input type="radio" name="Gender" value="Male">Male
 // //    <input type="radio" name="Gender" value="Female">Female
@@ -969,7 +969,7 @@ const userwatchingCatMeme= false;
 
 
 // // Todo app:-
-						
+
 // // <!DOCTYPE html>
 // // <html lang="en">
 // // <head>
@@ -1083,7 +1083,7 @@ const userwatchingCatMeme= false;
 // //let vs var scope confusion
 // function lexi(){
 //    for(var i=0; i<=5; i++){  //let 1 2 3 4 5 6
-      
+
 //        setTimeout(() => {
 //            console.log(i)  // var condtion 6 6 6 6 6 6
 //        }, i *1000);
@@ -1127,12 +1127,12 @@ const userwatchingCatMeme= false;
 
 // hof
 // a fucntion which take another function as a argument or return a function from its that is called high order function.
-function xyz(){
+function xyz() {
     console.log("good morning")
 }
-function hoc(xyz){     // y is the high order function
+function hoc(xyz) {     // y is the high order function
     xyz();           //xyz is tha callback function   
-}  
+}
 xyz()
 
 
@@ -1172,22 +1172,22 @@ xyz()
 
 
 //final
-let radius=[2,3,5,4]
-const diameter= (radius)=>{
+let radius = [2, 3, 5, 4]
+const diameter = (radius) => {
     return 2 * radius
 }
 
-const Circumference= (radius)=>{
+const Circumference = (radius) => {
     return 2 * Math.PI * radius
 }
 
-const area= (radius)=>{
-    return  Math.PI * radius * radius
+const area = (radius) => {
+    return Math.PI * radius * radius
 }
 
-const calculate= (radius, logic)=>{
-    let output=[];
-    for(var i=0; i<radius.length; i++){
+const calculate = (radius, logic) => {
+    let output = [];
+    for (var i = 0; i < radius.length; i++) {
         output.push(logic(radius[i]))
     }
     return output
@@ -1203,12 +1203,12 @@ const calculate= (radius, logic)=>{
 
 
 // use this keyboard
-let userDetails={
+let userDetails = {
     name: "aijaj",
     age: 26,
     address: "Delhi",
     designation: "software Engineer",
-    printDetails: function(){
+    printDetails: function () {
         console.log("this", this)
     }
 }

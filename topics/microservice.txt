@@ -23,5 +23,11 @@ if package.json file
 type: model
 then import file should be filename.js
 
-
-
+interview question:-
+Q1. What is Microservices architecture?`
+    Application split into small, independent services
+    Each service has:
+    Single responsibility
+    Own database
+    Independent deployment
+    Communication via HTTP / Messaging

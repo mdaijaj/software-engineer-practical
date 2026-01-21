@@ -7,9 +7,9 @@ function bubbleSort(array) {
       //each loop sorted last item so -i big value sorted send on last item
       if (array[j] > array[j + 1]) {
         //swaping value
-        let temp=array[j];  //big value store temp
-        array[j]= array[j+1];
-        array[j+1]= temp 
+        let temp = array[j];  //big value store temp
+        array[j] = array[j + 1];
+        array[j + 1] = temp
       }
     }
   }
@@ -52,30 +52,30 @@ numbers.sort(function (a, b) {
 console.log("numbers", numbers);
 
 //2 second max number
-function SecondMax(arr2) {
-  if (arr2.length > 0) {
-    let max = arr2[0];
-    let second_max = arr2[0];
-    for (var i = 0; i < arr2.length; i++) {
-      if (arr2[i] > max) {
-        max = arr2[i];
-      }
-      if (arr2[i] > second_max && arr2[i] != max) {
-        second_max = arr2[i];
-      }
+function SecondMax(arr) {
+  let max = arr[0];
+  let secondMax = [0];
+  for (var i = 0; i < arr.length; i++) {
+    if (arr[i] > max) {
+      secondMax = max;
+      max = arr[i];
     }
-    console.log("second_max", second_max);
+    if (arr[i] > secondMax && arr[i] != max) {
+      secondMax = arr[i];
+    }
   }
+  console.log("secondMax", secondMax)
 }
-// let arr2 = [7, 8, 9, 4, 25, 56, 78, 71, 12, 70];
-//  SecondMax(arr2)
+
+let arr = [5, 7, 7, 4, 3, 68, 68, 33]
+SecondMax(arr)
 
 //3 duplicate remove value
-  function removeDuplicates(arrOfNum) {
-      const set = new Set(arrOfNum); 
-      // console.log("set", [...set])
-  }
-  // removeDuplicates(arr2).
+function removeDuplicates(arrOfNum) {
+  const set = new Set(arrOfNum);
+  // console.log("set", [...set])
+}
+// removeDuplicates(arr2).
 
 
 
@@ -115,10 +115,10 @@ let mainarr = [
 ];
 let uniqueArr = mainarr.filter((obj, index, self) =>
   index === self.findIndex((item) =>
-        item.name === obj.name &&
-        item.email === obj.email &&
-        item.city === obj.city
-    )
+    item.name === obj.name &&
+    item.email === obj.email &&
+    item.city === obj.city
+  )
 );
 // console.log("uniqueArr", uniqueArr);
 
@@ -425,7 +425,8 @@ const object1 = {
 function findMissingNumber(arr) {
   const n = arr.length + 1; // Since one number is missing
   const totalSum = (n * (n + 1)) / 2; // Sum of first n natural numbers
-  const arraySum = arr.reduce((acc, num) => acc + num, 0); // Sum of elements in the array
+  const arraySum = arr.reduce((acc, num) => acc + num, 0); // Sum of elements in the array// 14. find binary no
+
   return totalSum - arraySum; // The missing number
 }
 // const arr = [1, 2, 4, 5, 6];
@@ -505,37 +506,37 @@ function flattenArray(arr) {
   }
   return result;
 }
-console.log(flattenArray(arr2))  
+console.log(flattenArray(arr2))
 
 
 //Flattening a Nested Object
 let obj = {
   a: 1,
   b: {
-      c: 2,
-      d: {
-          e: 3,
-          f: 4
-      }
+    c: 2,
+    d: {
+      e: 3,
+      f: 4
+    }
   },
   g: 5,
   h: {
-      i: 6,
-      j: {
-          k: 7,
-          l: 8
-      }
+    i: 6,
+    j: {
+      k: 7,
+      l: 8
+    }
   }
 };
 
 let result = [];
 function flattenObjectValues(obj) {
   for (let key in obj) {
-      if (typeof obj[key] === 'object' && obj[key] !== null) {
-          flattenObjectValues(obj[key]);
-      } else {
-          result.push(obj[key]);
-      }
+    if (typeof obj[key] === 'object' && obj[key] !== null) {
+      flattenObjectValues(obj[key]);
+    } else {
+      result.push(obj[key]);
+    }
   }
   return result;
 }
@@ -547,15 +548,15 @@ console.log(flattenObjectValues(obj));
 // Flatten Object While Keeping Arrays Intact
 function flattenObject(obj, parentKey = "", result = {}) {
   for (let key in obj) {
-      let newKey = parentKey ? `${parentKey}.${key}` : key;
+    let newKey = parentKey ? `${parentKey}.${key}` : key;
 
-      if (typeof obj[key] === "object" && obj[key] !== null && !Array.isArray(obj[key])) {
-          // Recursively flatten the nested object
-          flattenObject(obj[key], newKey, result);
-      } else {
-          // Store the value (whether it's a primitive or an array)
-          result[newKey] = obj[key];
-      }
+    if (typeof obj[key] === "object" && obj[key] !== null && !Array.isArray(obj[key])) {
+      // Recursively flatten the nested object
+      flattenObject(obj[key], newKey, result);
+    } else {
+      // Store the value (whether it's a primitive or an array)
+      result[newKey] = obj[key];
+    }
   }
   return result;
 }
@@ -583,7 +584,7 @@ console.log(arr);
 // show zeroes in beginning
 // if(arr1[i]==0)
 
- 
+
 // for(let item of arr){
 //   if(item===0){
 //     newArr.push(item)
@@ -594,3 +595,27 @@ console.log(arr);
 // const actualArray = modifyArr.concat(newArr)
 // console.log(actualArray)
 // output - [2,1,2,2,1,0,0,0]
+
+
+// console.log(1)
+// setTimeout(() => {
+//   console.log(2)
+// }, 10)
+// setTimeout(() => {
+//   console.log(3)
+// }, 0);
+// new Promise((_, reject) => {
+//   console.log(4)
+//   reject(5)
+//   console.log(6)
+// }).then(() => console.log(7))
+//   .catch(() => console.log(8))
+//   .then(() => console.log(9))
+//   .catch(() => console.log(10))
+//   .then(() => console.log(11))
+//   .then(console.log)
+//   .finally(() => console.log(12))
+// console.log(13)
+
+
+

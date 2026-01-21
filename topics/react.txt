@@ -26,16 +26,16 @@
 ● Event Bubbling?
 ● What is useeffect cleanup
 ● What is Redux?
-// What is the use of preventDefault method?  stop redirect page or reload
-// // What is the use of stopPropagation method?
 ● Explain data flow in Redux
 ● What is Redux-Thunk
-// // What is fragment in React js
 ● What is react router in React js
 ● What is the default localhost server port in react js.
-// // how can we change the local server port
 ● How to optimize React js app
 ● What is difference between React js and Angular js
+// What is the use of preventDefault method?  stop redirect page or reload
+// What is the use of stopPropagation method?
+// how can we change the local server port
+// What is fragment in React js
 
 reactjs: 25 top
 what is reactjs fearture 
@@ -57,37 +57,27 @@ Stateful vs stateless class funtion
 lazyLoad of components
 Prop drilling in react
 Thunk in redux
-// ● How can you improve performance of your react app?
-// ● Event Bubbling?
-// What is the use of preventDefault method?  stop redirect page or reload
-// What is the use of stopPropagation method?
-// ● What are interceptors in React?  ?
+● How can you improve performance of your react app?
+● Event Bubbling?
+What is the use of preventDefault method?  stop redirect page or reload
+What is the use of stopPropagation method?
+● What are interceptors in React?  ?
 class function component
 practical knowledge problem solve question
 top 10 question problem1
 
-
-// doubt
-// useState, useEffect, useContext, useReducer, useCallback, useMemo, useLayoutEffect useDispatch
-// // ● How to update state in redux?
-// // ● What are middlewares in react?
-// // ● What is difference in memo(), useMemo() and usecallback()
-// // What are Pure Components
-
-
-
-// // semantic tag
-// // pure reactjs in js 
-// // pizza booking app:-
-// // navigation slider
-// // date range counter
-// // qustion flash card
-// // todo personal work
-// // splite bill
-// // popcorn rating funcionality
-
+doubt
+ useReducer, useDispatch, useSelector
+● How to update state in redux?
+● What are middlewares in react?
 
 // top react question?
+// pure reactjs in js 
+// navigation slider
+// time counter
+// qustion flash card
+// todo personal work
+// splite bill
 // 1. hooks with example
 // useState
 // useEffect
@@ -109,12 +99,11 @@ top 10 question problem1
 // custom hooks code and when we use it with example
 // lazy loading
 // virtual dom  keyboard
-    // react fiber
-    // reconcilation
-    // Component render
-    // different algorithm
-    // rendor work
-
+// react fiber
+// reconcilation
+// Component render
+// different algorithm
+// rendor work
 // ssr and csr(server side rendering and client side rendering)
 //     different
 //     seo performance
@@ -126,8 +115,6 @@ top 10 question problem1
 // testing lib
 //     react testing
 //     mocha node testing lib
-
-//aysc
 
 // React: Testing in React is typically done using tools like Jest for unit tests and React Testing Library for component testing.
 // 32. What is Bebel?
@@ -141,6 +128,7 @@ top 10 question problem1
 // 50. What are the differences between create element vs clone element in react ?
 
 
+start here:-
 class base component life cycle method:-
 constructor
 rendor
@@ -166,7 +154,7 @@ componentWillUnmount=()=>{
 
 function base component life cycle method:-
 useState()
-return()
+return() jsx
 useEffect()
 
 //componentDidMount phase
@@ -228,7 +216,8 @@ function HOCBlue(props){
 
 function Counter(){
   const [count,setCount]=useState(0)
-  return<div>
+  return
+  <div>
     <h3>{count}</h3>
     <button onClick={()=>setCount(count+1)}>Update</button>
   </div>
@@ -238,13 +227,15 @@ export default App;
 
 7 hooks:-
 useState:  state Manages . 
+useRef: Accesses DOM elements or persists values or stop re-rendering component
 useEffect: Manages side effects
+useLayoutEffect: Synchronously runs after DOM mutations and useEffect work asynChoronously
 useMemo: Memoizes values for performance optimization
 useCallback: Memoized the functions.
-useRef: Accesses DOM elements or persists values 
 useContext : solve the prop drilling proablem same functionality of redux
 useReducer: Manages complex state logic
-useLayoutEffect: Synchronously runs after DOM mutations and useEffect work asynChoronously
+useDispatch: state changes after update value in component
+useSelector:
 customeHook: self make own hook component
 
 
@@ -317,7 +308,6 @@ useRef:- when click then highlight color
   access dom property or funcion
   stop reredering component
   its preserve the value. No rerender component
-  form validation, colors, focus while use only emergency
 
 function CustomTextInput(props) {
   // textInput must be declared here so the ref can refer to it
@@ -433,16 +423,24 @@ React components use the updated state to render UI.
 
 
 state vs props?
+State and Props are both used to manage data in React components, but they serve different purposes.
 props:-
-used for data pass one component to another component
-it's unmutalble
+used for data Passed from parent to child component
+it's Immutable (cannot be changed by child)
 
 state:-
-state varible use manage state or updating state
+state varible use manage state or updating state 
+Mutable using setter function
+Managed inside the component
 
 jsx:-
-its all html in component inside html in js used thats called jsx(html js ka mukut)
-by using jsx, you can write html structure in the same file that contain javascript code
+JSX is a JavaScript syntax extension that allows you to write HTML-like code inside JavaScript, 
+which React converts into normal JavaScript.
+Without JSX ❌
+React.createElement("h1", {className: "title"}, "Hello World");
+
+With JSX ✅
+<h1 className="title">Hello World</h1>
 
 
 conditional rendering:-
@@ -495,16 +493,23 @@ example:-
 same component different props or data use compositing as work inheritance
 reuse multiple component 
 
+Why Composition is Used in React
+  JavaScript supports functions better than classes
+  Makes components reusable
+  Avoids tight coupling
+  Easier to scale and maintain
 
 webpack:-
 when we create setup react proeject it automatic install webpack and bebel it is a format bundal a files that is called webpack. 
 sari files ko ek bunle ke form me rakhti hai
-when we proeject setup npx create react app application all files bundle using webpack
-
+when we proeject setup npx create react app application all files bundle using webpack create separate file
+Webpack is a module bundler for JavaScript applications.
+It takes multiple files (JS, CSS, images, fonts, etc.), analyzes their dependencies, 
+and bundles them into optimized files that browsers can efficiently load.
 
 bebel
-es6 and moden javascript ko convert to browser understandable code
-inside javascript we write code html in js using bebel it convert to html in javascript code.
+Babel is a JavaScript compiler (transpiler) that converts modern JavaScript (ES6+) 
+and JSX into backward-compatible JavaScript that browsers can understand.
 
 dom
 its is a object presentation of the html document in tree structure in browser
@@ -520,17 +525,49 @@ and modification any particular things
 when the state of an object changes, virtual dom changes only that object in the real dom instead of 
 updating all the objects
 
+Why Virtual DOM Is Needed
+Updating the real DOM directly is slow and expensive.
+
+How Virtual DOM Works (Step-by-Step)
+1️⃣ React creates a Virtual DOM tree from JSX
+2️⃣ State or props change
+3️⃣ A new Virtual DOM is created
+4️⃣ React compares (diffs) old vs new Virtual DOM
+5️⃣ Only the difference is updated in the real DOM
+
+
+Simple Virtual DOM Example
+React Component
+function Counter() {
+  const [count, setCount] = React.useState(0);
+
+  return (
+    <>
+      <h1>{count}</h1>
+      <button onClick={() => setCount(count + 1)}>
+        Increment
+      </button>
+    </>
+  );
+}
+
+What Happens Internally
+  Initial render: <h1>0</h1>
+  Click button → state changes
+  React updates only <h1>, not the whole UI
+✔ Efficient update
+✔ Better performance
+
 
 shadow dom :=
 main dom ke ander hidden dom hota hai bahar wale dom ka style design ka impact nhi aata hai use hi
 shadow dom kahte hai.
-why?
-if class match then overwrite
-
+Shadow DOM is a web standard that provides encapsulation for DOM and CSS, 
+allowing developers to create isolated, reusable components without style or DOM conflicts.
 
 control component
-input field can be control by react state like useState() control
-using useState
+Form data is controlled control by react state like useState() control using useState
+A controlled component is a form element whose value is controlled by React state.
 state can be predictable
 
 function ControlledForm() {
@@ -578,17 +615,19 @@ function UncontrolledForm() {
     alert(`Name: ${name}, Email: ${email}`);
   };
 }
-  
 
 use useRef 
+Form data is controlled by the DOM
 input field honi chahiye
 input field can be control by useRef() or javascript document like document.getElmentBy
 state can not be predictable.
 
 
 fetch vs axios:-
-fetch:-
-fetch is a built-in browser API used to make HTTP requests.
+axios:-
+Both Fetch API and Axios are used to make HTTP requests in JavaScript/React, 
+but Axios provides more features and cleaner syntax, 
+while Fetch is built-in.
 json.stringfy()
 fetch me two parameter(url, option)
 after response convert to json.stringfy()
@@ -600,8 +639,24 @@ only one parameter(option)
 data: normal object;
 response status.code we can error handle click easily.
 
+Drawbacks of Fetch ❌
+  Does not reject on HTTP errors (404, 500)
+  No request/response interceptors
+  No request timeout
+  Manual JSON conversion
 
-fragment use for remove extra div like child colum remove div
+Which One Should You Use?
+✔ Use Fetch when:
+  Simple requests
+  No extra features needed
+  Want zero dependencies
+
+✔ Use Axios when:
+  Large applications
+  Need interceptors
+  Need request cancellation
+  Better error handling
+  fragment use for remove extra div like child colum remove div
 
 
 pure component is a class component like useMemo
@@ -639,15 +694,10 @@ we can also passing element as props alternative
 
 
 28 What is the use of preventDefault method
-The preventDefault() method cancels the event if it is cancelable, meaning that the default action or behaviour that belongs to the event will not occur. For example, 
-prevent form submission when clicking on submit button and prevent opening the page URL when clicking on hyperlink are some common use cases.
-
-document
-  .getElementById("link")
-  .addEventListener("click", function (event) {
-    event.preventDefault();
-  });
-Note: Remember that not all events are cancelable.
+Browsers have built-in actions for certain events, for example:
+  Page reloads
+  click	Redirects to another page
+  preventDefault() cancels these default actions.
 
 
 // ● How can you improve performance of your react app?
@@ -662,7 +712,6 @@ Use useMemo to memoize expensive calculations.
 
 3. Minimize Third-Party Dependencies
 Only include necessary dependencies. Avoid heavy libraries unless indispensable.
-Tree-shake unused code with tools like Webpack.
 
 4. Lazy Loading Components
 	Load components only when they are needed, reducing the initial load time.
@@ -703,43 +752,16 @@ Batch multiple API requests where possible.
 Use CSS-in-JS solutions like Emotion or Styled-components for scoped styling.
 Remove unused CSS with tools like PurifyCSS.
 
-
-30 What is a service worker?
-A Service worker is basically a script (JavaScript file) that runs in the background, separate from a web page and provides features that don't need a web page or user interaction. 
-Some of the major features of service workers are Rich offline experiences(offline first web application development), periodic background syncs, 
-push notifications, intercept and handle network requests and programmatically managing a cache of responses.
-
-
-
-
-store:- it holds whole data of application
-reduce:- what manipulate that data when it recieved an action
-action:- what tells reducer to manipute the store data it carrrie the name and some oher data. 
-
 flow:-
 Reducer:- action ko change karne me help karenga
-
 main.js or index.js :- provider rape with store
-
 counter manage(any functinality):- counter_slice make multiple method or function
-
 store: counter_slice introduct in store
-
-
-
-fetch("https://example.com/api", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-    "X-CSRF-Token": "your_csrf_token",
-  },
-  body: JSON.stringify({ data: "some_data" }),
-});
 
 
 // de-bouncing
 // when we search bar like product name no function invoke each keybaord after search word few mili second function invoke it's call de-bouncing.
- // when we scroll and resize window or component that it stop unwantage or un-nessary function invoke using de-bouncing 
+// when we scroll and resize window or component that it stop unwantage or un-nessary function invoke using de-bouncing 
 
 
 import React, { useState, useEffect } from "react";
@@ -919,4 +941,44 @@ What is Diffing?
 Diffing is the algorithm React uses during reconciliation to compare the previous Virtual DOM tree with 
 the new Virtual DOM tree and determine what has changed.
 👉 Diffing helps React update the real DOM efficiently with minimum operations.
+
+
+Fiber Architecture (Concurrent Rendering)
+  React Fiber allows:
+  Interruptible rendering
+  Prioritization of updates
+  Non-blocking UI
+  High priority → user input
+  Low priority → background rendering
+Result
+  Smooth UI
+  No frame drops
+  Better UX on large apps
+Angular & Vue do not fully support concurrent rendering like React.
+
+
+doubt practical:-
+interceptors
+
+What is fallback in ReactJS?
+In React, fallback means what UI to show while something is loading or not ready yet.
+It is most commonly used with:
+React.Suspense
+Lazy loading (React.lazy)
+Error boundaries (fallback UI)
+
+Used when a component is lazy-loaded or waiting for async data.
+import { Suspense, lazy } from "react";
+const Profile = lazy(() => import("./Profile"));
+function App() {
+  return (
+    <Suspense fallback={<h2>Loading...</h2>}>
+      <Profile />
+    </Suspense>
+  );
+}
+
+👉 fallback UI shows until Profile is loaded
+
+
 

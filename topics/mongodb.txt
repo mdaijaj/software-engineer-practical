@@ -75,28 +75,11 @@ When to Choose MySQL vs. MongoDB?
 Choose MySQL if your application requires strong consistency, structured relationships, and ACID compliance (e.g., banking, finance, ERP).
 Choose MongoDB if your application needs high flexibility, scalability, and fast performance for large volumes of unstructured data (e.g., real-time analytics, social media, IoT).
 
-SQL vs. NoSQL: Key Differences
-SQL (Structured Query Language) and NoSQL (Not Only SQL) are two different types of database management systems.
-
-Feature	SQL (Relational Databases)	NoSQL (Non-Relational Databases)
-Data Structure	Uses structured tables with predefined schemas (rows & columns).	Uses flexible, schema-less data models like key-value, document, column, or graph.
-Schema	        Fixed schema with strict relationships (tables, primary keys, foreign keys).	Dynamic schema; no need for predefined structure.
-Query Language	Uses SQL (Structured Query Language) for querying and data manipulation.	Uses JSON-like queries, key-value access, or graph-based queries (depends on database type).
-Scalability	    Scales vertically (adding more power to a single server).	Scales horizontally (distributing data across multiple servers).
-Transactions	  Supports ACID (Atomicity, Consistency, Isolation, Durability) properties.	Often uses BASE (Basically Available, Soft state, Eventually consistent) model.
-Joins & Relationships	
-Strong support  for joins and foreign keys, ensuring relational integrity.	Limited or no support for joins; relationships handled at the application level.
-Performance	    Can slow down with large, complex queries (especially read-heavy workloads).	Faster for read/write-heavy applications due to denormalized structure.
-Flexibility	Less flexible—changing schema requires migration.	Highly flexible—schema can evolve over time.
-Best Use Cases	Financial systems, CRM, ERP, inventory management, e-commerce.	Big data, real-time analytics, IoT, social media, recommendation engines.
-
-
 dump database 
 mongodump --username your_username --password your_password --authenticationDatabase admin --out /path/to/output/directory
 or
 mongodump --uri="mongodb://13.127.232.191:21819 /vedobi" --forceTableScan
 restore:-
-
 
 virtual properties allow you to define computed or derived properties on your Mongoose models. 
 These virtual properties do not exist in the MongoDB document stored in the database; 
@@ -128,7 +111,7 @@ db.employees.aggregate([
   { $group: { _id: "$salary" } },  // Group by unique salaries
   { $sort: { _id: -1 } },          // Sort salaries in descending order
   { $skip: 1 },                    // Skip the highest salary
-  { $limit: 1 }                     // Get the second highest salary
+  { $limit: 1 }                    // Get the second highest salary
 ]);
 
 const highestSalary = await collection.findOne({}, { sort: { salary: -1 }, { salary: 1, _id: 0 } });
@@ -250,6 +233,7 @@ only display the title
 db.employees.find({},{title:1, _id: 0});
 
 
+
 show all document only key title not others
 {title: "ksisis"},
 {title: "rahul"},
@@ -312,7 +296,7 @@ query:-
 db.orders.aggregate([
   {
     $lookup: {
-      from: "customers",          // Collection to join (customers)
+      from: "cucustomersstomers",          // Collection to join (customers)
       localField: "customerId",   // Field from orders (customerId)
       foreignField: "_id",        // Field from customers (_id)
       as: "customerDetails"       // Name of the output array field
@@ -557,7 +541,6 @@ Index (B-Tree)
 ✅ 2. Use explain() to Analyze Queries
   db.users.find({ age: { $gt: 30 } }).explain("executionStats");
   This shows if MongoDB is scanning the entire collection or using an index.
-  You can answer:
 ✔ Is index used?
 ✔ Is query slow?
 ✔ How many docs scanned?
@@ -599,8 +582,6 @@ if (cached) return JSON.parse(cached);
 // DB call
 await redis.setEx(key, 300, JSON.stringify(data));
 
-
-🔟 Caching (Redis)
 // Read-through cache
 const cached = await redis.get(key);
 if (cached) return JSON.parse(cached);
@@ -677,7 +658,6 @@ example:-
   "lastLogin": Timestamp(1711185652, 1),
   "profilePic": BinData(0, "base64_encoded_data")
 }
-
 multiple module 
 
 

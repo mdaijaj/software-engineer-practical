@@ -5,10 +5,10 @@
 // Index =0;
 
 // Will run the for loop
-	
+
 // 	if(item!==0){
 // 	[arr[i],arr[index]] = [arr[index],arr[i]];
-	
+
 // Index++
 // }
 
@@ -47,7 +47,7 @@
 // })
 
 
-console.log(0.1 + 0.2 === 0.3) 
+console.log(0.1 + 0.2 === 0.3)
 // This happens because of how floating-point arithmetic works in JavaScript
 console.log(Math.abs(0.1 + 0.2 - 0.3) < Number.EPSILON); // true
 
@@ -72,19 +72,19 @@ console.log(Math.abs(0.1 + 0.2 - 0.3) < Number.EPSILON); // true
 
 
 
-const a = [1,2,3];
-const b = [1,2,3];
+const a = [1, 2, 3];
+const b = [1, 2, 3];
 c = '1,2,3';
 
 var d = a;
-console.log(d==a)
+console.log(d == a)
 
 // console.log(a.toString())
 // console.log(c)
-console.log(a==b)
-console.log(a===b)
-console.log(a==c)
-console.log(a===c)
+console.log(a == b)
+console.log(a === b)
+console.log(a == c)
+console.log(a === c)
 
 
 /*
@@ -99,10 +99,10 @@ a === c: false (different types: array vs string).
 */
 
 
-async function abc(){
-	for(let i=0;i<10;i++){
-		console.log(i)
-	}
+async function abc() {
+    for (let i = 0; i < 10; i++) {
+        console.log(i)
+    }
 }
 
 /*

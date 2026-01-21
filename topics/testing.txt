@@ -1,0 +1,11 @@
+pwac=progressing web app
+offiline notifications send
+
+optimization
+
+how to optimization loop if loop in millions users:
+if Componet shacking how to manage?
+if tree shaking how to handle or manage?
+inline css how to handle tree shacking
+5mb data size how will be store.
+how to handle big size of state how to handle big size of state

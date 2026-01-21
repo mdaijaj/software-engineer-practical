@@ -1,0 +1,207 @@
+1. What is event bubbling
+
+2. What is indexes in mongoDB
+
+3. Typeof indexed
+
+4. Explain me aggifration and aggiration pipelines
+
+5. What do you mean by lookup
+
+6. Which formate data are stored in mongoDB
+
+7. Difference between BSON and JSON
+
+8. What do you mean by clouser function ? Create a clouser function and explain it
+
+9. WHat do you mean by promise and async/await explain briefly and do they are both corelated
+
+10. Drawbacks of callback
+  
+11. Convert this callback function into a promised based function
+ 
+Function getData(callback) {
+
+  setTimeout(() => {
+
+    callback(null, "data received");
+
+  }, 1000);
+
+}
+
+12.Explain event loop and call satck in node are they corelated 
+
+13. SetTimeout and setImmediate differences
+
+14. Difference between blocking and non-blocking i/o
+
+15. What is statelessness in nodejs
+
+16. Explain the lifecycle method of API
+
+17.How request goes to the backend server 
+
+18. WHat do you mean by response middleware
+
+19. Create a custom middleware
+
+20. How to handle error in express Especially globally
+
+21. A = [1,3,5] B = [2,4,6]
+
+Merge these two sorted arrays
+
+res = [1,2,3,4,5,6] 
+
+Solve it
+
+22. What is copy and what do you mean by shallow and deep copy 
+
+23. Which will you prefer deep or shallow copy
+
+24. What is JSX 
+
+25. Difference between functional and class components
+
+26. When to use class over function?
+
+27. Rules of hooks
+
+28. Different between Virtual dom and jsx
+
+29. Create a debounce listner which will listen events only after 1-2  second and run in console?
+ 
+
+
+
+
+1.Find duplicate elements from array and write array of unique elements
+2.Find first unique element from string
+3.What is event loop 
+4.
+console.log('1')
+SetTimeout(()=>{
+console.log('2')
+promise(()=>{
+console.log('3')
+}),0
+}
+promise(()=>{console.log('4')
+setTimeout(()=>{console.log('5')},0)}),
+console.log('6')
+what is output ?
+5. Describe project on which you are worked
+6.what are different datatypes in js
+7. what is datatype of id used in mongodb schema
+8. use of libuv
+9.what is webhook
+10.which payment getway you have used
+11.used any third party services in backend
+ 
+
+rutuja:-
+hi Rutuja Nalawade poor candidate, unprepared. dsa, & js instincts need a lot of grooming.
+ 
+ 
+rhutuja interview
+ 
+Q 1]
+const input = ["a", "b", "a", "c", "b", "d"];
+ 
+output; ["a", "b", "c", "d"]
+ 
+tried an approach with 2 arrays, couldnt get. required hint for set.
+ 
+Q 2] Write a function in JavaScript that takes a string as input and returns the first character that does not repeat.
+nope
+ 
+ 
+Q 2] Event loop
+basic definition but not a clean deep dive.
+ 
+Q 3] output:
+ 
+console.log('1');
+setTimeout(() => {
+console.log('2');
+Promise.resolve().then(() => console.log('3'));
+}, 0);
+Promise.resolve().then(() => {
+console.log('4');
+setTimeout(() => console.log('5'), 0);
+});
+console.log('6');
+ 
+// wrong answer.
+ 
+Q] explain a feature of your project that you worked on.
+api + Db schema. 
+which schema:
+user schema.
+explain:
+first_name | last_name | educn | compnay
+ 
+Rutuja Nalawde - Reject
+ 
+ 
+
+
+ Mohd Aijaj- Javascript Skills
+2/5 -> Not able to understand promise chains and cant explain clearly use of this
+ 
+Coding skills
+3/5 -> Able to implement flatten function but has to execute function multiple times
+ 
+Technologies
+Kafka -> Less idea how it works , takes lot in answering any question
+ 
+Some Output based question
+ 
+const obj = { 
+prefix: 'BFC', 
+list: ['1', '2', '3'], 
+log() { 
+this.list.forEach(function (item) { 
+console.log(this.prefix + item); 
+}); 
+}, 
+};obj.log();
+ 
+// 2nd Output Question
+ 
+console.log(1) 
+setTimeout(() => { 
+console.log(2) 
+}, 10) 
+setTimeout(() => { 
+console.log(3)}, 0); 
+new Promise((_, reject) => { 
+console.log(4) 
+reject(5) 
+console.log(6) 
+}).then(() => console.log(7)) 
+.catch(() => console.log(8)) 
+.then(() => console.log(9)) 
+.catch(() => console.log(10)) 
+.then(() => console.log(11)) 
+.then(console.log) 
+.finally(() => console.log(12)) 
+console.log(13)
+ 
+// implement deep flatten
+// Asked About Kafka and its usecases
+ 
+Md. Aijaj - Interview Reject
+
+
+
+we have a frontend from coding to deployment how practices we can follow to make our application optimaizes
+how microservices communicate 
+how pub shub massages work 
+why we use redis 
+how to optimized aggregate pipeline 
+how indexing woks behind the sence 
+what is http cookies only 
+practical  - we have app user can book ride to go from A  to B also user can book a shearing ride  design  a database schema for that 
+practical  - flatten a json object 

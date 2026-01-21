@@ -3,20 +3,20 @@
 
 // using filter method
 
-let arr = [1,2,3,2,1,5]
+let arr = [1, 2, 3, 2, 1, 5]
 
-function removeDuplicate(arr){
-        return arr.filter((value,index)=>arr.indexOf(value) === index)
+function removeDuplicate(arr) {
+    return arr.filter((value, index) => arr.indexOf(value) === index)
 }
-console.log(removeDuplicate(arr));
+console.log(removeDuplicaterr));
 
 // using SET method
 /*
 This method sets a new object type with ES6 (ES2015) that allows you to create collections of unique values.
 */
 
-let arr1 = ["apple","manog","orange","orange","banana","apple"];
-function removeSet(arr){
+let arr1 = ["apple", "manog", "orange", "orange", "banana", "apple"];
+function removeSet(arr) {
     // return [new Set(arr)]       
     return [...new Set(arr)]
 }
