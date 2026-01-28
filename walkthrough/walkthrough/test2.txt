@@ -1,0 +1,170 @@
+related to project structure, security, CORS, sql joins, query optimization
+Like difference btw Postgres MongoDB
+Security used for api
+Cors
+Guidelines use white creating backend project
+Suppose you have to build insuarance app
+How would you build it?
+How would you handle security on node js code level?
+Whats is the difference between mysql and posgresql?
+What environment you have worked on?
+How would you debug your application?
+What tools you will use?
+What is cors?
+What is aws lambda? Give example where would you use in you project?
+What load balancer tool use
+Which cache tool you use
+What are the benefits of using redis
+Which databases and how you deside which you use postgresql mongodb sql
+What is your deployment process in organization
+Which cloud platform you use aws azure
+How you test your rest APIs
+What security features you implement for rest APIs
+How to prevent memory leak in nodejs
+ 
+What load balancer tool use
+Which cache tool you use
+What are the benefits of using redis
+Which databases and how you deside which you use postgresql mongodb sql
+What is your deployment process in organization
+Which cloud platform you use aws azure
+How you test your rest APIs
+What security features you implement for rest APIs
+ 
+Suppose you have to build insuarance app
+How would you build it?
+How would you handle security on node js code level?
+Whats is the difference between mysql and posgresql?
+What environment you have worked on?
+How would you debug your application?
+What tools you will use?
+What is cors?
+What is aws lambda? Give example where would you use in you project?
+ 
+Interview questions
+What is your current role?
+What are the different design pattern we can implement in the nodejs?
+In a scratch project how will you decide and implement the architecture, design pattern and all?
+how do you scale the nodejs project?
+What is CORS?
+CORS use cases?
+How will we implement the cors?
+How do you prevent memory leaks?
+What is worker thread?
+What is event loop?
+What is difference between mysql & postgresql?
+Have you worked on any cloud service?
+ 
+1. Explain your previous project.
+2. How can you implement the Stripe API, and what is the flow?
+3. How can you manage a  payment failure.
+3. How do you integrate third-party APIs, especially when something changes on the third-party platform?
+5. How can you implement webhooks?
+6. What is the flow for updating real-time data on the frontend?
+7. What is the event loop?
+8. Explain closures.
+ 
+How api can be called in Nest Js
+How to make a file injectable in Nest js
+How dependency injection works
+Nest js vs node js
+How express works inside Nestjs
+ORMs used in project
+Azure services used
+How to make sql injections
+Security used in node js
+TypeORM
+Authentication and authorisation
+How asynchronous function are handled in node js
+ 
+what is Node?
+what is event loop?
+what is callback hell? and how to prevent?
+How to secure the API?
+What is Token Based Auth?
+have you worked on NestJS?
+have you worked on GCP ?
+what orm do you use?
+did you worked on prisma?
+what is promises?
+how to call multiple APIS in promises? also if any one API is rejected how do you handle?
+ 
+1. Node js architecture in depth with v8engine, libuv, event loop
+2. Sql vs no sql
+3. How to handle security in node express
+4.cluster
+5. How to design database table
+6. Promises
+7. Azure develops
+8. Azure apm
+ 
+-------NodeJs------
+How Nodejs handles CPU intensive tasks?
+Explain event-loop in depth.
+What is a callback hell? How can we prevent it?
+What is Promise.all([])?
+Suppose we have passed 3 promises in a Promsie.all([]) and one of the promise failed then what will be the output?  (*Scenario based question)
+How do you design a scalable rest API?.
+What are middlewares?
+What is event driven programming?.
+What is Blob storage?.
+How we manage session in Nodejs?
+ 
+------NestJs------
+What is Dependency-Injection?.
+ 
+------SQL--------
+Difference between Delete, truncate, drop?.
+I have written query DELETE Table TRUNCATE TABLE without using where clause. what will be the output (*Scenario based question).
+How can we prevent SQL injection?.
+Difference between UNION and UNION ALL??
+Tell me the architecture of a project for insurance company and you need to create from scratch. (*Scenario based question).
+Do you know the difference between commit() and rollback()? how they work?
+What if I commit() then immediately rollback()? does this happen?
+ 
+SQL injections
+Streams and types, and where it is used
+Monolithic vs micro services
+How node js works
+How concurrency happens in node js and role of event loop
+Azure and cicd pipelines
+Global error handling
+Code structure for node project
+Security in apis
+ 
+Tell me about yourself.
+Tell me about Last Project.
+What is challenges faced? and how do you handle it?
+how node js works?
+what is cluster? how it is works?
+cluster has 8 cors. will it single core works on event loop?
+What is streams ?
+set-immidiate and set-timeout ?
+difference between sql and postgres
+difference between sql and nosql
+how many types of joins are there? explain all
+Do you know azure?
+What is kubernets and use?
+what is docker and use?
+ 
+Tell me about yourself.
+Tell me about Last Project.
+What is challenges faced? and how do you handle it?
+how node js works?
+what is cluster? how it is works?
+cluster has 8 cors. will it single core works on event loop?
+What is streams ?
+set-immidiate and set-timeout ?
+difference between sql and postgres
+difference between sql and nosql
+how many types of joins are there? explain all
+Do you know azure?
+What is kubernets and use?
+what is docker and use?
+system design of insurance.
+api gateway
+ACID
+why we use helmet?
+what is event emitter?
+socket.io use for?
+promise.all and .any difference?

@@ -1,6 +1,6 @@
 what is nodejs features and why we use nodejs for backend?
 what is callback?
-callback hell  How can you avoid callback hells
+callback hell How can you avoid callback hells
 promise and type
 event loop   
 how to handle multile req if nodejs single thread?  how to handle multile user reqeust Handle
@@ -193,7 +193,7 @@ There are four types of streams.
 facilitate reading operation.
 facilitate the writing operations
 facilitate both read and write operations. (use pipe line stream)
-Duplex stream that performs computations base  d on the available input.  (doubt need to example)
+Duplex stream that performs computations based on the available input.  (doubt need to example)
 
 1. Reading from a streams:
 const fs = require("fs");

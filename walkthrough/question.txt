@@ -1,0 +1,157 @@
+Design a database schema for Register & Login using JWT-based authentication with RBAC (Role-Based Access Control).
+How would you handle role-based access on the frontend so that only specific tabs/components are visible based on the user’s role?
+An API works fast in local environment but is slow in production.
+How would you debug and optimize the API, given that production data cannot be copied to the local database?
+A large form page is very slow to load and interact with.
+How would you optimize the performance of this page?
+What is rendering in React, and how does the React rendering lifecycle work?
+How do you prevent unnecessary re-rendering in a React application?
+What is your view on AI?
+const a = 'abcafkj'; Find the length of the longest substring without repeating characters.
+how node event loop works diff between node event loop and js evet loop
+which operation that block our main thread
+clusterning vs worker_thread  vs child proccesses 
+
+
+status code 402 , 202, 504
+what is use of MongoDB $facet
+what is $lookup  & use Case
+why node js feaster that other technologies with multithread
+node event loop , microtask , marcotask
+we have a large dataset and we want to read data from db & write in a file how you do that
+user upload file in FE  how we receive in BE and  where we store it  
+life cycle of api
+what is flow of login
+what is jwt, how it works
+what is Oauth & what it is diff from JWT
+do you know handlebar
+what is Multer , use case
+what is backpressure, how we handle that how .pipe()  work internally
+for write file what method you use  , fs vs multer
+cluster vs child proccesses
+find the unique (non repeating ) elem from array
+how we secure db from attacks  how you do input sanitization(code example)
+which operation block our event loop
+sql vs non-sql   when to use non-sql & when to use qsl
+how microservices do communicate
+do you know RabbitMQ  why we use
+microservices communication ways (rest api vs reabbitmq)
+what is memory leakages how we avoid that give me scenarios  where memory leakages occurs
+
+
+
+What is callback
+Do have core knowledge of html and css
+How to optimize app if only html and css used using only them
+Do you know about ci cd pipelines from github
+After completing code where do kept project   –    github
+ 
+Write program of prime number
+Sort array
+ 
+FullStack interview Neosoft Mumbai
+Behaviour should be polite and be 100 % present in interview
+What is js?
+Js is synchronous or asynchronous
+How it achieve asynchronous behavior
+What is useeffect and uselayoutEffect
+What is reconciliation
+What is react server side rendering
+Which framework used in nodejs
+What is middleware
+ 
+How verify user - authentication related que
+Which jwt library used and method and parameters
+What is cluster and co worker thread
+console.log(6>5>4)
+What is o/p   -  
+False  because 1>4  
+ 
+ 
+useEffect(() => console.log("1"));
+useLayoutEffect(() => console.log("2"));
+console.log("3");
+What is o/p?
+3  2  1
+
+
+
+Q. Tell me about yourself 
+ 
+Q 1. Debug code and find error in it
+useEffect(() => {
+  fetchData();
+}, [data]);
+ 
+const fetchData = async () => {
+  const res = await fetch("/api/users");
+  const data = await res.json();
+  setData(data);
+};
+ 
+ 
+Q 2. Optimize this code
+const expensiveCalc = () => {
+  console.log("Calculating...");
+  return count * 1000;
+};
+const result = expensiveCalc()
+ 
+ 
+Q 3. Write basic structure of api
+Q 4. Difference between context api and redux
+Q 5. In which situation redux will not prefer to use
+ 
+ok
+ 
+Q 1. Tell me about yourself  , your skills , technology you have worked 
+Q 2. Which project you have work , critical to implement 
+Q 3. What is Closure?
+Q 4. Difference between class component and functional component
+Q 5. How to implement unmount functionality in functional component  
+Q 6. const data = [
+  [{ name: 'abc’', age: 25 }],
+  [{ name: 'xyz', age: 30 }],
+  [{ name: ‘weu’', age: 28 }]
+];
+ 
+ 
+const searchName = 'abc';
+ 
+const matched = data.map(innerArr => {
+  // inner map for elements inside each inner array
+  return innerArr.map(item => {
+    if (item.name === searchName) {
+      console.log(innerArr); // print the full inner array
+      return innerArr;       // return the matching inner array
+    }
+  });
+}).flat().filter(Boolean); // flatten and remove undefined values
+ 
+console.log("Matched Arrays:", matched);
+ 
+Q 7. What is difference between axios and fetch
+Q 8. What is difference between forEach and Map
+Q 9. What is currying
+ 
+Q 1. tell about tech stack and project 
+Q 2.what is usememo and useeffect  in which situation used  real time example 
+Q 3. have you used custom hook 
+Q 4.global state management  
+Q 5.used rest api in frontend side explain how to used it action 
+Q 6.what is meta tag
+Q 7. what is meta data 
+Q 8. have use usecontext
+Q 9.Print prime number from 1 to 100
+Q 10. Print Fibonacci series
+ 
+Q 1. Tell about yourself
+Q 2. what is difference between authentication and authorization
+Q 3. what is indexing in database
+Q 4. have you used postgre sql and sql
+Q 5 .what is lazy loading 
+Q 6. which content display during loading component using lazy loading – error, white screen what exactly display
+Q 7. which type of content display through fallback 
+Q 8. what is use of React.suspense
+Q 9. sort 2D array 
+ 

@@ -1,0 +1,44 @@
+Asked questions primary related to SQL and DBMS and scenario based.
+Asked to design schema of transaction a payment system like venmo.
+Asked about relationship, indexing between tables and what should be the index in a schema.
+Asked about transaction, multi-step transaction and transaction deadlock.
+e.g What happens when two concurrent transactions attempt to commit changes on the same data, and how do database systems mitigate or resolve such conflicts?
+What is DAG in dbms
+Phantom read and dirty read on your tables,
+Primarily all questions are based on SQL and DBMS
+
+
+ Asked questions complete scenario based questions - 
+How will you handle 50000 requests per second which has surveys data to store efficiently.
+Microservices architecture related argumental questions. In short if this then how like wise.
+Design a schema for the amazon product buffer path for one product.
+
+Asked Questions in the interview 
+Brief self-introduction and background summary
+Designing a database for a playlist system with song upload/download and dynamic ordering based on counts
+Choosing the database type for a dynamic song leaderboard system and comparing MongoDB vs PostgreSQL vs MySQL
+Provide a SQL query to update upload/download counts and reorder songs in the playlist leaderboard
+Explain why SQL databases like PostgreSQL are preferred over MongoDB or other databases for this system
+Why does MongoDB exist if PostgreSQL is considered better?
+Design MySQL table schema and query for songs with upvotes and downloads, returning songs ordered by upvotes
+
+Schema Designed by me 
+ 
+CREATE TABLE songs{
+ id INT AUTO_INCREMENT PRIMARY KEY
+};
+ 
+CREATE TABLE songs{
+id INT AUTO_INCREMENT PRIMARY KEY,
+title VARCHAR(255) NOT NULL,
+artist VARCHAR(255) NOT NULL,
+Upvotes INt DEFAULT 0,
+downloads INT DEFAULT 0,
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+updated _at  DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+};
+ 
+ 
+SELECT id, title, artist, download
+FROM songs
+ORDER BY upvotes DESC, id ASC;
