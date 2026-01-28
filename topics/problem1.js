@@ -163,6 +163,21 @@ function CharactorCount(string) {
 }
 CharactorCount(string);
 
+
+// find unique element from array
+const arr5 = [1, 2, 2, 3, 4, 4, 5];
+const freq = {};
+for (const num of arr5) {
+  if (freq[num]) {
+    freq[num] += 1;
+  } else {
+    freq[num] = 1;
+  }
+}
+const unique = arr5.filter(num => freq[num] === 1);
+console.log(unique); // [1, 3, 5]
+
+
 // find each count:-
 const users = [
   { firstname: "aijaj", lastname: "khan", age: 25 },
@@ -473,6 +488,21 @@ let arr4 = [7, 8, 4, 2, 5, 9];
 let target = 6;
 Pairsum_target(arr4, target);
 
+
+function pairSum(arr, target) {
+  let map = new Map();
+  for (let item of arr) {
+    let diff = target - item;
+    if (map.has(diff)) {
+      return [diff, item];
+    } else {
+      map.set(item);
+    }
+  }
+}
+// let arr6 = [1, 2, 3, 4, 5, 6];
+// console.log(pairSum(arr6, 9))
+
 //19 intersection element from two array
 // function intersection(arr1, arr2) {
 //     return arr1.filter(x => arr2.includes(x));
@@ -616,6 +646,5 @@ console.log(arr);
 //   .then(console.log)
 //   .finally(() => console.log(12))
 // console.log(13)
-
 
 

@@ -294,6 +294,12 @@ useContext:-
   instead of redux for data pass
   component a pass to component b pass component c;
   prop drilling se bachne ke liye useContext() use karte hai
+  
+  Context API is a built-in React feature used to share data globally without prop drilling.
+  How Context API works?
+    Create context
+    Wrap components with Provider
+    Consume data using useContext
 
 
 useReducer:-
@@ -335,7 +341,15 @@ function CustomTextInput(props) {
 
 
 Redux Data Flow:-
+Redux is a predictable global state management library.
 Action → Reducer → Store → View (React Component)
+UI → dispatch(action)
+      ↓
+   reducer (pure function)
+      ↓
+   store (single source of truth)
+      ↓
+UI re-renders
 
 1.Action
 2.Reducer

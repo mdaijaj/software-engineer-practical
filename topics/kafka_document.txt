@@ -1,0 +1,25 @@
+zooker:- all manage kafka topic partition consumer self balancing kafka use zooker manage all these things
+zooker service use
+
+
+
+
+reallife problem solved
+project functionality
+
+coding start:-
+docker run -p 2181:2181 zookeeper  //zookeeper service start pull first time
+docker run -p 9092:9092 \
+kafka //kafka run 
+
+
+admin : infratecture
+broker: service is working 9092
+create topics: []
+create partition: []
+
+client
+admin
+producer
+consumer
+

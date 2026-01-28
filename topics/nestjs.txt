@@ -40,6 +40,21 @@ nest generate provider <provider-name>
 nest generate guard <guard-name>
 
 
+why we use nestjs?
+openion framework we there are some king of rules or archtechture we following
+but express is unopenion framework all dev own rules flexibility difficult to uderstand other code.
+because all dev different way coding style.
+but in nest js is sturcture ans scalable
+
+express framework limitation:-
+no well structure
+minimalist web app
+
+nestjs:
+typescript full supported
+
+
+
 
 What are guards in NestJS?
 Answer: Guards are used to implement authentication and authorization in NestJS. They determine whether a request should be allowed to proceed 
@@ -362,4 +377,10 @@ jo bhi chij dependencies ke lite use hoti hai use hi provider kahte hai
 
 
 
+
+project setup:-
+nest new project_name
+npm run start
+
+dist is comiler folder
 

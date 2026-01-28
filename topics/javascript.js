@@ -10,7 +10,7 @@ function createTaxCalculator(state, taxRate) {
   };
 }
 
-// Creating tax calculators for different states
+// Creating tax calculators for different stat
 const californiaTaxCalculator = createTaxCalculator('California', 0.0725);  // 7.25% tax rate
 const newYorkTaxCalculator = createTaxCalculator('New York', 0.08875);      // 8.875% tax rate
 

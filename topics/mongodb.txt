@@ -1,7 +1,6 @@
 20 important question
 1 what is mysql and MongoDB Features const and pros
 2 What are the difference between NoSQL and SQL
-3 How to establish MongoDB database connection in a node application? mogoose.connection(())
 4 What are virtual property in mongoose
 5 second highest salary in monggodb
 7 join all
@@ -223,15 +222,13 @@ Video streaming platform	Both (large scale + no downtime)
 projection:-
 Projection in MongoDB is used to select specific fields from a document instead of retrieving the entire document. This helps in 
 reducing data transfer, improving query performance, and optimizing
+only display the title 
 db.collection_name.find({}, key: 1)
+db.employees.find({},{title:1, _id: 0});
 
 {_id: 87455431577, title: "ksisis"},
 {_id: 87455478797, title: "rahls"},
 {_id: 87455478897, title: "how are you"},
-
-only display the title 
-db.employees.find({},{title:1, _id: 0});
-
 
 
 show all document only key title not others
@@ -387,7 +384,7 @@ db.students.aggregate([
     $unwind: "$subjects"
   }
 ])
-
+subjects
 output:-
 [
   {
@@ -672,4 +669,31 @@ db.users.createIndex({ status: 1, createdAt: -1 })
 📌 This index is on two fields: status and createdAt
 
 
+✅ Example 1: Dashboard Data (most common)
+Total orders
+Total completed orders
+Total revenue
+🧩 Aggregation using $facet
+db.orders.aggregate([
+  {
+    $facet: {
+      totalOrders: [
+        { $count: "count" }
+      ],
+      completedOrders: [
+        { $match: { status: "completed" } },
+        { $count: "count" }
+      ],
+      totalRevenue: [
+        { $group: { _id: null, revenue: { $sum: "$amount" } } }
+      ]
+    }
+  }
+])
 
+📤 Output
+{
+  totalOrders: [{ count: 4 }],
+  completedOrders: [{ count: 3 }],
+  totalRevenue: [{ revenue: 1700 }]
+}

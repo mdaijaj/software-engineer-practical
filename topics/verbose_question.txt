@@ -1,0 +1,80 @@
+type of index?
+how to secure api?
+two differnet collection how to join two collection if there are 1 millions users of each?
+what is aggregatation why use it?
+event driven architecture?
+how to communicate two microservices?
+authentication jwt and Oaumake a product of catelog?
+why choose express?
+what is rate-limit why we use?
+what is event-driven architechture?
+what is joy?
+what is cluster why we use cluster?
+two component same hirarchy how to data pass?
+what is state management?
+ssr?
+usecallback usememo?
+reallife examples of hooks
+how to secure api?
+where is use dsa in your previous project or other?
+what is validatation tools?
+
+
+1. What do you mean by react and why to use it specific reason?
+
+2. How will you optimise heavy calculation 
+
+3. React fibber architecture 
+
+4.What is the main use f JSX explain me in depth with the help of example or scenario
+
+5. What is the more library you can use in react to optimise it 
+
+6. Difference Context API and Redux why and how it work why to use context API more and why not to redux
+
+7. Let say we have a form and it needs to fill data by user and by mistake the page gets referees how will you handle this problem 
+
+8. React hook persistence 
+
+9. Why react hook needed more preference
+
+10. Can I store state in react hook if no the whey and if yes explain with example and code 
+
+11. What is synthetic event in react explain 
+
+12. If our code is shift to production then what pros and cons we should take for backend and frontend how will you optimise
+
+13. For multiple browser how will you optimise it 
+
+14. As a senior software developer why we need tech stacks explain me explain me your projects in depth and why you have use this 
+
+15. Why this tech stack need and also how you see in the future
+
+16. What is the future of AI and LLM Modals 
+
+17. What is node and why it is used why V8 engine only 
+
+18. What is blocking and non blocking code in node js explain with example 
+
+19. Is node js single thread 
+
+20 If it is multithread or single thread then explain me node runs a heavy computes works in background 
+
+21. Tell me order of execution and why this only execution is followed 
+
+22. What is worker thread explain me with the code 
+
+23. Why asynchronous is more preferred that blocking or nonblocking code 
+
+24. Tell other best approx. for using blocking and non blocking approach need a specific syntax 
+
+25. Adding a console.log at the end make the blocking function execute or not 
+
+26. Let have a senecios base the you have make a file in that 1 billion requests are coming and then how will you design the schema of the dropdown in that also design the folder structure don't make the CURD part only the main logic
+ 
+There were more questions I dont remeber!!
+ 
+ 
+ 
+ 
+

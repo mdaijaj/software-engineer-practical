@@ -582,6 +582,11 @@ event EventEmitter   (event emit)
 event listener 
 event handlers
 
+An architecture pattern where components communicate by producing and consuming events, instead of direct requests.
+Services are loosely coupled
+React to events asynchronously
+Often implemented using message brokers (Kafka, RabbitMQ) or in-process events.
+
 
 setTimeout:
 Runs once after a delay
@@ -952,3 +957,19 @@ horizantal scalling
 libuv:-
 libuv is the engine that makes nodejs asynchonous , non-blocking and high performance.
 libuv is the engine behind Node.js that handles async operations and the event loop.
+
+
+const rateLimit = async (req, res, next) => {
+  const key = `rate:${req.ip}`;
+  const count = await client.incr(key);
+
+  if (count === 1) {
+    await client.expire(key, 60);
+  }
+
+  if (count > 100) {
+    return res.status(429).send("Too many requests");
+  }
+
+  next();
+};

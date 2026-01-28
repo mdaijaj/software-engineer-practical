@@ -1,23 +1,23 @@
-class Product{
+class Product {
     private student_name: string; //this is can we access only block level
     protected price: number;   //protect we can access after make child
     pId: number;
-    isOrdered= false
-    inCard=false;
-    constructor(student_name: string, price: number, pId: number){
-        this.student_name= student_name,
-        this.price= price,
-        this.pId= pId
+    isOrdered = false
+    inCard = false;
+    constructor(student_name: string, price: number, pId: number) {
+        this.student_name = student_name,
+            this.price = price,
+            this.pId = pId
     }
-    addToCart(): void{
-        this.inCard=true
+    addToCart(): void {
+        this.inCard = true
     }
-    buyProduct(): string{
-        if(this.inCard){
+    buyProduct(): string {
+        if (this.inCard) {
             return `product ${this.student_name} is ordered in ${this.price}`
-        }else {
-            return ` No product in cart`      
-        }                                                     
+        } else {
+            return ` No product in cart`
+        }
     }
 }
 
@@ -28,11 +28,11 @@ class Product{
 // console.log(product.buyProduct())
 
 
-class Order extends Product{
-    constructor(){
+class Order extends Product {
+    constructor() {
         super("laptop", 100000, 403)
     }
-    getPrice(){
+    getPrice() {
         return this.price
     }
 }
@@ -42,5 +42,5 @@ class Order extends Product{
 // console.log(product.price)
 
 
-var order= new Order();
+var order = new Order();
 console.log("order", order.getPrice())

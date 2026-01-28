@@ -1,0 +1,40 @@
+status code 402 , 202, 504
+what is use of MongoDB $facet
+what is $lookup  & use Case
+why node js faster that other technologies with evnt other is multithread
+node event loop , microtask , marcotask
+we have a large dataset and we want to read data from db & write in a file how you do that
+user upload file in FE  how we receive in BE and  where we store it  
+life cycle of api
+what is flow of login
+what is jwt, how it works
+what is Oauth & what it is diff from JWT
+do you know handlebar
+what is Multer , use case
+what is backpressure, how we handle that how .pipe()  work internally
+for write file what method you use  , fs vs multer
+cluster vs child proccesses
+find the unique (non repeating ) elem from array
+how we secure db from attacks  how you do input sanitization(code example)
+which operation block our event loop
+sql vs non-sql   when to use non-sql & when to use sql
+how microservices do communicate
+do you know RabbitMQ  why we use
+microservices communication ways (rest api vs reabbitmq)
+what is memory leakages how we avoid that give me scenarios  where memory leakages occur
+RISK conditions
+FUZY SEARCH
+aws
+Design a database schema for Register & Login using JWT-based authentication with RBAC (Role-Based Access Control).
+How would you handle role-based access on the frontend so that only specific tabs/components are visible based on the user’s role?
+An API works fast in local environment but is slow in production.
+How would you debug and optimize the API, given that production data cannot be copied to the local database?
+A large form page is very slow to load and interact with.
+How would you optimize the performance of this page?
+What is rendering in React, and how does the React rendering lifecycle work?
+How do you prevent unnecessary re-rendering in a React application?
+What is your view on AI?
+const a = 'abcafkj'; Find the length of the longest substring without repeating characters.
+how node event loop works diff between node event loop and js evet loop
+which operation that block our main thread
+clusterning vs worker_thread  vs child processes 

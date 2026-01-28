@@ -1,0 +1,21 @@
+What is React
+React & Next.js — SSR in Next.js
+SSR-related Next.js questions:
+What is SSR in Next.js and how it works
+Difference between SSR, SSG, and CSR
+SSR performance benefits
+Common SSR issues & optimization
+ 
+IndexedDB Questions:
+ 
+What is IndexedDB
+IndexedDB vs LocalStorage vs SessionStorage
+Real-world scenarios using IndexedDB
+Lazy Loading & Suspense
+Virtual DOM & Reconciliation Algorithm
+Higher-Order Components — code + real-world use cases
+Flatten Array without using built-in methods — coding
+Memoization techniques — scenario-based questions
+Security — XSS, CSRF, cookies, SameSite, auth-related questions
+Many React scenario-based questions
+Output-based JavaScript & React questions
