@@ -1,22 +1,22 @@
 let p1 = function fun1() {
     return new Promise((resolve, reject) => setTimeout(() => resolve('a'), 2000));
-   };
-    
-   let p2 = function fun1() {
+};
+
+let p2 = function fun1() {
     return new Promise((resolve, reject) => setTimeout(() => resolve('b'), 1000));
-   };
-    
-   let p3 = function fun1() {
+};
+
+let p3 = function fun1() {
     return new Promise((resolve, reject) => setTimeout(() => resolve('c'), 3000));
-   };
-    
-   (async () => {
+};
+
+(async () => {
     console.log(1);
     console.log(await p1());
     console.log(await p2());
     console.log(await p3());
     console.log(10);
-   })();
+})();
 
 
 // Hoisting

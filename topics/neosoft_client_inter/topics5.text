@@ -1,0 +1,30 @@
+ 1. What problems does React face in large applications?
+ 2. How does the Virtual DOM work, and why is it useful?
+ 3. Can Hooks replace Redux? When yes, when no?
+ 4. How do you manage state in a big React app?
+ 5. How do you improve performance in large component trees?
+ 6. What is React Strict Mode, and why do we use it?
+ 7. How do you avoid unnecessary re-renders?
+ 8. What is the difference between functional and class components?
+ 9. What is React Fiber, and why does it matter?
+10. How do you handle side effects in React?
+11. When should you use useMemo vs useCallback?
+12. How do you build and validate dynamic forms?
+13. What is lazy loading, and how does it improve performance?
+14. How do you handle errors using Error Boundaries?
+15. Why is Server-Side Rendering (SSR) important?
+16. What are the different ways to style React components?
+17. How can sibling components share data without Redux?
+18. How do you fetch data using useEffect?
+19. How do you handle async code in React?
+20. How do you re-render a component when the window resizes?
+21. When should you use React Context?
+22. How does React Router support dynamic routing?
+23. What is the difference between controlled and uncontrolled components?
+24. How do you optimize performance for large lists or tables?
+25. Why does shallow vs deep comparison matter in React?
+26. How does React handle async state updates?
+27. How do you create custom hooks?
+28. What are Higher-Order Components (HOCs)?
+29. How do you implement a debounced search feature?
+30. How does React efficiently update the DOM?

@@ -181,7 +181,7 @@ output:-
 replication or replica set (it's a all databases combination)
 A replica set is a group of MongoDB servers that maintain the same data set, providing high availability.
 If the primary server fails, one of the secondary servers automatically becomes the primary.
-duplicate of server data asynchoronous manner
+duplicate of server data asynchoronous manner.
 
 Key Components of a Replica Set
 Primary Node – Handles read and write operations.
@@ -224,13 +224,11 @@ Projection in MongoDB is used to select specific fields from a document instead 
 reducing data transfer, improving query performance, and optimizing
 only display the title 
 db.collection_name.find({}, key: 1)
-db.employees.find({},{title:1, _id: 0});
-
 {_id: 87455431577, title: "ksisis"},
 {_id: 87455478797, title: "rahls"},
 {_id: 87455478897, title: "how are you"},
 
-
+db.employees.find({},{title:1, _id: 0});
 show all document only key title not others
 {title: "ksisis"},
 {title: "rahul"},
@@ -523,7 +521,7 @@ MongoDB scans every document
 Time complexity: O(n)
 
 Very slow for large collections
-✅ 1. Use Indexing
+✅ 1. Using Indexing
   db.users.createIndex({ email: 1 });
 After indexing, the query avoids full collection scans.
 MongoDB directly jumps to matching documents
@@ -578,11 +576,6 @@ const cached = await redis.get(key);
 if (cached) return JSON.parse(cached);
 // DB call
 await redis.setEx(key, 300, JSON.stringify(data));
-
-// Read-through cache
-const cached = await redis.get(key);
-if (cached) return JSON.parse(cached);
-// DB call
 
 1️⃣1️⃣ Sharding (Horizontal Scaling)
 MongoDB
@@ -669,6 +662,8 @@ db.users.createIndex({ status: 1, createdAt: -1 })
 📌 This index is on two fields: status and createdAt
 
 
+$facet is used in MongoDB Aggregation Pipeline to run multiple aggregation pipelines in a single query 
+and return multiple results at the same time.
 ✅ Example 1: Dashboard Data (most common)
 Total orders
 Total completed orders
@@ -697,3 +692,31 @@ db.orders.aggregate([
   completedOrders: [{ count: 3 }],
   totalRevenue: [{ revenue: 1700 }]
 }
+
+
+🔹 how to secure in MongoDB Security Strategies? 🔐:-
+1️⃣ Enable Authentication & Authorization
+security:
+  authorization: enabled
+✔ Use Role-Based Access Control (RBAC)
+
+2️⃣ Use Strong Roles (Least Privilege)
+❌ Avoid:
+readWriteAnyDatabase
+
+
+3️⃣ Enable TLS / SSL Encryption
+✔ Encrypt data in transit
+✔ Mandatory in production
+
+
+
+MongoDB Security Checklist (Interview Gold ⭐)
+✅ Authentication enabled
+✅ Role-based access control
+✅ Firewall & private network
+✅ TLS encryption
+✅ Input validation (NoSQL injection prevention)
+✅ Secrets in env variables
+✅ Logs & monitoring
+✅ Backups & recovery

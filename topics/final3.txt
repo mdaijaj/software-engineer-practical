@@ -1,0 +1,17 @@
+6. Worked with Redis?
+   ➤ Why is Redis used?
+   ➤ How did you use it in your project?
+
+7. Worked with Docker?
+   ➤ How did you use it in your project?
+
+user-based access control for components.
+4. Knowledge of Kubernetes + Docker?
+7. How does a Load Balancer work? When and why to use it?
+8. Scenario: 10 million users – how would you handle it?
+libuv thread pool
+cluster vs child proccesses
+do you know RabbitMQ  why we use
+aws
+A large form page is very slow to load and interact with.
+clusterning vs worker_thread  vs child processes 

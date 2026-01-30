@@ -21,7 +21,7 @@ sql vs non-sql   when to use non-sql & when to use sql
 how microservices do communicate
 do you know RabbitMQ  why we use
 microservices communication ways (rest api vs reabbitmq)
-what is memory leakages how we avoid that give me scenarios  where memory leakages occur
+what is memory leakages how we avoid that give me scenarios  where memory leakages occurred
 RISK conditions
 FUZY SEARCH
 aws

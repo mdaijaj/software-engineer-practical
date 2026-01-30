@@ -648,3 +648,19 @@ console.log(arr);
 // console.log(13)
 
 
+
+let username = "aijaj";
+let obj3 = {};
+let result2 = [];
+for (let i of username) {
+  if (!obj3[i]) {
+    obj3[i] = 1
+  } else {
+    obj3[i] += 1
+  }
+}
+let ans = "";
+for (const [key, value] of Object.entries(obj3)) {
+  ans += key + value
+}
+console.log(ans)
