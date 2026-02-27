@@ -73,8 +73,22 @@ what is validatation tools?
 26. Let have a senecios base the you have make a file in that 1 billion requests are coming and then how will you design the schema of the dropdown in that also design the folder structure don't make the CURD part only the main logic
  
 There were more questions I dont remeber!!
- 
- 
- 
- 
 
+
+face to face:-
+project tach stack
+make scheme 
+database product table design 
+which orm use?
+counter questions on project?
+cv which you mention asked related these things
+from scrach project setup how to start how to do? make logic check think level.
+explain clear concept and clarity answer and question cleared
+make database design derived association
+life me optimization kon se project me kiya hai
+decition why we use this?
+erp explian all main features using example
+in your project for optimization idea how to action
+react profiler
+component hirarchy treee structure
+why you use this language or tech stack counter

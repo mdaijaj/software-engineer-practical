@@ -1,0 +1,25 @@
+tech stack:-
+mongodb
+mysql
+angular
+orm:- sequlize, mongoose 
+
+1. hrms RBAC
+2. sails marketting
+3. expanse management
+4. learning management  course  management
+5. asset management
+6. audit management
+7. salary slip
+8. prequipment management
+9. vendor Managment
+
+
+1. zoho invoice generate in pdf
+2. payment structure generate using some dynamic code base formulla
+3. leave policy 
+4. bulk email send base on department all imployee
+
+
+
+

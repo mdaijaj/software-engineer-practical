@@ -61,9 +61,9 @@ if (!fs.existsSync(uploadDir)) {
 
 // Route to handle file upload
 app.post('/upload', (req, res) => {
-    const form = formidable({ 
+    const form = formidable({
         multiples: false, // Handle one file at a time
-        uploadDir: uploadDir, 
+        uploadDir: uploadDir,
         keepExtensions: true
     });
 
@@ -73,7 +73,7 @@ app.post('/upload', (req, res) => {
         }
 
         const uploadedFile = files.file; // Assuming the file field is named 'file'
-        
+
         // Create read and write streams for the file
         const readStream = fs.createReadStream(uploadedFile.filepath);
         const writeStream = fs.createWriteStream(path.join(uploadDir, uploadedFile.originalFilename));

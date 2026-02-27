@@ -1,34 +1,3 @@
-what is nodejs features and why we use nodejs for backend?
-what is callback?
-callback hell How can you avoid callback hells
-promise and type
-event loop   
-how to handle multile req if nodejs single thread?  how to handle multile user reqeust Handle
-What Is EventEmitter In NodeJs
-middleware
-synchonous vs asynchonous?b
-What are JWT?  What are disadvantages of using jwt based authentication?
-buffer example
-cookies session localstorage
-What are disadvantages of using session based authentication? 
-What Are The Key Features Of NodeJs?
-core module ?
-What are streams in Nodejs Explain the different types of streams present in Nodejs What is Piping in
-packages json vs packages.lock.json
-List down the major security implementations within Node.js
-repl example
-with async await
-What Is A Child process Module In NodeJs?
-between spawn() and fork() methods in Node.js?
-what is npm? 
-cluster 
-worker thread ? 
-what is helmet?
-
-
-
-
-answer:-
 1. What Are The Key Features Of NodeJs?
 1. Asynchronous and Non-blocking I/O
   - Event-Driven Architecture:- Node.js uses an event-driven, non-blocking I/O model. 
@@ -39,7 +8,6 @@ exam:-
 function fetchData() {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
-            resolve('Data fetched');
         }, 2000);
     });
 }
@@ -200,7 +168,7 @@ Transform stream:- for modifying or transforming data as it read or write.  zlib
 1. Reading from a streams:
 const fs = require("fs");
 let data = "";
-
+LabelBl
 // Create a readable stream
 const readerStream = fs.createReadStream("file.txt");
 
@@ -343,14 +311,12 @@ network application
 
 
 10 What are the tasks that a middleware can do?
-Middleware functions can perform the following tasks:
 A middleware is a simple function that has the ability to handle incoming requests and outbound response objects.
 middleware is sitting between req and response
 
 Execute any code.
 Make changes to the request and the response objects.
 End the request-response cycle.
-Call the next middleware function in the stack. 
 
 const authMiddleware = (req, res, next) => {
     if (req.headers.authorization === 'Bearer my-secret-token') {
@@ -528,7 +494,7 @@ why use buffer?
 stream procesed data in chunks
 buffer temporarily store these chunk until the stream processes them.
 
-
+processes
 
 21 How does Nodejs handle the child threads? (doubt need practical example)
 Node.js is a single threaded process and doesn’t expose the child threads or thread management methods. But you can still make use of the child threads 
@@ -548,13 +514,41 @@ We can verify its version using the following command-
 
 
 24. What is load balancer and how it works?
-A load balancer is a process that takes in HTTP requests and forwards these HTTP requests to one of a collection of servers. 
-Load balancers are usually used for performance purposes: if a server needs to do a lot of work for each request, one server might not be enough, but 2 servers alternating handling incoming requests might.
+What is a Load Balancer?
+A load balancer distributes incoming network traffic or requests across multiple servers, 
+ensuring high availability, reliability, and scalability.
+It acts as a traffic manager between clients and backend servers.
+
+🧩 Why We Use Load Balancers
+Scalability
+Spread traffic across multiple servers
+Prevent a single server from being overloaded
+
+High Availability
+If one server goes down, traffic is rerouted
+
+Performance
+Reduces response time
+Can serve content from the least busy server
+
+Security / SSL Termination
+
+Some load balancers handle HTTPS and protect backend servers
 1. Using cluster module:
 cluster:-
 server ka copy
 its handle of traffic
 
+         ┌─────────────┐
+         │   Client    │
+         └─────┬───────┘
+               │
+       ┌───────▼────────┐
+       │ Load Balancer  │
+       └───────┬────────┘
+       ┌───────┼────────┐
+       ▼       ▼        ▼
+    Server1  Server2   Server3
 
 
 25 How does the cluster module work in Node.js?
@@ -598,11 +592,20 @@ event EventEmitter   (event emit)
 event listener 
 event handlers
 
-An architecture pattern where components communicate by producing and consuming events, instead of direct requests.
-Services are loosely coupled
-React to events asynchronously
-Often implemented using message brokers (Kafka, RabbitMQ) or in-process events.
+Event-Driven Architecture is a design pattern where services communicate asynchronously through events instead of direct api calls. 
+A producer emits an event to a broker like Kafka or RabbitMQ, and multiple consumers react independently. 
+This provides :-
+Traditional	        Event-Driven
+Direct API calls	  Asynchronous events
+Tightly coupled	    Loosely coupled
+Synchronous	        Async
+Hard to scale	      Highly scalable
 
+async service
+  Apache Kafka
+  RabbitMQ
+  Amazon SNS & SQS
+  Redis (Pub/Sub)
 
 setTimeout:
 Runs once after a delay
@@ -698,9 +701,32 @@ app.use(helmet());
   Content-Security-Policy
 
 3. Authentication (JWT – Most Common)
-Use JWT (JSON Web Token) for API authentication.
+Use JWT (JSON Web Token) for API authentication and authorization
+A JWT has 3 parts, separated by dots (.):
+1️⃣ Header  : Algorithm used to sign the token
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+
+2️⃣ Payload (Claims)
+{
+  "userId": "123",
+  "role": "admin",
+  "iat": 1700000000,
+  "exp": 1700000900
+}
+
+3️⃣ Signature
+HMACSHA256(
+  base64(header) + "." + base64(payload),
+  secretKey
+)
+✔️ Ensures token authenticity
+
 import jwt from "jsonwebtoken";
 const token = jwt.sign({ userId: user._id },process.env.JWT_SECRET,{ expiresIn: "1h" });
+
 
 4. Authorization (Role-Based Access Control)
 
@@ -989,3 +1015,54 @@ const rateLimit = async (req, res, next) => {
 
   next();
 };
+
+
+which operation block our event loop
+short:-
+“Synchronous I/O, CPU-heavy computation, large JSON processing, infinite loops, and blocking crypto operations 
+block the Node.js event loop.”
+
+1️⃣ Synchronous (Blocking) APIs
+These stop the event loop until they finish.
+fs.readFileSync('big.txt');
+fs.writeFileSync('out.txt', data);
+crypto.pbkdf2Sync(...);
+✅ Blocks all incoming requests
+
+2️⃣ CPU-Intensive Computation
+Even if written inside async/await, CPU work blocks.
+
+for (let i = 0; i < 1e9; i++) {}
+  Heavy loops
+  Image/video processing
+  Encryption
+  Large data sorting
+  Complex calculations
+
+3️⃣ Large JSON Operations
+JSON.parse(hugePayload);
+JSON.stringify(hugeObject);
+
+4️⃣ Infinite / Long-running Code
+while (true) {}
+
+6️⃣ Microtask Starvation
+process.nextTick(() => process.nextTick(() => {}));
+Blocks I/O callbacks from executing.
+
+
+🟢 What does NOT block the Event Loop
+Async DB calls
+Async file I/O
+HTTP requests
+setTimeout, setImmediate
+Promises waiting on I/O
+
+🛡️ How to Avoid Blocking
+
+Use async APIs
+Use Streams for large data
+Offload CPU work to:
+Worker Threads
+Child Processes
+Use job queues (BullMQ, RabbitMQ)

@@ -32,12 +32,12 @@ function flattenArray(arr) {
     let result = [];
 
     for (let i = 0; i < arr.length; i++) {
-        console.log("kkk", Array.isArray(arr[i]), arr[i] )
+        console.log("kkk", Array.isArray(arr[i]), arr[i])
         if (Array.isArray(arr[i])) {
-            result = result.concat(flattenArray(arr[i]));
+            flattenArray(arr[i])
         } else {
             result.push(arr[i]);
-        } 
+        }
     }
     return result;
 }
@@ -63,9 +63,9 @@ function pascals(numRows) {
             if (col === 0 || col === row - 1) {
                 arr.push(1);
             } else {
-                console.log("firstval", result[row-2][col-1])
-                console.log("secondvalue", result[row-2][col])
-                arr.push((result[row-2][col-1] + result[row-2][col]));
+                console.log("firstval", result[row - 2][col - 1])
+                console.log("secondvalue", result[row - 2][col])
+                arr.push((result[row - 2][col - 1] + result[row - 2][col]));
             }
         }
         result.push(arr);
@@ -93,23 +93,22 @@ function pascals(numRows) {
 
 
 var lectures = new Schema({
-    name     : String
-  , body      : String
-  , date      : Date
-  });
+    name: String
+    , body: String
+    , date: Date
+});
 
 
-  var class_tearch = new Schema({
-    name     : String
-  , body      : String
-  , date      : Date
-  });
-  
-  
-  var teachers = new Schema({
-    id    : ObjectId
-  , tearcher_name     : String
-  , tearcher_classses  : [class_tearch]
- 
-  });
-  
+var class_tearch = new Schema({
+    name: String
+    , body: String
+    , date: Date
+});
+
+
+var teachers = new Schema({
+    id: ObjectId
+    , tearcher_name: String
+    , tearcher_classses: [class_tearch]
+
+});

@@ -25,6 +25,8 @@ typescript is fancy and much more powerfull manner
 stop run time error
 type and safety for not allow different data type operations
 
+file run on typescript continues
+npx tsc app.ts
 
 file run on typescript continues
 npx tsc app.ts --watch

@@ -1,3 +1,72 @@
+Vernost Face-to-Face Interview Questions
+ 
+Round 1 – Technical Questions
+-----------------------------
+1. Given an array arr = [1,2,2,3,4,4], find only unique elements
+   ➤ Using methods
+   ➤ Without using methods
+ 
+2. Reverse a string
+   ➤ With built-in method
+   ➤ Without built-in method
+ 
+3. Write a MongoDB Aggregation Pipeline and explain each stage.
+ 
+4. Explain the purpose of:
+   ➤ $unwind
+   ➤ $project
+   ➤ $lookup
+ 
+5. MongoDB Indexing – difference between single and compound indexes.
+ 
+6. Worked with Redis?
+   ➤ Why is Redis used?
+   ➤ How did you use it in your project?
+ 
+7. Worked with Docker?
+   ➤ How did you use it in your project?
+ 
+8. How does Angular handle component communication (especially interdependent components)?
+ 
+9. What is middleware in Node.js?
+   ➤ Have you implemented custom middleware?
+   ➤ Explain with use case.
+ 
+10. How does Node.js handle concurrency?
+ 
+11. Explain MongoDB Replication.
+ 
+12. Write logic for user-based access control for components.
+ 
+ 
+Round 2 – DevOps + System Design + Angular Deep Dive
+-----------------------------------------------------
+1. What is HttpInterceptor in Angular and how do you use it?
+ 
+2. MongoDB Optimization and Security strategies?
+ 
+3. Angular build taking 30+ mins – how would you optimize?
+ 
+4. Knowledge of Kubernetes + Docker?
+ 
+5. How do you perform API Monitoring?
+ 
+6. Experience with Clustering?
+ 
+7. How does a Load Balancer work? When and why to use it?
+ 
+8. Scenario: 10 million users – how would you handle it?
+ 
+9. Are you available for Disaster Management tasks?
+
+10. Self rating:
+    ➤ MongoDB – ?/10
+    ➤ Angular – ?/10
+ 
+11. (Again asked) Write a MongoDB pipeline and explain each step.
+
+
+
 status code 402 , 202, 504
 what is use of MongoDB $facet
 what is $lookup  & use Case
@@ -22,9 +91,6 @@ how microservices do communicate
 do you know RabbitMQ  why we use
 microservices communication ways (rest api vs reabbitmq)
 what is memory leakages how we avoid that give me scenarios  where memory leakages occurred
-RISK conditions
-FUZY SEARCH
-aws
 Design a database schema for Register & Login using JWT-based authentication with RBAC (Role-Based Access Control).
 How would you handle role-based access on the frontend so that only specific tabs/components are visible based on the user’s role?
 An API works fast in local environment but is slow in production.

@@ -1,0 +1,109 @@
+
+Associations define relationships between tables/models (just like foreign keys in SQL).
+
+1️⃣ hasOne (One-to-One)
+Use case
+👉 One User has one Profile
+User ---- Profile
+
+const User = sequelize.define("User", {
+    name: DataTypes.STRING,
+    email: DataTypes.STRING
+});
+
+User.associate = (models) => {
+    User.hasOne(models.Profile, {
+      foreignKey: "userId",
+      as: "profile"
+    });
+};
+
+
+// Profile.js
+const Profile = sequelize.define("Profile", {
+    bio: DataTypes.STRING,
+    age: DataTypes.INTEGER
+});
+
+Profile.associate = (models) => {
+    Profile.belongsTo(models.User, {
+      foreignKey: "userId",
+      as: "user"
+    });
+};
+
+Fetch example
+const user = await User.findOne({
+  include: [{ model: Profile, as: "profile" }]
+});
+
+
+
+2️⃣ hasMany (One-to-Many)
+Use case
+👉 One User has many Orders
+
+DB relation
+User ----< Orders
+User.hasMany(models.Order, {foreignKey: "userId",as: "orders"});
+or
+// Order.js
+Order.belongsTo(models.User, {foreignKey: "userId",as: "user"});
+
+Fetch example
+const users = await User.findAll({
+  include: [{ model: Order, as: "orders" }]
+});
+
+
+Generated SQL (concept)
+SELECT * FROM Users
+LEFT JOIN Orders ON Users.id = Orders.userId;
+
+
+3️⃣ belongsTo (Many-to-One)
+Use case
+👉 Many Orders belong to one User
+(Already covered above, but important for interviews)
+
+Order.belongsTo(User, { foreignKey: "userId" });
+👉 Foreign key always stays on the belongsTo model
+
+
+4️⃣ belongsToMany (Many-to-Many)
+Use case
+
+👉 A Student can enroll in many Courses
+👉 A Course can have many Students
+
+DB relation
+Student ----< StudentCourses >---- 
+
+// Student.js
+Student.belongsToMany(models.Course, {
+  through: "StudentCourses",
+  foreignKey: "studentId",
+  otherKey: "courseId",
+  as: "courses"
+});
+
+// Course.js
+Course.belongsToMany(models.Student, {
+  through: "StudentCourses",
+  foreignKey: "courseId",
+  otherKey: "studentId",
+  as: "students"
+});
+
+// StudentCourses.js
+module.exports = (sequelize, DataTypes) => {
+  return sequelize.define("StudentCourses", {
+    studentId: DataTypes.INTEGER,
+    courseId: DataTypes.INTEGER
+  });
+};
+
+Fetch example
+const student = await Student.findByPk(1, {
+  include: [{ model: Course, as: "courses" }]
+});

@@ -1,3 +1,5 @@
+
+
 let count = 0;
 function getData() {
     console.log("feting datas", count)

@@ -106,13 +106,13 @@
 
 
 
-let n=4;
+let n = 4;
 let char = '@';  //using ascai value inc   @ 64 value and 65 "A"
-for (var i=0; i<n; i++){
-    let ptr1=""
-    for (var j=0; j<i+1; j++){
-        let incrementedChar = String.fromCharCode(char.charCodeAt(0) + i+1);  //same things
-        ptr1+=incrementedChar + " "
+for (var i = 0; i < n; i++) {
+    let ptr1 = ""
+    for (var j = 0; j < i + 1; j++) {
+        let incrementedChar = String.fromCharCode(char.charCodeAt(0) + i + 1);  //same things
+        ptr1 += incrementedChar + " "
     }
     console.log(ptr1)
 }
@@ -167,3 +167,20 @@ for (var i=0; i<n; i++){
 // 23
 // 456
 // 78910
+
+
+let k = 0;
+for (var i = 5; i > k; i--) {
+    let partern = ""
+    for (var j = i; j > k; j--) {
+        partern += j + " "
+    }
+    k += 1
+    i += 1
+    // console.log(partern)
+}
+// // // 5 4 3 2 1
+// // // 5 4 3 2
+// // // 5 4 3
+// // // 5 4 
+// // // 5

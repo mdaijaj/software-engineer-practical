@@ -11,7 +11,13 @@ user-based access control for components.
 8. Scenario: 10 million users – how would you handle it?
 libuv thread pool
 cluster vs child proccesses
-do you know RabbitMQ  why we use
+do you know RabbitMQ  why we uset
 aws
 A large form page is very slow to load and interact with.
 clusterning vs worker_thread  vs child processes 
+
+Write a MongoDB Aggregation Pipeline and explain each stage
+12. Write logic for user-based access control for components.
+5. How do you perform API Monitoring?
+
+replication and sharding pracial scalling example:-

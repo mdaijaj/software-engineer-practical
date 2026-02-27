@@ -1,25 +1,4 @@
-20 important question
-1 what is mysql and MongoDB Features const and pros
-2 What are the difference between NoSQL and SQL
-4 What are virtual property in mongoose
-5 second highest salary in monggodb
-7 join all
-8 aggregation pipeline
-9 index
-11 orm what is meaning pros const object 
-12 replica set  practical usecase?
-14 What are the mongoose middlewares?  pre or post in schema that is call middlewares
-15 How to query data using mongoose?
-Trasection
-Sharding
-Agrregation
-Projection
-define in mongodb with type ?
-
-
 MySQL vs. MongoDB: Features, Constraints, and Pros
-Both MySQL and MongoDB are popular databases, but they serve different purposes based on the type of application and data structure.
-
 MySQL (Relational Database)
 Features:
 Structured Data – Uses structured tables with fixed schemas.
@@ -32,7 +11,7 @@ Data Integrity – Enforces strong consistency with constraints like primary key
 Replication & Clustering – Supports master-slave and master-master replication.
 
 Constraints (Cons):
-Difficult multple table Schema – Altering table structure can be complex.
+Difficult multiple table Schema – Altering table structure can be complex.
 Slower for Unstructured Data – Not optimized for large, flexible data models.
 Scalability Issues – Vertical scaling is costly; horizontal scaling requires sharding.
 Performance slows down progress – Slower than NoSQL for large, read-heavy applications.
@@ -121,11 +100,11 @@ const secondHighestSalary = await collection.find({ salary: { $lt: highestSalary
   console.log('Second Highest Salary:', secondHighestSalary[0]?.salary);
 
 
-nosql database Mongodb
+nosql database
 1  redis key value base
-2. casandra columns base big data
+2. apache casandra columns base big data
 3. Mongodb document base 
-4. Graphql graph base 
+4. Neo4j graph base 
 
 
 aggregation in Mongodb:-
@@ -147,6 +126,8 @@ $limit	Limits the number of documents returned
 $skip	Skips a number of documents
 $unwind	Deconstructs an array into multiple documents
 $lookup	Performs a JOIN between collections
+$sum
+$avg
 
 
 example:- sales
@@ -185,8 +166,7 @@ duplicate of server data asynchoronous manner.
 
 Key Components of a Replica Set
 Primary Node – Handles read and write operations.
-Secondary Nodes – Replicates data from the primary and can be used for read scaling.
-Arbiter (Optional) – Helps in elections but does not store data.
+Secondary Nodes – Replicates data from the primary and can be used for read scalling.
 
 profit:-
 fault tolenrence,  problem solved
@@ -204,8 +184,8 @@ Sharding is horizontal database partitioning that helps distribute data across m
 It is used when a single MongoDB server cannot handle large amounts of data or traffic efficiently.
 Sharding or shard ( using load balancer) handle of user traffic  (using Horizontal Scaling)
 Sharding is a data distribution process and stores a single data set into multiple database using Round-Robin algo 
-Vertical scalling adding more resourses as on demand
-Horizontal scalling adding more processing or physical machine
+  Vertical scalling adding more resourses as on demand
+  Horizontal scalling adding more processing or physical machine
 
 Why Use Sharding?
 ✅ Supports large-scale applications
@@ -220,10 +200,11 @@ Video streaming platform	Both (large scale + no downtime)
 
 
 projection:-
-Projection in MongoDB is used to select specific fields from a document instead of retrieving the entire document. This helps in 
-reducing data transfer, improving query performance, and optimizing
+Projection is select specific fields from a document instead of retrieving the entire document. 
+This helps in reducing data transfer, improving query performance, and optimizing
 only display the title 
-db.collection_name.find({}, key: 1)
+db.collection_name.find({}, {key: 1})
+db.employees.find({},{title:1});
 {_id: 87455431577, title: "ksisis"},
 {_id: 87455478797, title: "rahls"},
 {_id: 87455478897, title: "how are you"},
@@ -234,7 +215,6 @@ show all document only key title not others
 {title: "rahul"},
 {title: "how are you"},
 
-
 db.employees.insertMany([
   {_id: 1, name: 'Clark', dept: 'Sales' },
   {_id: 2, name: 'Dave', dept: 'Accounting' },
@@ -243,20 +223,47 @@ db.employees.insertMany([
 
 db.employees.aggregate([
   {
-    $project: {
-      name: 1,
-      _id: 0
-    }
+    $project: {name: 1,_id: 0}
   }
 ])
 
 
-
-
-indexing:-
-createIndex()
-db.collection_name.createIndex({title: 1, description: -1})  //1 true, -1 false 
+type of indexing:-
+1️⃣ Single Field Index
+db.users.createIndex({ email: 1 })
 db.collection_name.dropIndex({title: 1});
+
+
+2️⃣ Compound Index?
+A compound index in MongoDB is an index that includes multiple fields in a single index, stored in a specific order.
+db.users.createIndex({ status: 1, createdAt: -1 }) //1 true, -1 false
+📌 This index is on two fields: status and createdAt
+
+3️⃣ Multikey Index
+Array fields par automatic ban jata hai.
+{
+  "_id": 1,
+  "name": "Aijaj",
+  "skills": ["Node.js", "React", "MongoDB"]
+}
+
+{
+  "_id": 2,
+  "name": "Rahul",
+  "skills": ["Java", "Spring"]
+}
+db.users.createIndex({ skills: 1 })
+output:-
+Node.js  → _id:1
+React    → _id:1
+MongoDB  → _id:1
+Java     → _id:2
+Spring   → _id:2
+
+
+
+4️⃣ Geospatial Index
+db.places.createIndex({ location: "2dsphere" })
 
 
 shard key = consists of a field or multiple field
@@ -271,8 +278,6 @@ db.find({hobbies:"dance"})  //all document which is dance hobbies
 
 
 Mongodb data modeling
-
-
 Using $lookup to Join orders and customers:
 orders:-
 [
@@ -291,7 +296,7 @@ query:-
 db.orders.aggregate([
   {
     $lookup: {
-      from: "cucustomersstomers",          // Collection to join (customers)
+      from: "customer",          // Collection to join (customers)
       localField: "customerId",   // Field from orders (customerId)
       foreignField: "_id",        // Field from customers (_id)
       as: "customerDetails"       // Name of the output array field
@@ -481,38 +486,6 @@ db.users.find({
 👉 Matches:
 Rahul, Neha
 
-1.Using Indexes
-db.users.createIndex({ email: 1 });
-db.users.find({ email: "user@example.com" });
-
-
-2.Avoiding Full Collection Scans
-Bad Query (No Index)
-db.orders.find({ status: "pending" });
-
-To optimize, create an index:
-db.orders.createIndex({ status: 1 });
-
-
-3.Using Projection to Return Only Necessary Fields
-Bad Query (Fetching All Fields)
-db.users.find({ age: { $gt: 25 }});
-
-3️⃣ Projection with Embedded Documents (Nested Fields)
-Sample Collection: employees
-[
-  {
-    "_id": 1,
-    "name": "David",
-    "contact": { 
-      "email": "david@example.com", 
-      "phone": "1234567890" 
-    }
-  }
-]
-db.users.find({ age: { $gt: 25 } }, { name: 1, email: 1, _id: 0 });
-
-
 
 Query Optimization Technique in MongoDB
 Without Index (Collection Scan)
@@ -655,13 +628,6 @@ what is engine of mongodb?how it handles query?
 🔹 MongoDB Storage Engine
 
 
-What is Compound Indexing?
-Definition
-A compound index in MongoDB is an index that includes multiple fields in a single index, stored in a specific order.
-db.users.createIndex({ status: 1, createdAt: -1 })
-📌 This index is on two fields: status and createdAt
-
-
 $facet is used in MongoDB Aggregation Pipeline to run multiple aggregation pipelines in a single query 
 and return multiple results at the same time.
 ✅ Example 1: Dashboard Data (most common)
@@ -669,6 +635,8 @@ Total orders
 Total completed orders
 Total revenue
 🧩 Aggregation using $facet
+
+
 db.orders.aggregate([
   {
     $facet: {
@@ -708,8 +676,6 @@ readWriteAnyDatabase
 3️⃣ Enable TLS / SSL Encryption
 ✔ Encrypt data in transit
 ✔ Mandatory in production
-
-
 
 MongoDB Security Checklist (Interview Gold ⭐)
 ✅ Authentication enabled

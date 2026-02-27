@@ -54,7 +54,7 @@ console.log("numbers", numbers);
 //2 second max number
 function SecondMax(arr) {
   let max = arr[0];
-  let secondMax = [0];
+  let secondMax = arr[0];
   for (var i = 0; i < arr.length; i++) {
     if (arr[i] > max) {
       secondMax = max;
@@ -67,8 +67,8 @@ function SecondMax(arr) {
   console.log("secondMax", secondMax)
 }
 
-let arr = [5, 7, 7, 4, 3, 68, 68, 33]
-SecondMax(arr)
+let arr6 = [5, 7, 7, 4, 3, 68, 68, 33]
+SecondMax(arr6);
 
 //3 duplicate remove value
 function removeDuplicates(arrOfNum) {
@@ -211,18 +211,7 @@ function isPrime(n) {
 }
 // Driver Code
 // isPrime(19)
-
-//prime number in js
 // JavaScript program to display Prime numbers till N
-function isPrime(n) {
-  if (n == 1 || n == 0) return false;
-  for (var i = 2; i < n; i++) {
-    // if the number is divisible by i, then n is not a prime number.
-    if (n % i == 0) return false;
-  }
-  // otherwise, n is prime number.
-  return true;
-}
 var N = 15;
 for (var i = 1; i <= N; i++) {
   if (isPrime(i)) {
@@ -397,7 +386,7 @@ function binaryNumber(nums) {
   let ans = 0;
   let power = 1;
   while (0 < nums) {
-    let remain = nums % 2;
+    let remain = nums % 2;  // 0 or 1
     nums = Math.floor(nums / 2);
     ans += remain * power; //here is main logic
     power *= 10;
@@ -648,7 +637,7 @@ console.log(arr);
 // console.log(13)
 
 
-
+//  charactor count
 let username = "aijaj";
 let obj3 = {};
 let result2 = [];
@@ -664,3 +653,19 @@ for (const [key, value] of Object.entries(obj3)) {
   ans += key + value
 }
 console.log(ans)
+
+
+//remove alternate value from array in array it should be only 1 value keep which is last element. like 53
+let arr7 = [4, 8, 7, 5, 10, 3, 8, 53, 44, 14]
+while (arr7.length > 1) {
+  arr7 = arr7.filter((_, i) => i % 2 != 0)
+}
+console.log(arr7[0])
+
+
+let arr8 = [1, 3, 3];
+let duplicates = arr8.filter((item, index) => {
+  return arr8.indexOf(item) !== index;
+});
+
+console.log(duplicates); // [3]

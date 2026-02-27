@@ -1,0 +1,34 @@
+1. What are the limitations of JavaScript in large-scale applications?
+2. How does JavaScript handle memory management and garbage collection?
+3. What is the difference between var, let, and const?
+5. How do you improve performance in JavaScript applications?
+8. How does this work in different contexts?
+9. What are JavaScript prototypes, and why are they important?
+10. How does error handling work in JavaScript?
+11. What is the difference between synchronous and asynchronous code?
+12. How do Promises work, and why were they introduced?
+13. What is async/await, and how does it simplify async code?
+14. How does JavaScript handle callbacks, and what are callback pitfalls?
+15. What is the difference between a shallow and a deep copy?
+16. How does JavaScript handle modules?
+17. What are closures used for in real-world applications?
+18. How do you debounce and throttle functions?
+19. How does JavaScript handle immutability?
+20. How do you manage application state as a JavaScript project grows in size and complexity?
+22. How does JavaScript handle type coercion?
+23. What are Web APIs, and how do they interact with JavaScript?
+24. How does JavaScript handle DOM manipulation efficiently?
+25. What are memory leaks in JavaScript, and how do you prevent them?
+26. How do you write clean, maintainable JavaScript code?
+27. What JavaScript design patterns have you used?
+28. How do you test JavaScript code?
+29. How do you debug and troubleshoot JavaScript issues in production environments?
+30. What best practices do you follow before deploying a JavaScript application to production?n
+
+
+
+
+Hello Mam,
+I saw the Full Stack Developer opening on LinkedIn. With 4.10 years of hands-on experience in MERN stack and production systems, I believe I can contribute effectively to your team.
+Please let me know if we can connect to discuss further.
+Thank you.

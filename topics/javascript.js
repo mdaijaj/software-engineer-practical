@@ -10,7 +10,7 @@ function createTaxCalculator(state, taxRate) {
   };
 }
 
-// Creating tax calculators for different stat
+// Creating tax calculators for different state
 const californiaTaxCalculator = createTaxCalculator('California', 0.0725);  // 7.25% tax rate
 const newYorkTaxCalculator = createTaxCalculator('New York', 0.08875);      // 8.875% tax rate
 
@@ -210,7 +210,7 @@ console.log(a)
 const handler = () => console.log("This is a click handler function");
 // handler()
 
-//2// Assigning a function to as a variable
+// Assigning a function to as a variable
 // const square = function(x) {
 //   return x * x;
 // };
@@ -601,7 +601,7 @@ console.log(person.age);  // Output: 30
 
 // object.freeze:-
 // New properties cannot be added.
-// Existing properties c.annot be deleted
+// Existing properties cannot be deleted
 // Existing properties cannot be modified (even if they are writable).
 
 let person = {
@@ -620,7 +620,7 @@ delete person.age;  // This is not allowed (deleting property)
 console.log(person.age);  // Output: 30
 //
 
-//20 :-
+//20 :-what is prototype in javascript?
 // javascript has a special properties called prototype that is either null or refrences other object.
 // in Javascript, every function and object has property named prototype by default;
 // Prototype allows objects to share properties and methods.
@@ -635,7 +635,7 @@ Person.prototype.sayHello = function () {
   console.log("Hello, my name is " + this.name);
 };
 
-const p1 = new Person("Aijaj  ");
+const p1 = new Person("Aijaj");
 const p2 = new Person("Rahul");
 
 p1.sayHello(); // Hello, my name is Aijaj
@@ -661,14 +661,21 @@ var person2 = new Person('Jane', 'Smith');
 
 
 let flag = true
-
 setTimeout(() => {
   console.log("aijaj")
-},)
+  flag = false
+}, 1000);
 
 while (flag) {
   console.log("hello world")   //infinite print
 }
+// flag is initially true
+// This is a synchronous infinite loop
+// It never exits
+// But it can run only when the call stack is empty
+
+
+
 // 21 spread vs rest
 // 1. Spread Operator (...)
 // The spread operator is used to expand an iterable (array, object, string) into individual elements.

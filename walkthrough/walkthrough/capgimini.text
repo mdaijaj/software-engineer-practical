@@ -1,0 +1,94 @@
+JavaScript:-
+
+ 1. What is the difference between var, let, and const in JavaScript?
+ 2. What are closures in JavaScript, and how do they work?
+ 3. What is the this keyword in JavaScript, and how does it behave in different contexts?
+ 4. What is a JavaScript promise, and how does it handle asynchronous code?
+ 5. What is the event loop, and how does JavaScript handle asynchronous operations?
+ 6. What is hoisting in JavaScript, and how does it work?
+ 7. What are JavaScript data types, and how do you check the type of a variable?
+ 8. What is the difference between null and undefined in JavaScript?
+ 9. What is a callback function, and how is it used?
+ 10. How do you manage errors in JavaScript?
+ 11. What is the difference between setTimeout() and setInterval()?
+ 12. How do JavaScript promises work, and what is the then() method?
+ 13. What is async/await, and how does it simplify asynchronous code in JavaScript?
+ 14. What are the advantages of using async functions over callbacks?
+ 15. How do you handle multiple promises simultaneously?
+ 16. What are higher-order functions in JavaScript, and can you provide an example?
+ 17. What is destructuring in JavaScript, and how is it useful?
+ 18. What are template literals in JavaScript, and how do they work?
+ 19. How does the spread operator work in JavaScript?
+ 20. What is the rest parameter in JavaScript, and how does it differ from the arguments object?
+ 21. What is the difference between an object and an array in JavaScript?
+ 22. How do you clone an object or array in JavaScript?
+ 23. What are object methods like Object.keys(), Object.values(), and Object.entries()?
+ 24. How does the map() method work in JavaScript, and when would you use it?
+ 25. What is the difference between map() and forEach() in JavaScript?
+ 26. What is event delegation in JavaScript, and why is it useful?
+ 27. What are JavaScript modules, and how do you import/export them?
+ 28. What is the prototype chain in JavaScript, and how does inheritance work?
+ 29. What is bind(), call(), and apply() in JavaScript, and when do you use them?
+ 30. How does JavaScript handle equality comparisons with == and ===?
+ 31. What is the Document Object Model (DOM), and how does JavaScript interact with it?
+ 32. How do you prevent default actions and stop event propagation in JavaScript?
+ 33. What is the difference between synchronous and asynchronous code in JavaScript?
+ 34. What is the difference between an event object and a custom event in JavaScript?
+ 35. How do you optimize performance in JavaScript applications?
+
+
+
+ reactjs
+1. What is React?
+ 2. What is useMemo ?
+ 3. What are the features of React ?
+ 4. What is JSX ?
+ 5. What is DOM ?
+ 6. What is Virtual Dom ?
+ 7. What is component life cycle of React class component ?
+ 8. What are fragments in react ?
+ 9. What are props in react ?
+ 10. What are synthetic events in react ?
+ 11. What are the difference between Package.json and Package.lock.json ?
+ 12. What are the differences between client side and server side rendering ?
+ 13. What is state in Reactjs?
+ 14. What are props ?
+ 15. What are the differences between State and Props in react ?
+ 16. What is props drilling ?
+ 17. What are the disadvantages of props drilling and How we can avoid props drilling ?
+ 18. What are Pure components in React ?
+ 19. Whatare Ref’s in React?
+ 20. What is meant by forward ref ?
+ 21. What are Error boundaries ?
+ 22. What are Higher order components in react ?
+ 23. What are the differences between controlled and uncontrolled components ? 
+ 24. What is useCallback ?
+ 25. What are the differences between useMemo and useCallback ?
+ 26. What are keys in React ?
+ 27. What is Lazy loading in React ?
+ 28. What is suspense in React ?
+ 29. What are custom hooks ?
+ 30. What is useReducer hook ?
+ 31. What are Portals in react ?
+ 32. What is context in react ?
+ 33. Practical question: Give an example of context api usage ?
+ 34. What is the purpose of callback function as an argument of setState()?
+ 35. Practical question: create a custom hook for increment/decrement counter ?
+ 36. Which lifecycle hooks in class component are replaced with useEffect in functional components ?
+ 37. What is Strict mode in react ?
+ 38. What are the different ways to pass data from child component to parent component in react ?
+ 39. Practical question: How to send data from child to parent using callback functions ?
+ 40. Practical question: How to send the data from child component to parent using useRef ?
+ 41. How do you optimize your react application ?
+ 42. How would you consume a RESTful JSON API in reactjs?
+ 43.different design patterns used in react?
+ 44. context api vs redux
+ 45. prop types in react(How to apply validation on props in react)
+ 46. What are React Mixins ?
+ 47. what are the different hooks you have used ?
+ 48. What are render props in react ?
+ 49. What are the different types of exports and imports ?
+ 50. What are the differences between create element vs clone element in react ?
+ 51. When to use useState and useReducer?
+ 52. What are protected routes in react ?
+ 53. Does React Router support a context menu?

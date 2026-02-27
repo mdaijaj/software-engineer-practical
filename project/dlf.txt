@@ -1,0 +1,91 @@
+# admin panel:-
+# memmber app
+# stack tech:-
+
+react mith mui redux socket
+backend: larabel
+role frontend development
+
+notification 
+multiple while lable project same configraion and dynamic dark and light color management single source.
+
+
+1.Club 
+    Role management
+    Members
+    club home banner
+
+
+2. Events & Experiences event booking Financials
+creat event,edit,booking history event and sent notification service
+Booking Type*
+Paid   Price*
+Event on the House
+Cancellation Allowed*
+Time of Cancellation (in hours)
+Enter Time of Cancellation in hours
+Deduction for Cancellation (%)
+
+host your event booking
+evnt start end date
+total no of guests
+event type
+food preference
+additial Required
+
+memmber app:-
+event card add multiple events base on date if more then 2 event then click and show listing.
+
+event module i was working api integraion seating availble feature like
+Seating Capacity   10
+Max. Number Of Seats Per Membership*  3
+Seating Categorization*  yes
+Waiting List 
+gold 5 3
+silver 5 3
+only 1 memmber can book 3 
+if booking gold more then 10 then goes to Waiting list
+multiple cas schenerio
+
+
+3. sports and Recreation
+   3.1 Fitness service
+   3.2 Recreation service
+   3.3 Resourse Managment service
+base on date choose
+show multiple time Slot
+multiple level filter
+
+
+4.Host Your Event or Venue Meet & Celebrate
+Create Venue Booking Requests Booking History
+create-event api integraion:- ui integraion pia chart
+Facility Details
+Facility Bookings
+Booking Type*
+    Slot Booking
+    Manual Booking
+Admin Approval Required*
+Slot Time(in mins)*
+Maximum Bookings Per Slot*
+Maximum Bookings Per Membership*
+Preparation Time Between Slots(in mins)
+Advance Booking Time(in mins)*
+Trainers Section
+Financials
+    Facility Charge*
+    Price
+Cancellation Allowed*
+    Time Of Cancellation (in hours)
+    Deduction For Cancellation (%)
+
+
+5. Beauty & Wellness
+    5.1 spa service
+    5.2 saloon service
+
+6. Concierge Mgt.
+
+
+
+

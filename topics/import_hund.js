@@ -332,3 +332,27 @@ Promise.resolve(1)  // Creates a resolved promise with value 1
 
 console.log(0 || "A"); //A  //or operator first true value return
 console.log(0 ?? "A"); //0 first false value return
+
+
+
+console.log("start");  //1
+setTimeout(() => console.log("timeout"), 0);   //6
+
+setimmediate(() => console.log("immediate"));  //5
+
+process.nextTick(() => console.log("nextTick")); //3
+
+Promise.resolve().then(() => console.log("promise")); //4
+console.log("end");//2
+
+
+// setTimeout and setTimeout which has delay execute last
+let flag = true
+
+setTimeout(() => {
+    console.log("aijaj")
+},)
+
+while (flag) {
+    console.log("hello world")   //infinite print
+}

@@ -1,10 +1,10 @@
-async function showData(){
+async function showData() {
     const res = await fetch('https://jsonplaceholder.typicode.com/todos');
-    const data =  await res.json();
-    
-   
+    const data = await res.json();
+
+
     // const rs = data.filter(item=>item.completed==false)
-    
+
     // .reduce((acc,curr)=>{
     //     if(!acc[curr.id]){
     //         acc[curr.id] = curr.title
@@ -19,7 +19,7 @@ async function showData(){
     //     }
     // }
 
-    
+
     // console.log(obj)
 
     // const newData = data.aggregate([
@@ -30,43 +30,43 @@ async function showData(){
     //         $count:{Datacount:{$sum:1}}
     //     }
     // ]);
-    
-    
+
+
     // [{"id":"1","title":"Anyhting",},]
 
-    
+
 
     // console.log("Count",rs.length)
     // return data;
-   
+
 }
 
 showData()
 // { "2": "title of id 2", "3": "title against id 3" }
 
 
-setTimeout(()=>{
+setTimeout(() => {
     console.log("in timeout")
-},0)
+}, 0)
 console.log("Start");
-const a = new Promise((resolve,reject)=>{
+const a = new Promise((resolve, reject) => {
     console.log("Promise const")
     resolve()
 });
 
 console.log("First")
 
-a.then(()=>{
+a.then(() => {
     console.log("Promise resolved")
 })
 
 console.log("Outside")
 
-queueMicrotask(()=>{
+queueMicrotask(() => {
     console.log("in queue microtask")
 })
 
-process.nextTick(()=>{
+process.nextTick(() => {
     console.log("inside nexttick")
 })
 

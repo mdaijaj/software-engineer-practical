@@ -3,8 +3,10 @@
 20	database mongodb mysql with postgress 10  10 
 20  reactjs
 20	typescript
-problem 1 top 30
-
+20  micro service message broker  kafka rabitmq 
+20  cloud aws docker 10
+20  nestjs
+30 problem
 
 
 javascript:- 20 top
@@ -25,7 +27,7 @@ What is the use of setTimeout and setInterval clearTimeout method and clearInter
 
 
 
-//1. clouser :-    
+//1. What are closures used for in real-world applications?    
 // A closure is the combination of a function and the lexical environment within that function was declared. 
 //a function along with its laxical scope bundal together its call clouser
 //a clouser give the access to the outer from inner function.
@@ -49,6 +51,7 @@ const newYorkTax = newYorkTaxCalculator(amount);
 // Output results
 console.log(`Tax in California for $${amount}: $${californiaTax.toFixed(2)}`);
 console.log(`Tax in New York for $${amount}: $${newYorkTax.toFixed(2)}`);
+
 
 
 //2. call vs apply vs bind
@@ -78,11 +81,9 @@ function invite(greeting1, greeting2) {
 invite.call(student, "Hello", "How are you?"); // Hello John Rodson, How are you?
 invite.call(teacher, "Hello", "How are you?"); // Hello Jimmy Baily, How are you?
 
-
 // Apply: Invokes the function with a given this value and allows you to pass in arguments as an array
 invite.apply(student, ["Hello", "How are you?"]); // Hello John Rodson, How are you?
 invite.apply(teacher, ["Hello", "How are you?"]); // Hello Jimmy Baily, How are you?
-
 
 // bind: returns a new function, allowing you to pass any number of arguments
 var inviteEmployee1 = invite.bind(student);
@@ -91,7 +92,8 @@ inviteEmployee1("Hello", "How are you?"); // Hello John Rodson, How are you?
 inviteEmployee2("Hello", "How are you?"); // Hello Jimmy Baily, How are you?
 
 
-//4. call by value and call by refrence
+
+//3. call by value and call by refrence
 // when we copy of object it its copy of memeory location not value (call by refrence)
 // when we copy of variable then its copy of value  (call by value)
 
@@ -133,7 +135,6 @@ var shallowCopy = { ...originalObj2 };   // 2. using spread operator (…)
 // console.log(originalObj2.city); // New York: )
 // console.log(shallowCopy.city); // jaipur: )
 
-
 let original = {
   name: "Alice",
   address: {
@@ -152,7 +153,6 @@ deepCopy.address.city = mumbai;
 // console.log(original.address.city)basic;      // pune
 // console.log(deepCopy.address.city);   // mumbai 
 
-
 let original2 = {
   name: "Alice",
   address: {
@@ -164,12 +164,10 @@ let original2 = {
   }
 };
 
-
 let deepCopy = JSON.parse(JSON.stringify(original2));
 deepCopy.address.city = "gurgaon"
 // console.log(original2);      // object
 // console.log(deepCopy);   // vanish or not show getData function from obj.
-
 
 //so this is method or function not working deep copy of object so solution is we use lodash library solved this problem.
 let copyobject = _.cloneDeep(original2)
@@ -178,7 +176,8 @@ copyobject.address.city = "noida"
 // console.log(copyobject);   // noida
 
 
-//8.  What is a higher order function
+
+//4.  What is a higher order function
 // Higher-order function is a function that accepts another function as an argument or returns a function as a return value or both.
 function operation(operator, x, y) {
   return operator(x, y);
@@ -197,7 +196,7 @@ console.log(resultMultiply);   // Output: 12
 
 
 
-//9.  arrow function vs normally functional
+//5. arrow function vs normally functional
 // not a argument
 // not make constructor
 // not take self own this keyboard
@@ -218,7 +217,7 @@ const add = (a, b) => {
 
 
 
-// 10 callback
+// 6 callback fucntion
 // callback function is a function that takes a callback as an argument and invokes it in side this function its called callback fucntion.
 function fetchData(callback) {
   setTimeout(() => {
@@ -237,7 +236,7 @@ console.log("Fetching data in progress...");  //2
 
 
 
-//11  Nested callbacks without proper indentation (callback hell)
+//7  Nested callbacks without proper indentation (callback hell)
 function doTask1(callback1) {
   setTimeout(function () {
     console.log("Task 1 done");
@@ -266,11 +265,9 @@ function doTask3() {
 // });
 
 
-// 2. What are the pros and cons of promises over callbacks
 
+//8. what is a promise:-
 
-
-//12. using promise:-
 function doTask1() {
   return new Promise((resolve) => {
     setTimeout(function () {
@@ -393,22 +390,21 @@ firstPromiseData
 // });
 
 
-
 // 6. Promise.any (First Fulfilled Promise not reject)
 const promise1 = new Promise((resolve, reject) => setTimeout(reject, 100, "Error"));
 const promise2 = new Promise((resolve) => setTimeout(resolve, 200, "Success"));
 const promise3 = new Promise((resolve) => setTimeout(resolve, 300, "Another Success"));
 
 Promise.any([promise1, promise2, promise3])
-  .then((value) => {
-    console.log(value); // Output: "Success" (first fulfilled promise)
-  }).catch((error) => {
-    console.error(error); // Will only run if all promises reject
-  });
+.then((value) => {
+  console.log(value); // Output: "Success" (first fulfilled promise)
+}).catch((error) => {
+  console.error(error); // Will only run if all promises reject
+});
 
 
 
-//15 Memoization
+//9 Memoization
 // Memoization is the optimization tachnique that can we used to reduce 
 //time-consuming calculation by saving previous input to something called cache and returning the result from it.
 
@@ -419,8 +415,11 @@ function calculate(n) {
   }
   return sum;
 }
-
-
+hen((result) => {
+    console.log("Fulfilled:", result);
+  })
+  .catch((error) => {
+    console.l
 const memoized = (fun) => {
   let cache = {};
   return function (...args) {
@@ -449,12 +448,12 @@ console.log(ifficient(5))    //second time function called   caching 20x fast ch
 console.timeEnd();
 
 
-//18 map vs forEach:-
+
+//10 map vs forEach:-
 // Purpose: It creates a new array by applying a function to each element of the original array.
 // Return Value: It returns the new array.
 // const arr = [1, 2, 3];
 console.log(arr.map(curr => curr * curr)); // Output: [1, 4, 9]
-
 
 // Purpose: It executes a function on each element of the array but does not return anything.
 // Return Value: undefined
@@ -463,16 +462,7 @@ console.log(arr.forEach(curr => curr * curr)); // Output: undefined
 
 
 
-let flag = true
-
-setTimeout(() => {
-  console.log("aijaj")
-},)
-
-while (flag) {
-  console.log("hello world")   //infinite print
-}
-// 21 spread vs rest
+// 11 spread vs rest
 // 1. Spread Operator (...)
 // The spread operator is used to expand an iterable (array, object, string) into individual elements.
 
@@ -508,7 +498,8 @@ userInfo("John", 30, "Reading", "Gaming", "Traveling");
 // Output: Name: John, Age: 30, Hobbies: Reading, Gaming, Traveling
 
 
-// 22. Microtasks vs macrotasks in JavaScript
+
+// 12. Microtasks vs macrotasks in JavaScript
 // Microtasks are executed immediately after the current execution context and before any macrotasks.
 // Microtasks include:
 // Promises (.then(), .catch(), .finally())
@@ -525,17 +516,14 @@ queueMicrotask(() => {
   console.log("Microtask 2");
 });
 console.log("Script end");
-
 output: -
   // Script start
   // Script end
   // Microtask 1
   // Microtask 2
 
-
-
-  // 2. Macrotasks
-  // Macrotasks (or simply Tasks) are scheduled by:
+// 2. Macrotasks
+// Macrotasks (or simply Tasks) are scheduled by:
   setTimeout
 setInterval
 setImmediate(Node.js)
@@ -556,7 +544,953 @@ console.log("Script end");
 // Macrotask (setTimeout) 
 
 
-// Is JavaScript synchronous?
+
+13. Is JavaScript synchronous?
 // ✅ Short answer (Interview-ready)
 // JavaScript is synchronous and single-threaded by default, but it can handle asynchronous operations using the event loop.
 
+
+
+14. What is the difference between var, let, and const?
+15. What are the limitations of JavaScript in large-scale applications?
+16. what are memory leaks in JavaScript, and how do you prevent them?
+17. What are JavaScript prototypes, and why are they important?
+18. How do you debounce and throttle functions?
+19. How do you manage application state as a JavaScript project grows in size and complexity?
+20. How does JavaScript handle type coercion?
+22. How do you write clean, maintainable JavaScript code?
+23. How do you debug and troubleshoot JavaScript issues in production environments?
+
+
+
+
+
+// nodejs:-
+1. What Are The Key Features Of NodeJs?
+1. Asynchronous and Non-blocking I/O
+  - Event-Driven Architecture:- Node.js uses an event-driven, non-blocking I/O model. 
+    This means operations like reading from a file or making a network request do not block the execution of other operations.
+  - Callbacks and Promises:- It uses callbacks and promises to handle asynchronous operations, allowing other code to run while waiting for tasks to complete.
+
+exam:-
+function fetchData() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            resolve('Data fetched');
+        }, 2000);
+    });
+}
+
+console.log('Task 1');
+fetchData().then((data) => {
+    console.log("Task 2"); // This runs after 2 seconds
+});  
+console.log('Task 3');  
+
+2. Single-Threaded with Event Loop
+Single-Threaded Model: Node.js operates on a single thread using the event loop to handle multiple connections concurrently. 
+This allows it to manage thousands of connections efficiently without creating a new thread for each connection.
+Event Loop: The event loop is responsible for managing and dispatching events and callbacks, handling asynchronous operations.
+
+3. High Performance
+V8 Engine: Node.js uses the V8 JavaScript engine, developed by Google for Chrome, which compiles JavaScript to native machine code for fast execution.
+Optimized for I/O-bound Applications: Its asynchronous model is particularly well-suited for applications that involve a lot of I/O operations, 
+such as web servers and real-time applications.
+ 
+4. Scalability
+- Cluster Module: Node.js can leverage multiple CPU cores by using the cluster module, 
+  which allows it to create child processes that share the same server port.
+- Load Balancing: The cluster module helps in load balancing across multiple instances of a Node.js application, enhancing scalability.
+
+exam:-
+const cluster = require('cluster');
+const http = require('http');
+const numCPUs = require('os').cpus().length;
+if (cluster.isMaster) {
+    for (let i = 0; i < numCPUs; i++) {
+        cluster.fork();
+    }
+    cluster.on('exit', (worker, code, signal) => {
+        console.log(`Worker ${worker.process.pid} died`);
+    });
+} else {
+    http.createServer((req, res) => {
+        res.writeHead(200);
+        res.end('Hello World\n');
+    }).listen(8000);
+}
+
+5. NPM (Node Package Manager)
+Package Management: Node.js comes with npm, a robust package manager that allows you to install, share, and manage dependencies and libraries for your projects.
+Large Ecosystem: The npm registry hosts a vast number of packages, facilitating the integration of third-party libraries and tools.
+
+6. Cross-Platform
+Compatibility: Node.js is cross-platform and runs on major operating systems including Windows, macOS, and Linux. This makes it a versatile choice for development.
+
+7. Built-in Modules
+Core Modules: Node.js includes a variety of built-in modules, such as http, fs (file system), path, os, and url, that provide essential functionalities and reduce the need for external libraries.
+
+8. Real-time Capabilities
+WebSocket Support: Node.js is commonly used to build real-time applications, such as chat applications and live updates, thanks to its support for WebSockets and libraries like socket.io.
+
+9. Microservices Friendly
+Modular Architecture: Node.js is often used in microservices architectures due to its lightweight and modular nature, which aligns well with the microservices approach of breaking down applications into smaller, independently deployable services.
+
+10. Community and Support
+Active Community: Node.js has a large and active community that contributes to its ecosystem, provides support, and maintains a wealth of resources, tutorials, and documentation.
+
+
+2.event loop?  How does Node.js work? its a part of libuv
+A Node.js application creates a single thread on its invocation. Whenever Node.js receives a request, it first completes its processing before moving on to the next request.
+Node.js works asynchronously by using the event loop and callback functions, to handle multiple requests coming in parallel. An Event Loop is a functionality which handles and processes all your external events and just converts them to a callback function. 
+stack
+webapi
+messsage queque
+
+
+3 What are the core modules of Node.js?
+Node.js has a set of core modules that are part of the platform and come with the Node.js installation. These modules can be loaded into the program by using the require function.
+some of the important core modules in Node.js.Microservices
+1. http      
+const http = require('http');
+const server = http.createServer((req, res) => {
+    res.writeHead(200, {'Content-Type': 'text/plain'});
+    res.end('Hello World\n');
+});
+server.listen(3000, () => {
+    console.log('Server running at http://localhost:3000/');
+});
+
+
+2. fs (File System)       
+const fs = require('fs');
+fs.readFile('example.txt', 'utf8', (err, data) => {
+    if (err) throw err;
+    console.log(data);
+});
+
+3. path
+const path = require('path');
+const filePath = path.join(__dirname, 'example.txt');
+console.log(filePath);
+
+4. os
+const os = require('os');
+console.log('Platform:', os.platform());
+console.log('CPU Architecture:', os.arch());
+console.log('Free Memory:', os.freemem());
+
+5. url
+const url = require('url');
+const myURL = new URL('https://example.com:8000/pathname/?search=test#hash');
+console.log('Hostname:', myURL.hostname);
+console.log('Port:', myURL.port);
+console.log('Search Params:', myURL.searchParams.get('search'));
+
+6. utils
+const util = require('util');
+const formatString = util.format('%s is %d years old', 'Alice', 30);
+console.log(formatString);
+
+7. events
+const EventEmitter = require('events');
+const eventEmitter = new EventEmitter();
+eventEmitter.on('event', () => {
+    console.log('Event occurred!');
+});
+
+8.stream
+const fs = require('fs');
+const readableStream = fs.createReadStream('example.txt');
+readableStream.on('data', (chunk) => {
+    console.log('Received chunk:', chunk.toString());
+});
+eventEmitter.emit('event');
+
+9. child_process
+const { exec } = require('child_process');
+exec('ls', (err, stdout, stderr) => {
+    if (err) {
+        console.error('Error:', err);
+        return;
+    }
+    console.log('Output:', stdout);
+});
+
+10.Cluster
+Cluster	This module is used by Node.js to take advantage of multi-core systems, so that it can handle more load. It can be accessed with require('cluster').
+
+
+
+4 What are streams in Nodejs Explain the different types of streams present in Nodejs?
+Streams are objects that allow the reading of data from the source and writing of data to the destination as a continuous process.
+a Stream is used to handle data piece-by-piece (chunks) instead of loading everything into memory at once. 
+This is very useful for large files, network data, videos, etc.
+There are four types of streams.
+readable stream:- for reading data  fs.createReadStream().
+writeable stream:- fro writing data  fs.createWriteStream().
+Duplex stream:- for both reading and writing. (use pipe line stream)  .net.Socket.
+Transform stream:- for modifying or transforming data as it read or write.  zlib.createGzip()
+
+How to handle large data in Node.js?
+The Node.js stream feature makes it possible to process large data continuously in smaller chunks without keeping it all in memory. 
+One benefit of using streams is that it saves time, 
+since you don't have to wait for all the data to load before you start processing. 
+This also makes the process less memory-intensive.
+
+
+7 What Is EventEmitter In NodeJs?
+Events module in Node.js allows us to create and handle custom events. The Event module contains “EventEmitter” class 
+which can be used to raise and handle custom events.
+Core Node.js module
+Allows:
+  emit() → trigger an event
+  on() → listen for an event
+
+const EventEmitter = require('events');
+// Create a new instance of EventEmitter
+const eventEmitter = new EventEmitter();
+
+// Register a listener for the 'greet' event
+eventEmitter.on('greet', (name) => {
+    console.log(`Hello, ${name}!`);   // Hello Alice
+});
+
+// Emit the 'greet' event and pass a parameter to the listener
+eventEmitter.emit('greet', 'Alice');
+
+
+
+
+
+9 Which are the areas where it is suitable to use NodeJS?
+I/O bound Applications
+Data Streaming Applications
+Data Intensive Real-time Applications (DIRT)
+JSON APIs based Applications
+Single Page Applications
+network application
+
+
+10 What are the tasks that a middleware can do?
+A middleware is a simple function that has the ability to handle incoming requests and outbound response objects.
+middleware is sitting between req and response
+
+Execute any code.
+Make changes to the request and the response objects.
+End the request-response cycle.
+
+const authMiddleware = (req, res, next) => {
+    if (req.headers.authorization === 'Bearer my-secret-token') {
+        next(); // Authorized, proceed to the next middleware or route handler
+    } else {
+        res.status(403).send('Forbidden');
+    }
+};
+
+app.get('/secure', authMiddleware, (req, res) => {
+    res.send('Secure Data');
+});
+
+
+
+1. What are the different types of middleware?
+  // Application-level middleware
+  ex:-
+  bodyparser
+  Logging
+  cors
+
+    const express = require('express');
+    const app = express();
+
+    // Application-level middleware
+    app.use((req, res, next) => {
+        console.log('Time:', Date.now());
+        next(); // Pass control to the next middleware
+    });
+
+    app.get('/', (req, res) => {
+        res.send('Home Page');
+    });
+
+    app.listen(3000, () => {
+      console.log('Server is running on port 3000');
+    });
+
+
+2. Router-level middleware
+  const express = require('express');
+  const app = express();
+  const router = express.Router();
+
+  // Router-level middleware
+  router.use((req, res, next) => {
+      console.log('Router-level middleware');
+      next();
+  });
+
+  router.get('/user/:id', (req, res) => {
+      res.send(`User ID: ${req.params.id}`);
+  });
+
+  app.use('/api', router);
+
+
+3. Error-handling middleware
+  const express = require('express');
+  const app = express();
+
+  app.get('/', (req, res) => {
+      throw new Error('Something went wrong!');
+  });
+
+  // Error-handling middleware
+  app.use((err, req, res, next) => {
+      console.error(err.stack);
+      res.status(500).send('Something broke!');
+  });
+
+
+4. Built-in middleware:-
+  const express = require('express');
+  const app = express();
+
+  // Built-in middleware
+  app.use(express.json()); // Parses incoming JSON requests
+  app.use(express.urlencoded({ extended: true })); // Parses URL-encoded bodies
+  app.use(static)
+
+  app.post('/data', (req, res) => {
+      res.send(req.body);
+  });
+
+
+ 5. Third-party middleware:-
+  const express = require('express');
+  const morgan = require('morgan');
+  const app = express();
+
+  // Third-party middleware
+  app.use(morgan('dev')); // Logs HTTP requests
+
+  app.get('/', (req, res) => {
+      res.send('Home Page');
+  });
+
+
+
+
+
+
+13 Explain libuv?
+libuv provides the event loop, async I/O, and thread pool that make Node.js fast and scalable.
+libuv is the C library that powers Node.js’s event loop and asynchronous, 
+non-blocking I/O using an event-driven model and a thread pool.
+
+Full-featured event loop backend
+File system events
+Asynchronous file & file system operations
+Asynchronous TCP & UDP sockets
+Child processes
+
+console.log("Start");
+setTimeout(function () {
+  console.log("Timeout callback");
+}, 2000);
+
+fs.readFile("example.txt", "utf8", function (err, data) {
+  console.log("File Read Callback");
+});
+console.log("End");
+
+
+
+14. What is the difference between spawn and fork methods in Node.js?
+The spawn() function is used to create a new process and launch it using the command line. 
+What it does is that it creates a node module on the processor. Node.js invokes this method when the child processes return data.
+
+The following is the syntax for the spawn() method:
+child_process.spawn(command[, args][, options])
+Coming to the fork() method, it can be considered as an instance of the already existing spawn() method. 
+Spawning ensures that there is more than one active worker node to handle tasks at any given point in time.
+
+The following is the syntax for the fork() method:
+child_process.fork(modulePath[, args][, options])
+
+
+
+16 How can we take advantage of multi-core system in Nodejs as nodejs works on single thread?
+We can use node js cluster to use multicores in the hardware,The cluster module allows easy creation of child processes that all share server ports
+
+
+18 Explain chaining in Nodejs?
+Chaining is a mechanism whereby the output of one stream is connected to another stream creating a chain of multiple stream operations.
+
+
+19 Explain REPL In NodeJs?
+The REPL stands for “Read Eval Print Loop”. It is a simple program that accepts the commands, evaluates them, and finally prints the results. 
+REPL provides an environment similar to that of Unix/Linux shell or a  window console, in which we can enter the command and the system, in turn, responds with the output. REPL performs the following tasks.
+
+READ - It Reads the input from the user, parses it into JavaScript data structure and then stores it in the memory.
+EVAL - It Executes the data structure.
+PRINT - It Prints the result obtained after evaluating the command.
+LOOP - It Loops the above command until the user presses Ctrl+C two times.
+calculation karna evulate karna cmd shell par
+
+
+20 What are buffer objects in nodejs?
+Buffer objects are used to represent binary data in the form of a sequence of bytes. Many Node.js APIs, for example streams and file system operations, 
+support Buffers, as interactions with the operating system or other processes generally always happen in terms of binary data
+
+buffer=
+buffer are temporary storage areas for chunks of data being transferred between stream or procesed by nodejs in nodejs.
+they are specaially usefull for handling binary data like images or files.
+
+why use buffer?
+stream procesed data in chunks
+buffer temporarily store these chunk until the stream processes them.
+
+processes
+
+21 How does Nodejs handle the child threads? (doubt need practical example)
+Node.js is a single threaded process and doesn’t expose the child threads or thread management methods. But you can still make use of the child threads 
+using spawn() for some specific asynchronous I/O tasks which execute in the background and don’t usually execute any JS code or hinder with the main event loop in the application. 
+If you still want to use the threading concept in your application you have to include a module called ChildProcess explicitly.
+
+
+24. What is load balancer and how it works?
+What is a Load Balancer?
+A load balancer distributes incoming network traffic or requests across multiple servers, 
+ensuring high availability, reliability, and scalability.
+It acts as a traffic manager between clients and backend servers.
+
+🧩 Why We Use Load Balancers
+Scalability
+Spread traffic across multiple servers
+Prevent a single server from being overloaded
+
+High Availability
+If one server goes down, traffic is rerouted
+
+Performance
+Reduces response time
+Can serve content from the least busy server
+
+Security / SSL Termination
+
+Some load balancers handle HTTPS and protect backend servers
+1. Using cluster module:
+cluster:-
+server ka copy
+its handle of traffic
+
+         ┌─────────────┐
+         │   Client    │
+         └─────┬───────┘
+               │
+       ┌───────▼────────┐
+       │ Load Balancer  │
+       └───────┬────────┘
+       ┌───────┼────────┐
+       ▼       ▼        ▼
+    Server1  Server2   Server3
+
+
+25 How does the cluster module work in Node.js?
+The cluster module provides a way of creating child processes that runs simultaneously and share the same server port.
+Node.js runs single threaded programming, which is very memory efficient, but to take advantage of computers multi-core systems, 
+the Cluster module allows you to easily create child processes that each runs on their own single thread, to handle the load.
+
+Load Balancer Example:
+/**
+ * Cluster Module
+ */
+const cluster = require("cluster");
+
+if (cluster.isMaster) {
+  console.log(`Master process is running...`);
+  cluster.fork();
+} else {
+  console.log(`Worker process started running`);
+}
+
+Output:
+Master process is running...
+Worker process started running
+
+others
+status code:-
+Informational responses (100 – 199)
+Successful responses (200 – 299)
+Redirection messages (300 – 399)
+Client error responses (400 – 499)
+Server error responses (500 – 599)
+
+different engine in nodejs
+chrome v8
+safari chakra
+firefox  spiderman
+
+
+event driven architecture  (mouseEvent)   
+event EventEmitter   (event emit)
+event listener 
+event handlers
+
+Event-Driven Architecture is a design pattern where services communicate asynchronously through events instead of direct api calls. 
+A producer emits an event to a broker like Kafka or RabbitMQ, and multiple consumers react independently. 
+This provides :-
+Traditional	        Event-Driven
+Direct API calls	  Asynchronous events
+Tightly coupled	    Loosely coupled
+Synchronous	        Async
+Hard to scale	      Highly scalable
+
+async service
+  Apache Kafka
+  RabbitMQ
+  Amazon SNS & SQS
+  Redis (Pub/Sub)
+
+setTimeout:
+Runs once after a delay
+setTimeout(callback, delayInMs);
+
+setInterver:
+Runs repeatedly after every interval
+setInterval(callback, intervalInMs);
+
+setimmediate check
+Runs immediately after the current I/O cycle (Check phase of Event Loop)
+setImmediate(() => {
+  console.log("setImmediate executed");  2
+});
+console.log("Main code executed");   1
+
+
+these are timers used to control when code runs in the Event Loop.
+
+
+
+
+//synchoronous
+const fs = require('fs');
+console.log("Start");
+
+// Blocking file read
+const data = fs.readFileSync('example.txt', 'utf8');
+console.log(data);
+console.log("End");
+
+
+//asynchoronous
+const fs = require('fs');
+console.log("Start");
+
+// Non-blocking file read
+fs.readFile('example.txt', 'utf8', (err, data) => {
+    if (err) {
+        console.error(err);
+        return;
+    }
+    console.log(data);
+});
+console.log("End");
+
+
+
+if nodejs is a single thread How Node.js Manages Concurrency?
+Event Loop	Manages asynchronous operations (I/O, timers, promises).
+Non-Blocking I/O	Frees the main thread for other tasks.
+Worker Threads	Handles CPU-intensive tasks in the background.
+Thread Pool (libuv)	Manages file system, database, and network tasks.
+Cluster Mode	Runs multiple Node.js instances to utilize multi-core CPUs.
+
+
+JS is a single threaded, behaviour is sync.
+
+
+how to secure api in nodejs?
+1. Use HTTPS (Must)
+Always serve APIs over HTTPS to encrypt data.
+ex:-
+Nginx / Apache
+Cloud providers (AWS ALB, Cloudflare, Vercel, etc.)
+
+2. Secure Headers with Helmet
+Helmet protects against common attacks like XSS, clickjacking.
+ex:-
+import helmet from "helmet";
+app.use(helmet());
+✔ Adds headers like:
+  X-Content-Type-Options
+  X-Frame-Options
+  Content-Security-Policy
+
+3. Authentication (JWT – Most Common)
+Use JWT (JSON Web Token) for API authentication and authorization
+A JWT has 3 parts, separated by dots (.):
+1️⃣ Header  : Algorithm used to sign the token
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+
+2️⃣ Payload (Claims)
+{
+  "userId": "123",
+  "role": "admin",
+  "iat": 1700000000,
+  "exp": 1700000900
+}
+
+3️⃣ Signature
+HMACSHA256(
+  base64(header) + "." + base64(payload),
+  secretKey
+)
+✔️ Ensures token authenticity
+
+import jwt from "jsonwebtoken";
+const token = jwt.sign({ userId: user._id },process.env.JWT_SECRET,{ expiresIn: "1h" });
+
+
+4. Authorization (Role-Based Access Control)
+
+5. Password Security (bcrypt)
+Never store plain passwords.
+import bcrypt from "bcryptjs";
+const hashedPassword = await bcrypt.hash(password, 12);
+const isMatch = await bcrypt.compare(password, user.password);
+
+6. Input Validation (Prevent Injection)
+Use express-validator or Joi.
+
+7. Rate Limiting (Prevent Brute Force)
+Protect login & public APIs.
+import rateLimit from "express-rate-limit";
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+});
+app.use("/api", limiter);
+
+8. Protect Against NoSQL Injection
+Use mongoose safely.
+app.use(express.json({ limit: "10kb" }));
+import mongoSanitize from "express-mongo-sanitize";
+app.use(mongoSanitize());
+
+9. Enable CORS Properly
+Don’t allow all origins in production.
+import cors from "cors";
+app.use(cors({
+  origin: ["https://yourfrontend.com"],
+  methods: ["GET", "POST"],
+  credentials: true,
+}));
+
+10. Hide Secrets Using Environment Variable
+Never hardcode secrets.
+JWT_SECRET=supersecretkey
+DB_URL=mongodb://...
+import dotenv from "dotenv";
+dotenv.config();
+
+11. Logging & Monitoring
+Track suspicious activity.
+import morgan from "morgan";
+app.use(morgan("combined"));
+Use:
+  Winston
+  CloudWatch
+  Datadog
+
+12. Error Handling (No Stack Traces)
+app.use((err, req, res, next) => {
+  res.status(500).json({
+    message: "Something went wrong"
+  });
+});
+
+final Production Security Checklist
+✔ HTTPS
+✔ Helmet
+✔ JWT Authentication
+✔ Role Authorization rbac
+✔ Rate Limiting
+✔ Input Validation
+✔ Secure Passwords
+✔ Env Variables
+✔ CORS Restriction
+
+
+How Many Phases of the Event Loop?
+1.Timers Phase
+┌─────────────┐
+│ Timers      │ → setTimeout, setInterval
+├─────────────┤
+│ Pending     │ → deferred system callbacks
+├─────────────┤
+│ Idle/Prepare│ → internal use
+├─────────────┤
+│ Poll        │ → I/O callbacks (fs, net, http)
+├─────────────┤
+│ Check       │ → setImmediate
+├─────────────┤
+│ Close       │ → socket.on("close")
+└─────────────┘
+
+1️⃣ Timers Phase
+setTimeout
+setInterval
+
+setTimeout(() => {
+  console.log("Timers phase");
+}, 0);
+
+2️⃣ Pending Callbacks Phase
+Some system-level callbacks 
+TCP errors
+(Not commonly used directly)
+
+3️⃣ Idle, Prepare Phase
+Internal Node.js operations
+Not accessible
+
+4️⃣ Poll Phase (🔥 Most Important)
+Handles:
+I/O callbacks (fs, http, db)
+
+Decides whether to:
+wait for I/O
+move to check phase
+
+const fs = require("fs");
+fs.readFile(__filename, () => {
+  console.log("Poll phase (fs)");
+});
+
+5️⃣ Check Phase
+setImmediate
+setImmediate(() => {
+  console.log("Check phase");
+});
+📌 setImmediate always runs after poll phase
+
+
+6️⃣ Close Callbacks Phase
+socket.on("close")
+server.close()
+
+const net = require("net");
+const server = net.createServer();
+server.listen(3000);
+server.close(() => {
+  console.log("Close phase");
+});
+
+⚡ Microtasks (IMPORTANT – Run Between Phases)
+These run after every phase
+
+process.nextTick() (highest priority)
+Promise.then()
+
+process.nextTick(() => console.log("nextTick"));
+Promise.resolve().then(() => console.log("promise"));
+
+
+
+diff between worker threads and child process?
+Worker Threads → multiple threads inside the same process
+Child Processes → multiple separate Node.js processes
+Worker Threads run in the same process and share memory, while Child Processes run in separate processes with isolated memory.
+
+
+What are Micro & Macro Tasks?
+🔹 Microtasks (Higher Priority)
+Executed as soon as possible
+Includes:
+  process.nextTick() (Node.js only – highest priority)
+  Promise.then / catch / finally
+  queueMicrotask()
+
+🔹 Macrotasks
+Executed in event loop phases
+Includes:
+  setTimeout, setInterval → Timers phase
+  setImmediate → Check phase
+  I/O callbacks (fs, HTTP) → Poll phase
+  Close callbacks → Close phase
+
+
+What is a Child Process?
+A child process is a separate Node.js or system process created by a parent process to:
+  Run tasks in parallel
+  Execute CPU-heavy or blocking work
+  Run system commands
+  Achieve fault isolation
+Each child process has:
+  Its own memory
+  Its own V8 instance
+  Its own event loop
+
+🧠 Types of Child Processes in Node.js
+
+
+Node js code optimization
+1️⃣ Don’t Block the Event Loop (MOST IMPORTANT)
+2️⃣ Always Use Async / Non-Blocking APIs
+  ✅ Non-blocking
+    await fs.promises.readFile("file.txt");
+
+3️⃣ Use Promise.all() for Parallel Tasks
+
+❌ Sequential (slow)
+const a = await api1();
+const b = await api2();
+
+✅ Parallel (fast)
+const [a, b] = await Promise.all([api1(), api2()]);
+✔ Reduces total response time
+
+4️⃣ Avoid Unnecessary await
+  return await service();
+✅
+return service();
+
+5️⃣ Use Proper Error Handling
+❌
+try { await fn(); } catch {}
+✅
+try {
+  await fn();
+} catch (err) {
+  logger.error(err);
+}
+
+✔ Prevents silent failures
+6️⃣ Memory Optimization (Prevent Memory Leaks)
+what is memeory leack?
+A memory leak happens when a program keeps using memory that it no longer needs, but fails to release it, 
+causing memory usage to grow over time and eventually slow down or crash the application
+Global variables
+Uncleared timers
+Large arrays in memory
+setInterval(() => {}, 1000); // never cleared
+
+✅ Fix
+const id = setInterval(() => {}, 1000);
+clearInterval(id);
+
+7️⃣ Use Streaming for Large Data
+❌ Loads entire file in memory
+fs.readFile("big.log", cb);
+
+✅ Stream
+fs.createReadStream("big.log").pipe(res);
+✔ Saves memory
+
+8️⃣ Efficient Loops & Data Structures
+❌ O(n²)
+arr.includes(x);
+
+✅ O(1)
+const set = new Set(arr);
+set.has(x);
+
+9️⃣ Use Caching (Redis / In-Memory)
+const cached = await redis.get(key);
+if (cached) return JSON.parse(cached);
+
+// fetch from DB
+await redis.setEx(key, 60, JSON.stringify(data));
+
+✔ Reduces latency
+✔ Saves DB calls
+
+🔟 Use Cluster Mode (Multi-Core)
+const cluster = require("cluster");
+const os = require("os");
+if (cluster.isMaster) {
+  for (let i = 0; i < os.cpus().length; i++) {
+    cluster.fork();
+  }
+}
+
+
+How to Handle Millions of Client Requests
+horizantal scalling
+
+
+libuv:-
+libuv is the engine that makes nodejs asynchonous , non-blocking and high performance.
+libuv is the engine behind Node.js that handles async operations and the event loop.
+
+
+const rateLimit = async (req, res, next) => {
+  const key = `rate:${req.ip}`;
+  const count = await client.incr(key);
+
+  if (count === 1) {
+    await client.expire(key, 60);
+  }
+
+  if (count > 100) {
+    return res.status(429).send("Too many requests");
+  }
+
+  next();
+};
+
+
+which operation block our event loop
+short:-
+“Synchronous I/O, CPU-heavy computation, large JSON processing, infinite loops, and blocking crypto operations 
+block the Node.js event loop.”
+
+1️⃣ Synchronous (Blocking) APIs
+These stop the event loop until they finish.
+fs.readFileSync('big.txt');
+fs.writeFileSync('out.txt', data);
+crypto.pbkdf2Sync(...);
+✅ Blocks all incoming requests
+
+2️⃣ CPU-Intensive Computation
+Even if written inside async/await, CPU work blocks.
+
+for (let i = 0; i < 1e9; i++) {}
+  Heavy loops
+  Image/video processing
+  Encryption
+  Large data sorting
+  Complex calculations
+
+3️⃣ Large JSON Operations
+JSON.parse(hugePayload);
+JSON.stringify(hugeObject);
+
+4️⃣ Infinite / Long-running Code
+while (true) {}
+
+6️⃣ Microtask Starvation
+process.nextTick(() => process.nextTick(() => {}));
+Blocks I/O callbacks from executing.
+
+
+🟢 What does NOT block the Event Loop
+Async DB calls
+Async file I/O
+HTTP requests
+setTimeout, setImmediate
+Promises waiting on I/O
+
+
+🛡️ How to Avoid Blocking
+Use async APIs
+Use Streams for large data
+Offload CPU work to:
+Worker Threads
+Child Processes
+Use job queues (BullMQ, RabbitMQ)

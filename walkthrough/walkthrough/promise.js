@@ -16,15 +16,15 @@ other techniques based on Promise such as the fetch API, V8 garbage collection p
 //  <-----------------------------------1--------------------------------->
 // Let's start with a simple example to explain the microtask.
 const promise1 = new Promise((resolve, reject) => {
-    console.log(1);
-    resolve('success')
-  });
-  
-  promise1.then(() => {
-    console.log(3);     // But we know () => {console.log(3);} is a microtask, so it is not immediately called.
-  });
-  
-  console.log(4);
+  console.log(1);
+  resolve('success')
+});
+
+promise1.then(() => {
+  console.log(3);     // But we know () => {console.log(3);} is a microtask, so it is not immediately called.
+});
+
+console.log(4);
 // output:- 1 4 3 
 
 //  <-----------------------------------2--------------------------------->

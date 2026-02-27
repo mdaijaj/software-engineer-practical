@@ -1,6 +1,6 @@
-what is rabbitmq
-rabbitmq vs kafka
-what is kafka
+what is rabbitmq?
+rabbitmq vs kafka?
+what is kafka?
 maximum size of threads? 128 default 4 
 how nodejs handle cpu-intensive task?what is threadpool? and what is the maximum size of threadpool?
 diff between worker threads and child process?
@@ -15,7 +15,7 @@ types of child process and how to it works and have use ?
 git vs github
 socket.io - working and some scenario based questions
 if there is multiple instances of servers then how you manages it for socket?
-🏗️ Monolithic vs Microservices Architecture
+Monolithic vs Microservices Architecture
 what is horizantal scalling?
 how can do horizantal scalling in nodejs?
 what is ngnix? and  it working?
@@ -155,10 +155,10 @@ console.log(0 ?? "A"); how and why
 how to format Date Time;
  
 const [count, setcount] = usestate(0);
-const obj = {a: 1)
+const obj = {a: 1}
 useEffect(() => {
 console.log("Effect ran");
-[obj]); This effect should not be triggered while clicking in jsx, prevent this !
+[obj]}); This effect should not be triggered while clicking in jsx, prevent this !
  
 About your project experince and your role ?
  
@@ -170,4 +170,4 @@ How login works ?
 where we store token ?
 what're the standard patterns that we follow for reactJs code?
  
- 
+

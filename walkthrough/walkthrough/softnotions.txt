@@ -1,0 +1,10 @@
+ai feature integration projects
+if two service payment and or order if there are some issue in payment service then how to effected to order service in micro-service?
+if api response time take or delay how to optimized or fast?
+if some issue in production how to resovled issue?
+event driven architechture
+microservice and monolithic
+how will you setup project from scratch
+What is the API Gateway structure in microservices?
+
+

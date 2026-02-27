@@ -183,3 +183,85 @@ console.log(obj2.height)  //30
 delete obj2.height;   //height is not in obj but present in prototype property value 30 thats why showing 
 console.log(obj2.height)  //undefine
 
+
+
+Scenario: 10 million users – how would you handle it?
+
+1️⃣ Traffic & Entry Layer (First Line of Defense)
+✅ CDN
+Use CloudFront / Cloudflare
+Cache static assets (JS, CSS, images)
+Reduces load on backend by 60–80%
+
+✅ Load Balancer
+ALB / Nginx / HAProxy
+Distributes traffic across servers
+Health checks + auto-failover
+
+2️⃣ Application Layer (Backend APIs)
+✅ Horizontal Scaling
+Multiple Node.js instances
+Use PM2 cluster or Kubernetes pods
+pm2 start app.js -i max
+
+✅ Stateless APIs
+No session stored in memory
+Use JWT or Redis for sessions
+
+
+3️⃣ Database Layer (Most Critical ⚠️)
+🔹 Read–Write Separation
+Primary DB → writes
+Read replicas → reads
+
+🔹 Indexing & Query Optimization
+Index frequently queried fields
+Avoid full scans
+
+🔹 Sharding (For 10M+ Users)
+Split data by:
+userId
+region
+hash-based sharding
+
+🔹 Pagination (Never fetch all)
+.find().limit(20).skip(page * 20)
+
+
+4️⃣ Caching Layer (Game Changer 🚀)
+✅ Redis / Memcached
+Cache:
+User profile
+Product list
+Config data
+Request → Redis → DB (only if cache miss)
+
+
+5️⃣ Asynchronous Processing (Don’t Block Users)
+Use Message Queues
+    RabbitMQ / Kafka / SQS
+Use for:
+    Emails
+    Notifications
+    Reports
+    Analytics
+    Payment callbacks
+    API → Queue → Worker
+
+6️⃣ File & Media Handling
+✅ Object Storage
+
+AWS S3 / GCP Storage
+
+Not local disk
+
+✅ Pre-signed URLs
+
+Users upload directly to S3
+
+Backend not overloaded
+
+
+
+why node js faster that other technologies with event other is multithread?
+

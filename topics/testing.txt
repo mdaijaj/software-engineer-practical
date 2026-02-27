@@ -9,3 +9,8 @@ if tree shaking how to handle or manage?
 inline css how to handle tree shacking
 5mb data size how will be store.
 how to handle big size of state how to handle big size of state
+
+Hello Mam,
+I noticed there are Full Stack Developer opening. With 4.10 years of experience building scalable MERN applications and handling real-world production systems, I believe I can be a strong contributor to your team.
+Please let me know if we can connect to discuss further.
+Thank you.

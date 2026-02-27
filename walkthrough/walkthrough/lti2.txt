@@ -1,0 +1,59 @@
+// // countOcc("aabbbccccdde);
+// // a=2, b=3, c=4, d=2, e=1
+
+
+// let string="aabbbccccdde"
+
+// function charactorCount(string){
+//     let obj={};
+//     for(var item of string){
+//         if(obj[item]){
+//             obj[item]+=1
+//         }else{
+//             obj[item]=1
+//         }
+//     }
+//     return obj;
+// }
+
+// console.log(charactorCount(string))
+
+// console.log(x)
+// var x=10
+
+// function fun() {
+//   console.log(x);
+//   var x = 20;
+// }
+// fun()
+
+
+// let person = {
+//   id: 123, 
+//   name: 'Pankaj', 
+//   addess: {city: 'pune'},
+//   getName: () => {
+//     console.log(this.name)   //undefine this is empty object and name is undefind
+//   }
+// }
+// person.getName();
+
+
+
+let arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+while (arr.length > 1) {
+    arr = arr.filter((_, i) => i % 2 != 0)
+}
+console.log(arr[0])
+
+
+
+error handling
+how to communication backend and fronted work flow
+how to user send client request and server api call in response
+error handling api call
+what is event driven architecture
+if nodejs is single threaded how to handle multiple
+if api not geting data or response how to error handle in fronted 
+
+

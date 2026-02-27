@@ -1,0 +1,17 @@
+tech stack:-
+mongodb
+mysql
+angular
+orm:- sequlize, mongoose 
+
+1. payment gateway
+paytm
+rajorpay
+stripe
+ccvenue
+
+2. notiication service using firebase push notiication in mobile application
+3. radis use for optimization query airtel and vodafone recharge service use api integration in e-commerce selltm
+4. GOFRUGAL third party api for getting all product with price dynamic
+5. 
+

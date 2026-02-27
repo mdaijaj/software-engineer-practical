@@ -149,7 +149,7 @@ Index Type	Usually creates a clustered index Usually creates a non-clustered ind
 
 Key Differences:
 Feature	DROP DELETE	TRUNCATE 
-delte:- 
+delete:- 
     ✔ Deletes rows from a table
     ✔ You can use a WHERE clause
     ✔ Slower because it logs each deleted row
@@ -429,15 +429,6 @@ SELECT MIN(SALARY)
 FROM TABLENAME
 WHERE SALARY IN (SELECT TOP Nth SALARY FROM TABLENAME
 ORDER BY SALARY DESC);
-
-
-SELECT * FROM Customers
-WHERE Country IN ('Germany', 'France', 'UK');
-
-
-Ex: The following SQL statement selects all products with a price between 10 and 20:
-SELECT * FROM Products
-WHERE Price BETWEEN 10 AND 20;
 
 
 What is Partitioning in Databases?

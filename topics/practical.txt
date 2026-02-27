@@ -1,0 +1,13 @@
+fronted:-
+api call with table in fronted
+userform details with validation
+
+
+backend:-
+make api with pagination
+rate limit
+custom event use
+nested function call synchronous with delay
+console wase snapshot question
+promise with example
+

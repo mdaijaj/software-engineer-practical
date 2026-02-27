@@ -25,10 +25,6 @@ cloudwatch
 cloudshell
 
 
-s3 services:-
-1 aws account have 100 bucket
-1 bucket data storage unlimited 
-
 add new user
 create group
 bucket permission s3 full access
@@ -51,7 +47,7 @@ associate ip no charge
 
 static ip set:-
 associate ip from elastic ip
-when you are not using aws services then     not use elastic ip release else it will be payment
+when you are not using aws services then  not use elastic ip release else it will be payment
 
 
 instance create
@@ -72,7 +68,7 @@ instance connect to new secrurity group
 
 
 1 aws account have 100 bucket
-i bucket data unlimited
+i bucket data have unlimited
 
 create bucket
 Block public access unchecked
@@ -82,7 +78,7 @@ add bucket policy edit statement for public accesss
 	add resource (all resourses)
 	add static web app (property)
 
-using pre sign url private backet upload or download:d using token and signature
+using pre sign url private backet upload or download: using token and signature
 
 project setup (pre sign url)
 create user (access s3 group access)
@@ -110,6 +106,7 @@ data transfer uploading ka charge nhi lagta but downloading ka charge lagta hai
 there will be charge of storage
 
 
+
 interview question:- 30 interview foundation
 2️⃣ What are the main AWS service categories?
 Compute (EC2, Lambda)
@@ -119,10 +116,10 @@ Networking (VPC, Route 53)
 Security (IAM, KMS)
 Monitoring (CloudWatch)
 
-What is EC2?
+What is EC2(elastic cloud)?
 EC2 is a virtual server in the cloud.
 
-What is S3?
+What is S3 simple storage services?
 S3 is an object storage service.
 
 Difference between S3 and EBS?
@@ -205,7 +202,7 @@ Message queue service.
 Example
 Process background jobs like email sending.
 
-SQS	            SNS
+SQS like rabitmq     SNS like kafka
 Queue	        Pub/Sub
 One consumer	Multiple subscribers
 
@@ -393,7 +390,6 @@ how much api heat then api hit per req charge
 and after heat no call then it goes to sleep mode and first time call then it take some time because
 sleeping mode. 
 thats call per invocation.
-
 
 but ec2 per hour charge until machice is working then it will take charge.
 
