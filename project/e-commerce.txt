@@ -9,6 +9,7 @@ paytm
 rajorpay
 stripe
 ccvenue
+icic
 
 2. notiication service using firebase push notiication in mobile application
 3. radis use for optimization query airtel and vodafone recharge service use api integration in e-commerce selltm

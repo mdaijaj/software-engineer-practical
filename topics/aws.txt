@@ -248,13 +248,6 @@ Load Balancer
 RDS Multi-AZ
 Health checks
 
-Difference between ALB and NLB?
-ALB	NLB
-Layer 7	Layer 4
-HTTP/HTTPS	TCP/UDP
-Path-based routing	Ultra low latency
-
-
 How do you secure an EC2 instance?
 Use IAM Role instead of access keys
 Security Groups (least privilege)

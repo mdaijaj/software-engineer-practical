@@ -72,3 +72,39 @@ console.log(flattenObject(obj));
 
 
 
+
+
+
+
+How do you secure an EC2 instance?
+Use IAM Role instead of access keys
+Security Groups (least privilege)
+Disable root login
+Use private subnet
+Patch OS regularly
+
+How do you reduce AWS cost?
+Use Auto Scaling
+Reserved Instances / Savings Plans
+S3 lifecycle rules
+Right-size EC2
+
+How do you deploy without downtime?
+Blue-Green deployment
+Rolling deployment
+Canary release
+
+How do you restrict S3 access?
+Block public access
+Bucket policy
+IAM role
+
+Most common AWS production issues?
+Misconfigured security groups
+IAM permission errors
+High cost due to no scaling
+No monitoring
+
+
+
+how to secure api in nodejs?

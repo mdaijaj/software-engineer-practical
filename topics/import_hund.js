@@ -92,7 +92,6 @@
 let x = 1;
 let y = 1
 let z = 2
-// console.log("arthematic", x === y === --z)   //boolean and number   //false
 // console.log("arthematic", x === y == --z)   //boolean and number   //false
 // Then, true === --z is evaluated, which results in false because true (a boolean) is not strictly equal to 1 (a number).
 
@@ -256,14 +255,14 @@ let z = 2
 //     console.log("3")
 // }, 0);
 
-// console.log("4")
-// new Promise(() => console.log("5"));   //micro task
-// (async () => console.log("6"))()       //micro task
+// console.log("4")  current context
+// new Promise(() => console.log("5"));   //current context
+// (async () => console.log("6"))()       //annynomis function
 // //4
-// // 6
 // // 5
-// // 2
+// // 6
 // // 1
+// // 2
 // // 3
 
 

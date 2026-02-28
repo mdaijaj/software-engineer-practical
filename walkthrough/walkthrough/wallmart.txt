@@ -1,0 +1,27 @@
+// const promise1 = new Promise((resolve, reject) => {
+// console.log(1)
+// resolve('resolve1')
+// })
+
+// const promise2 = promise1.then((res) => {
+// console.log("res", res)
+// })
+// console.log(promise1);
+// console.log(promise2);
+
+
+// 1
+// "resolve1"
+
+const{a=1, b=2} = {a: undefined, b:null};  // Since a is undefined, default value 1 is used and b is assigned null is NOT undefined So default value is NOT used
+console.log (a,b);  // 1, null
+
+
+Default values in destructuring work only for:
+    undefined
+    missing property
+Not for:
+    null
+    0
+    false
+    ""

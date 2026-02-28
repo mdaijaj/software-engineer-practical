@@ -394,12 +394,11 @@ myPromise
 
 
 // 2. chaining promise
-setTimeout(() => resolve(10), 1000);
-firstPromiseData
-  .then((result) => {
-    console.log(result); // Output: 10
-    return result * 2;
-  })
+const firstPromise = Promise.resolve(3);
+firstPromise.then((result) => {
+  console.log(result); // Output: 10
+  return result * 2;
+})
   .then((result) => {
     console.log(result); // Output: 20
     return result * 2;
@@ -415,12 +414,16 @@ firstPromiseData
 // const promise3 = new Promise((resolve) => {
 //     setTimeout(resolve, 1000, "foo");
 // });
-// // const promise4 = Promise.reject("error handling");
+// const promise4 = new Promise((resolve, rejected)=>{
+//     setTimeout(()=>{
+//             rejected("error handling")
+//     }, 3000)
+// })
 
 // Promise.all([promise1, promise2, promise3, promise4])
 // .then((values) => {
-//     console.log(values);  // Output: [3, 42, "foo"] if promise4 remove then  after 1 second
-// })                         // Output: error handling // any of promise rejected then its rejected promised.
+//     console.log(values); 
+// })                         
 // .catch((err)=>{
 //     console.log(err)
 // })

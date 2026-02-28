@@ -31,3 +31,163 @@ Q1. What is Microservices architecture?`
     Own database
     Independent deployment
     Communication via HTTP / Messaging
+
+
+Quick Comparison (Interview Ready)
+Method	Sync/Async	Use Case
+REST	Sync	Simple communication
+gRPC	Sync	High performance
+Message Queue	Async	Decoupled systems
+Event Bus	Async	Event-driven workflows
+Simple Interview Answer (Short Version)
+
+1️⃣ What is Microservices Architecture? How is it different from Monolith?
+
+Answer:
+Microservices is an architecture where an application is broken into small, independent services, each responsible for a single business capability, communicating over APIs or events.
+
+Difference:
+
+Monolith	Microservices
+Single codebase	Multiple independent services
+Tight coupling	Loose coupling
+One deployment	Independent deployments
+Hard to scale	Easy horizontal scaling
+
+👉 Used when system needs scalability, agility, and team autonomy.
+
+2️⃣ How do Microservices communicate with each other?
+
+Answer:
+Microservices communicate via:
+
+Synchronous: REST, gRPC
+
+Asynchronous: Kafka, RabbitMQ, SQS (event-driven)
+
+REST is used for real-time calls, while async messaging is used for scalability and fault tolerance.
+
+3️⃣ How do you handle data consistency in Microservices?
+
+Answer:
+Microservices use Eventual Consistency instead of ACID transactions.
+
+Common patterns:
+
+Saga Pattern (Choreography / Orchestration)
+
+Event-driven updates
+
+Compensating transactions
+
+❌ Distributed transactions (2PC) are avoided.
+
+4️⃣ What is the Saga Pattern?
+
+Answer:
+Saga manages a business transaction across multiple services using a sequence of local transactions.
+
+Types:
+
+Choreography – Services react to events
+
+Orchestration – Central coordinator controls flow
+
+Used in order, payment, inventory systems.
+
+5️⃣ How do you handle failure in Microservices?
+
+Answer:
+Using resilience patterns:
+
+Circuit Breaker
+
+Retry with exponential backoff
+
+Timeout
+
+Bulkhead
+
+Fallback mechanisms
+
+These prevent cascading failures.
+
+6️⃣ What is an API Gateway and why is it needed?
+
+Answer:
+API Gateway is a single entry point for clients.
+
+Responsibilities:
+
+Authentication & Authorization
+
+Rate limiting
+
+Routing & load balancing
+
+Response aggregation
+
+Examples: AWS API Gateway, Kong, NGINX.
+
+7️⃣ How do Microservices discover each other?
+
+Answer:
+Using Service Discovery:
+
+Kubernetes DNS
+
+Consul
+
+Eureka
+
+Services register themselves and are discovered dynamically instead of hard-coded IPs.
+
+8️⃣ How do you secure Microservices?
+
+Answer:
+Security is implemented using:
+
+OAuth2 / JWT
+
+mTLS for service-to-service communication
+
+API Gateway authentication
+
+Secrets management (Vault, AWS Secrets Manager)
+
+Never expose services directly to clients.
+
+9️⃣ How do you monitor and debug Microservices?
+
+Answer:
+Using:
+
+Centralized logging (ELK stack)
+
+Distributed tracing (Jaeger, Zipkin)
+
+Metrics (Prometheus, Grafana)
+
+Health checks & alerts
+
+This helps trace a request across multiple services.
+
+🔟 How would you design Microservices for 10 million users?
+
+Answer:
+
+Stateless services
+
+Horizontal scaling
+
+Load balancers
+
+Caching (Redis)
+
+Async communication
+
+Database sharding
+
+CDN for static content
+
+Focus on scalability, fault tolerance, and performance.

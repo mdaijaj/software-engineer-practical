@@ -85,6 +85,10 @@ Cancellation Allowed*
     5.2 saloon service
 
 6. Concierge Mgt.
+    chat app using socket
+    one to one chat & group chat
+    video and image upload
+    raise complaint & query service
 
 
 

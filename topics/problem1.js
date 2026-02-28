@@ -178,6 +178,15 @@ const unique = arr5.filter(num => freq[num] === 1);
 console.log(unique); // [1, 3, 5]
 
 
+//only duplicate find value
+let arr8 = [1, 3, 3];
+let duplicates = arr8.filter((item, index) => {
+  return arr8.indexOf(item) !== index;
+});
+
+console.log(duplicates); // [3]
+
+
 // find each count:-
 const users = [
   { firstname: "aijaj", lastname: "khan", age: 25 },
@@ -436,7 +445,7 @@ function findMissingNumber(arr) {
 // const arr = [1, 2, 4, 5, 6];
 // console.log('Missing number:', findMissingNumber(arr));  // Output: 3
 
-//18 find index of item which is sum of numbers equal to target value.
+//18 find index of item which is sum of numbers equal to target value. brute force method
 function findTwoSum(nums, target) {
   for (let i = 0; i < nums.length; i++) {
     for (let j = i + 1; j < nums.length; j++) {
@@ -454,7 +463,7 @@ let num = [2, 7, 1, 15];
 
 // add subarr and equal to target value with code optimized
 
-//first target pair
+//first target pair   optimize method
 function Pairsum_target(arr, target) {
   arr.sort(); //if array is sorted no need else sort it first
   console.log(arr);
@@ -493,10 +502,10 @@ function pairSum(arr, target) {
 // console.log(pairSum(arr6, 9))
 
 //19 intersection element from two array
-// function intersection(arr1, arr2) {
-//     return arr1.filter(x => arr2.includes(x));
-// }
-// console.log(intersection([1, 2, 3], [2, 3, 4])); // [2, 3]
+function intersection(arr1, arr2) {
+  return arr1.filter(x => arr2.includes(x));
+}
+console.log(intersection([1, 2, 3], [2, 3, 4])); // [2, 3]
 
 //20 Compare two objects for equality.
 // function deepEqual(obj1, obj2) {
@@ -513,17 +522,16 @@ function pairSum(arr, target) {
 // console.log(result)
 
 let arr2 = [1, 2, 3, [4, 5, 6], [7, 8, [9, 10, 11], 12], [13, 14, 15]];
-// let result = [];
-
+let response = [];
 function flattenArray(arr) {
   for (let i = 0; i < arr.length; i++) {
     if (Array.isArray(arr[i])) {
       flattenArray(arr[i]);
     } else {
-      result.push(arr[i]);
+      response.push(arr[i]);
     }
   }
-  return result;
+  return response;
 }
 console.log(flattenArray(arr2))
 
@@ -663,9 +671,5 @@ while (arr7.length > 1) {
 console.log(arr7[0])
 
 
-let arr8 = [1, 3, 3];
-let duplicates = arr8.filter((item, index) => {
-  return arr8.indexOf(item) !== index;
-});
 
-console.log(duplicates); // [3]
+

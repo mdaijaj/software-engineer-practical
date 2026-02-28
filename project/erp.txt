@@ -4,15 +4,14 @@ mysql
 angular
 orm:- sequlize, mongoose 
 
-1. hrms RBAC
-2. sails marketting
-3. expanse management
-4. learning management  course  management
+1. hrms RBAC, salary slip invoice generate using zoho service 
+2. sales marketting
+3. expanse management system
+4. learning management system  course  management
 5. asset management
 6. audit management
-7. salary slip
-8. prequipment management
-9. vendor Managment
+7. prequipment management 
+8. vendor Managment
 
 
 1. zoho invoice generate in pdf

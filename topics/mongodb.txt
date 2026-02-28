@@ -118,16 +118,16 @@ Why Use Aggregation Pipeline?
 
 Basic Structure of Aggregation Pipeline:-
 Operator	Description
-$match	Filters documents (like WHERE in SQL)
-$group	Groups data and applies aggregate functions like $sum, $avg, $max, $min
-$project	Reshapes documents, includes/excludes fields
-$sort	Sorts documents (1 for ascending, -1 for descending)
-$limit	Limits the number of documents returned
-$skip	Skips a number of documents
-$unwind	Deconstructs an array into multiple documents
-$lookup	Performs a JOIN between collections
-$sum
-$avg
+1. $match	Filters documents (like WHERE in SQL)
+2. $group	Groups data and applies aggregate functions like $sum, $avg, $max, $min
+3. $project	Reshapes documents, includes/excludes fields
+4. $sort	Sorts documents (1 for ascending, -1 for descending)
+5. $limit	Limits the number of documents returned
+6. $skip	Skips a number of documents
+7. $unwind	Deconstructs an array into multiple documents
+8. $lookup	Performs a JOIN between collections
+9. $sum
+10.$avg
 
 
 example:- sales
@@ -191,7 +191,7 @@ Why Use Sharding?
 ✅ Supports large-scale applications
 ✅ Improves read/write performance
 ✅ Handles high traffic loads
-✅ Distributes queries across multiple machines
+✅ Distributes queries across multiple machines 
 
 Scenario	Use
 Banking System	Replication (avoid downtime)
@@ -304,7 +304,7 @@ db.orders.aggregate([
   }
 ])
 
-output:-
+output:-group
 [
   {
     "_id": 1,
@@ -362,7 +362,6 @@ db.Order.find().populate('customerId').then(orders => {
 
 
 
-unwind:-
 students:- [
   {
     "_id": 1,
@@ -381,13 +380,13 @@ students:- [
   }
 ]
 
-query:-
+unwind query:-
 db.students.aggregate([
   {
     $unwind: "$subjects"
   }
 ])
-subjects
+
 output:-
 [
   {
