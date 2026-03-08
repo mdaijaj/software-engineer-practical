@@ -99,17 +99,11 @@ Used in order, payment, inventory systems.
 
 Answer:
 Using resilience patterns:
-
 Circuit Breaker
-
 Retry with exponential backoff
-
 Timeout
-
 Bulkhead
-
 Fallback mechanisms
-
 These prevent cascading failures.
 
 6️⃣ What is an API Gateway and why is it needed?
@@ -175,19 +169,11 @@ This helps trace a request across multiple services.
 🔟 How would you design Microservices for 10 million users?
 
 Answer:
-
 Stateless services
-
 Horizontal scaling
-
 Load balancers
-
 Caching (Redis)
-
 Async communication
-
 Database sharding
-
 CDN for static content
-
 Focus on scalability, fault tolerance, and performance.

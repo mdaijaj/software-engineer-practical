@@ -50,8 +50,8 @@ var merge = function (nums1, m, nums2, n) {
     console.log("mergetwoarray", arr3)
 };
 
-let arr1 = [1,2,3,0,0,0]
-let arr2 = [2,5,6]
+let arr1 = [1, 2, 3, 0, 0, 0]
+let arr2 = [2, 5, 6]
 // console.log("arr1", arr1.indexOf(0))
 // merge(arr1, arr1.indexOf(0), arr2, arr2.length);
 
@@ -69,18 +69,18 @@ function removeDuplicates(arrOfNum) {
 
 
 //rotate array
-var rotate = function(nums, k) {
-    let arr_len=nums.length-k;
-    let arr1=nums.slice(arr_len)
+var rotate = function (nums, k) {
+    let arr_len = nums.length - k;
+    let arr1 = nums.slice(arr_len)
     // console.log("nums",nums)
-    
-    for (var i=0; i<arr_len; i++){
+
+    for (var i = 0; i < arr_len; i++) {
         arr1.push(nums[i])
     }
     // console.log("rotatearr", arr1)
 };
 
-let arr3 = [1,2,3,4,5,6,7];
+let arr3 = [1, 2, 3, 4, 5, 6, 7];
 let k = 1
 // rotate(arr3, k)
 
