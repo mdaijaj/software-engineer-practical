@@ -1,13 +1,13 @@
 // find substrings and check palindrome or not
 
 
-function isSubStringPalindrome(str){
+function isSubStringPalindrome(str) {
     let arr = [];
     let subString = "";
-    for(let i=0;i<str.length;i++){
-        for(let j=0;j<str.length-i;j++){
-            subString = str.substring(i, j+i+1);
-            if(subString == subString.split("").reverse().join("") && !arr.includes(subString)){
+    for (let i = 0; i < str.length; i++) {
+        for (let j = 0; j < str.length - i; j++) {
+            subString = str.substring(i, j + i + 1);
+            if (subString == subString.split("").reverse().join("") && !arr.includes(subString)) {
                 arr.push(subString)
             }
         }

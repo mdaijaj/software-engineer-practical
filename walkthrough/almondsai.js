@@ -1,9 +1,9 @@
 // write debouncing function
 
 // find factorial of 10000 using dynamic programming'
-function factorial(n){
+function factorial(n) {
   let result = BigInt(1);
-  for(let i=2;i<=n;i++){
+  for (let i = 2; i <= n; i++) {
     result *= BigInt(i)
   }
   return result
@@ -49,6 +49,7 @@ import React, { useState, useEffect } from "react";
 export default function App() {
   const [products, setProduct] = useState([]);
   const [loading, setLoading] = useState(true);
+
   const getProducts = async () => {
     try {
       const res = await fetch("https://dummyjson.com/products");
@@ -65,13 +66,18 @@ export default function App() {
       setLoading(false);
     }
   };
-  useEffect(() => {
-    getProducts();
-  }, []);
+
+
+
   const filterProducts = products.filter((item) => item.price > 10);
   if (loading) {
     return <p>Loading...</p>;
   }
+
+  useEffect(() => {
+    getProducts();
+  }, []);
+
   return (
     <>
       <h1>Product Listing ({filterProducts.length})</h1>

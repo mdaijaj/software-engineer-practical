@@ -36,8 +36,7 @@ const promise = new Promise((resolve, reject) => {
   
   db.persons.aggregate([
     {
-    $lookup:
-    {
+    $lookup:{
         from:'books',
         localField:'_id',
         foreignField:'author_id',
@@ -47,7 +46,6 @@ const promise = new Promise((resolve, reject) => {
     }
     ])
   
-  // 4, 1 ,2, timestart timened, success
 
   // Authors Table:
 

@@ -34,7 +34,7 @@ const commonDivisor = () => {
         }
     }
 }
-// commonDivisor()
+commonDivisor()
 
 
 const kidWithCandies = (candies, extraCandies) => {
@@ -104,9 +104,9 @@ const reverseVowels = (string) => {
 
 
 
-const increasingTripletSubsequence=(nums)=>{
-    for (var i=0; i<nums.length; i++){
-        if(nums[i]<nums[i+1] && nums[i+1]<nums[i+2]){
+const increasingTripletSubsequence = (nums) => {
+    for (var i = 0; i < nums.length; i++) {
+        if (nums[i] < nums[i + 1] && nums[i + 1] < nums[i + 2]) {
             console.log(true)
             return true
         }
@@ -119,23 +119,23 @@ const increasingTripletSubsequence=(nums)=>{
 // increasingTripletSubsequence(nums)
 
 
-const stringCompression=(string)=>{
-    let obj={}
-    for (var char of string){
-        obj[char]=(obj[char] || 0) +1  
+const stringCompression = (string) => {
+    let obj = {}
+    for (var char of string) {
+        obj[char] = (obj[char] || 0) + 1
     }
-    let mainstring="";
-    let valuelength=Object.values(obj);
-    let keylength=Object.keys(obj);
+    let mainstring = "";
+    let valuelength = Object.values(obj);
+    let keylength = Object.keys(obj);
 
-    for (var i=0; i<valuelength.length; i++){
-        if(valuelength[i]>1){
-            mainstring+=keylength[i] + valuelength[i]
-        }else{
-            mainstring+=keylength[i]
+    for (var i = 0; i < valuelength.length; i++) {
+        if (valuelength[i] > 1) {
+            mainstring += keylength[i] + valuelength[i]
+        } else {
+            mainstring += keylength[i]
         }
     }
-    let staringarr=mainstring.split("")
+    let staringarr = mainstring.split("")
     console.log("mainstring", staringarr)
     return mainstring.length
 
@@ -143,11 +143,11 @@ const stringCompression=(string)=>{
 
 // let string = ["a","a","b","b","c","c","c"]
 stringCompression(string)
- 
+
 //ab12  ["a","b","1","2"]  4
 
 
-let string="rahul"
+let string = "rahul"
 reverseVowels(string)
 
 
@@ -185,37 +185,36 @@ var maxOperations = function (nums, k) {
 
 
 
-var findMaxAverage = function(nums, k) {
-    let mainarr=[];
-    
-    for (var i=0; i<k; i++){
-      let sum=0;
-        for (var j=i; j<nums.length; j++){
-            if(j==k+i){
+var findMaxAverage = function (nums, k) {
+    let mainarr = [];
+
+    for (var i = 0; i < k; i++) {
+        let sum = 0;
+        for (var j = i; j < nums.length; j++) {
+            if (j == k + i) {
                 break
-            }else{
-                sum+=nums[j]
+            } else {
+                sum += nums[j]
             }
-            
+
         }
-        
+
         mainarr.push(sum)
     }
-    let max=mainarr[0];
-    for (var i=0; i<mainarr.length; i++){
-      if(mainarr[i]>max){
-          max=mainarr[i]
-      }
+    let max = mainarr[0];
+    for (var i = 0; i < mainarr.length; i++) {
+        if (mainarr[i] > max) {
+            max = mainarr[i]
+        }
     }
-    let avg=max/k;
+    let avg = max / k;
     console.log(avg)
-    
-    };
-    
-let nums=[1,12,-5,-6,50,3]
-    let k = 4;
-    
-    findMaxAverage(nums, k)
+
+};
+
+let nums = [1, 12, -5, -6, 50, 3]
+let k = 4;
+
+findMaxAverage(nums, k)
 
 
-    

@@ -1,7 +1,7 @@
 // EMPTY TWO ARRAYS
 const arr1 = [1];
 const arr2 = [1];
-console.log(arr1==arr2);
+console.log(arr1 == arr2);
 /*
 It returned false in both comparsion although the values are equals, 
 number of elements are also equal so, why it returned false? because everything in javascript is an object 
@@ -11,8 +11,8 @@ it checks the reference of those array which is different that's why it returned
 */
 //Example 2 -
 
-let array1= [1,5,9,14,17];
-let array2= [1,5,9,14,17];
+let array1 = [1, 5, 9, 14, 17];
+let array2 = [1, 5, 9, 14, 17];
 let array3 = array1
 console.log(array3 === array1);        // true
 console.log(array3 === array2);    // false

@@ -501,7 +501,7 @@ function pairSum(arr, target) {
 // let arr6 = [1, 2, 3, 4, 5, 6];
 // console.log(pairSum(arr6, 9))
 
-//19 intersection element from two array
+//19 intersection element from two array common number of each array
 function intersection(arr1, arr2) {
   return arr1.filter(x => arr2.includes(x));
 }

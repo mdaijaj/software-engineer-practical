@@ -42,3 +42,32 @@ const newfunction = myThottle(() => {
 
 
 
+
+
+function generateTimeSlots(startTime, endTime, interval) {
+    const result = [];
+
+    let [startH, startM] = startTime.split(":").map(Number);
+    let [endH, endM] = endTime.split(":").map(Number);
+
+    let start = startH * 60 + startM;
+    let end = endH * 60 + endM;
+
+    for (let time = start; time < end; time += interval) {
+        let h = Math.floor(time / 60);
+        let m = time % 60;
+
+        let formatted = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+        result.push(formatted);
+    }
+
+    return result;
+}
+let startTime, endTime, interval
+console.log(generateTimeSlots("08:00", "12:00", 30));
+// [
+//  '08:00', '08:30',
+//  '09:00', '09:30',
+//  '10:00', '10:30',
+//  '11:00', '11:30'
+// ]

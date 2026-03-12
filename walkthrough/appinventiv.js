@@ -32,80 +32,80 @@ console.log(arr === arr2);
 
 
 
-
+console.log(0.1 + 0.2, "kkkk")
 if ((0.1 + 0.2) == 0.3) {
   console.log("1");
 } else {
-  console.log("2",0.1 + 0.2);
+  console.log("2", 0.1 + 0.2);
 }
 
 
-var x=1, y="2",
-z=x+y;
-a = x-y
+var x = 1, y = "2",
+  z = x + y;
+a = x - y
 console.log(z);
 console.log(a);
 
 
 
-const users = [ { "id": 1, "name": "Paul" }, { "id": 2, "name": "John" } ]
-const posts = [ { "id": 1, "userId": 2, "title": "Teaching Node" }, { "id": 2, "userId": 1, "title": "Teaching Go" }, { "id": 3, "userId": 1, "title": "Teaching Python" } ]
+const users = [{ "id": 1, "name": "Paul" }, { "id": 2, "name": "John" }]
+const posts = [{ "id": 1, "userId": 2, "title": "Teaching Node" }, { "id": 2, "userId": 1, "title": "Teaching Go" }, { "id": 3, "userId": 1, "title": "Teaching Python" }]
 
 
-  // Required Response
-  // [
-  //       {
-  //           "id": 1,
-  //           "name": "Paul",
-  //           "posts": [
-  //               {
-  //                   "id": 2,
-  //                   "userId": 1,
-  //                   "title": "Teaching Go"
-  //               },
-  //               {
-  //                   "id": 3,
-  //                   "userId": 1,
-  //                   "title": "Teaching Python"
-  //               }
-  //           ]
-  //       },
-  //       {
-  //           "id": 2,
-  //           "name": "John",
-  //           "posts": [
-  //               {
-  //                   "id": 1,
-  //                   "userId": 2,
-  //                   "title": "Teaching Node"
-  //               }
-  //           ]
-  //       }
-  //   ]
+// Required Response
+// [
+//       {
+//           "id": 1,
+//           "name": "Paul",
+//           "posts": [
+//               {
+//                   "id": 2,
+//                   "userId": 1,
+//                   "title": "Teaching Go"
+//               },
+//               {
+//                   "id": 3,
+//                   "userId": 1,
+//                   "title": "Teaching Python"
+//               }
+//           ]
+//       },
+//       {
+//           "id": 2,
+//           "name": "John",
+//           "posts": [
+//               {
+//                   "id": 1,
+//                   "userId": 2,
+//                   "title": "Teaching Node"
+//               }
+//           ]
+//       }
+//   ]
 
 
 
-const response = users.map(user=>{
+const response = users.map(user => {
   return {
     id: user.id,
     name: user.name,
-    posts: posts.filter(post=>post.userId===user.id)
+    posts: posts.filter(post => post.userId === user.id)
   }
 })
 
 console.log(response)
 
-response.forEach((user)=>{
+response.forEach((user) => {
   console.log(`Name: ${user.name}`);
-  user.posts.forEach((post)=>{
-  console.log(`Title: ${post.title}`)
-})
+  user.posts.forEach((post) => {
+    console.log(`Title: ${post.title}`)
+  })
 })
 
 const getUsersWithPosts = () => {
   return users.map(user => ({
-      ...user,
-      posts: posts.filter(post => post.userId === user.id)
+    ...user,
+    posts: posts.filter(post => post.userId === user.id)
   }));
 };
 

@@ -1,21 +1,21 @@
-const products = [ 
-  { type: 'fruit', name: 'apple', quantity: 5 },   
-  { type: 'vegetable', name: 'carrot', quantity: 3 },   
-  { type: 'fruit', name: 'banana', quantity: 2 },   
-  { type: 'dairy', name: 'milk', quantity: 1 },   
-  { type: 'vegetable', name: 'broccoli', quantity: 4 } 
+const products = [
+  { type: 'fruit', name: 'apple', quantity: 5 },
+  { type: 'vegetable', name: 'carrot', quantity: 3 },
+  { type: 'fruit', name: 'banana', quantity: 2 },
+  { type: 'dairy', name: 'milk', quantity: 1 },
+  { type: 'vegetable', name: 'broccoli', quantity: 4 }
 ];
-  
-  
-const response = products.reduce((acc,curr)=>{
-    if(acc[curr.type]){
-      acc[curr.type] += curr.quantity
-    }else{
-      acc[curr.type] = curr.quantity
-    }
-    return acc;
-},{})
-console.log(response)
+
+
+const response = products.reduce((acc, curr) => {
+  if (acc[curr.type]) {
+    acc[curr.type] += curr.quantity
+  } else {
+    acc[curr.type] = curr.quantity
+  }
+  return acc;
+}, {})
+console.log(response)2``
 
 // select name, devices.device_name as DeviceName 
 // from users join devices on users.id = devices.userId order by devices.last_used desc;

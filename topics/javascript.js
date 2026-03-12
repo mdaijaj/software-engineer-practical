@@ -395,7 +395,7 @@ myPromise
 
 // 2. chaining promise
 const firstPromise = Promise.resolve(3);
-firstPromise.then((result) => {
+firstPromise.then((x) => {
   console.log(result); // Output: 10
   return result * 2;
 })

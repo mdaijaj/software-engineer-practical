@@ -43,6 +43,7 @@ Address: 5252+WQ5, Mindspace, Thane - Belapur Rd, MIDC INDL Area, Airoli, Navi M
 Address: 5th Floor, Building No 5, Mindspace Airoli East, MIDC INDL Area, Airoli, Navi Mumbai, Maharashtra 400708
 Address: L&T House, N Morarji Rd, Ballard Estate, Fort, Mumbai, Maharashtra 400001
 
+
 pune:
 Address: A, 4, Godrej Eternia, Old Mumbai - Pune Hwy, Corporation Colony, Shivajinagar, Pune, Maharashtra 411005
 Address: 3rd to & 9th Floor 3, CC Tech Park - Tower B, 10, Senapati Bapat Rd, Chaitanya Society, Laxmi Society, Model Colony, Shivajinagar, Pune, Maharashtra 411016
@@ -54,3 +55,209 @@ Address: Avance Business Hub, An Ascendas It Park, H-08, Phase 2, HITEC City, Hy
 Address: F949+FCV, Kondapur, Laxmi Cyber City, Whitefields, HITEC City, Hyderabad, Telangana 500084
 Address: Divyasree Orion SEZ, 12th Floor, Block #6 North Tower Survey #66/1, Raidurga, Gachibowli, Hyderabad, Telangana 500032
 
+
+
+
+
+
+// Show zero at last 
+let arr1 = [2,0,1,2,0,2,1,0]
+let nonZeroIndex = 0;
+for(let i=0;i<arr1.length;i++){
+  if(arr1[i]!==0){
+    [arr1[nonZeroIndex],arr1[i]] = [arr1[i],arr1[nonZeroIndex]];
+    nonZeroIndex++
+  }
+}
+console.log(arr1)// Another Efficient Way with Two Pointers (in-place):
+
+// show zeroes in beginning
+// if(arr1[i]==0)
+
+
+
+
+const products = [ 
+  { type: 'fruit', name: 'apple', quantity: 5 },   
+  { type: 'vegetable', name: 'carrot', quantity: 3 },   
+  { type: 'fruit', name: 'banana', quantity: 2 },   
+  { type: 'dairy', name: 'milk', quantity: 1 },   
+  { type: 'vegetable', name: 'broccoli', quantity: 4 } 
+];
+  
+  
+const response = products.reduce((acc,curr)=>{
+    if(acc[curr.type]){
+      acc[curr.type] += curr.quantity
+    }else{
+      acc[curr.type] = curr.quantity
+    }
+    return acc;
+},{})
+console.log(response)
+
+
+
+
+const a = [1, 2, 3];
+const b = [1, 2, 3];
+c = '1,2,3';
+
+var d = a;
+console.log(d == a)
+
+// console.log(a.toString())
+// console.log(c)
+console.log(a == b)
+console.log(a === b)
+console.log(a == c)
+console.log(a === c)
+
+
+/*
+For the array a = [1, 2, 3], a.toString() results in the string '1,2,3', which is exactly the value of c.
+
+
+a == b: false (arrays are compared by reference).
+a === b: false (arrays are different objects).
+a == c: true (array is converted to string, values match).
+a === c: false (different types: array vs string).
+
+*/
+
+
+async function abc() {
+    for (let i = 0; i < 10; i++) {
+        // Simulating an async operation with a delay
+        await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for 1 second
+        console.log(i);
+    }
+}
+
+abc();
+/*
+If you want asynchronous behavior inside the loop, you need to use await with a promise or some asynchronous operation.
+*/
+
+
+
+const a = [1, 2, 3];
+const b = [1, 2, 3];
+c = '1,2,3';
+
+var d = a;
+console.log(d == a)
+
+// console.log(a.toString())
+// console.log(c)
+console.log(a == b)
+console.log(a === b)
+console.log(a == c)
+console.log(a === c)
+
+
+
+/*
+For the array a = [1, 2, 3], a.toString() results in the string '1,2,3', which is exactly the value of c.
+
+
+a == b: false (arrays are compared by reference).
+a === b: false (arrays are different objects).
+a == c: true (array is converted to string, values match).
+a === c: false (different types: array vs string).
+
+
+
+const promise = new Promise((resolve, reject) => {
+    console.log(1);
+    setTimeout(() => {
+      console.log("timerStart");
+      resolve("success");
+      console.log("timerEnd");
+    }, 0);
+    console.log(2);
+  });
+  promise.then((res) => {
+    console.log(res);
+  });
+  console.log(4);
+
+
+  // diff b/w hashing and encryption
+// behind logic of compare function
+
+// Hashing:
+It returned false in both comparsion although the values are equals, 
+number of elements are also equal so, why it returned false? because everything in javascript is an object 
+and arrays are also objects therefore Primarily used for data integrity verification. It produces a fixed-size output (hash) from input data (like a password or file) and is used to check if the data has been altered.
+// Encryption: Used for confidentiality. It transforms readable data (plaintext) into an unreadable format (ciphertext) to protect it from unauthorized access.
+
+//Hashing: One-way process. Once data is hashed, it cannot be reversed to retrieve the original data. It’s meant to verify the data rather than recover it.
+//Encryption: Two-way process. Encrypted data can be decrypted back to its original form using the correct key.
+
+ instead of comparing the values or number of elements , 
+it checks the reference of those array which is different that's why it returned false in both the cases.
+
+let arr = [1, 2, 3];
+let arr2 = [1, 2, 3];
+console.log(arr == arr2);
+console.log(arr === arr2);
+false
+false
+
+let arr = [1, 2, 3];
+let arr2 = arr;
+console.log(arr == arr2);
+console.log(arr === arr2);
+true
+true
+
+
+
+
+const users = [{ "id": 1, "name": "Paul" }, { "id": 2, "name": "John" }]
+const posts = [{ "id": 1, "userId": 2, "title": "Teaching Node" }, { "id": 2, "userId": 1, "title": "Teaching Go" }, { "id": 3, "userId": 1, "title": "Teaching Python" }]
+
+
+// Required Response
+// [
+//       {
+//           "id": 1,
+//           "name": "Paul",
+//           "posts": [
+//               {
+//                   "id": 2,
+//                   "userId": 1,
+//                   "title": "Teaching Go"
+//               },
+//               {
+//                   "id": 3,
+//                   "userId": 1,
+//                   "title": "Teaching Python"
+//               }
+//           ]
+//       },
+//       {
+//           "id": 2,
+//           "name": "John",
+//           "posts": [
+//               {
+//                   "id": 1,
+//                   "userId": 2,
+//                   "title": "Teaching Node"
+//               }
+//           ]
+//       }
+//   ]
+
+
+
+const response = users.map(user => {
+  return {
+    id: user.id,
+    name: user.name,
+    posts: posts.filter(post => post.userId === user.id)
+  }
+})
+
+console.log(response)

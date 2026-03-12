@@ -1,41 +1,41 @@
 import { useState } from 'react'
 
 export default function App() {
-    const [user, setUser] = useState({ email: "", mobile: "" });
-    // const [error,setError] = useState("");
-    const handleForm = (e) => {
-        e.preventDefault();
-        const checkMobile = /^\+?(\d{1,3})?[-.\s]?(\(?\d{2,4}?\)?)[-.\s]?(\d{3,4})[-.\s]?(\d{4})$/
-        if (!checkMobile.test(user.mobile)) {
-            alert("Please enter correct mobile")
-        }
-        const checkEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
-        if (!checkEmail.test(user.email)) {
-            alert("pls enter correct email")
-        }
-        console.log(user.email)
-        console.log(user.mobile)
+  const [user, setUser] = useState({ email: "", mobile: "" });
+  // const [error,setError] = useState("");
+  const handleForm = (e) => {
+    e.preventDefault();
+    const checkMobile = /^\+?(\d{1,3})?[-.\s]?(\(?\d{2,4}?\)?)[-.\s]?(\d{3,4})[-.\s]?(\d{4})$/
+    if (!checkMobile.test(user.mobile)) {
+      alert("Please enter correct mobile")
     }
-    const onChangeHandle = (e) => {
-        setUser({ ...user, [e.target.name]: e.target.value })
+    const checkEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+    if (!checkEmail.test(user.email)) {
+      alert("pls enter correct email")
     }
+    console.log(user.email)
+    console.log(user.mobile)
+  }
+  const onChangeHandle = (e) => {
+    setUser({ ...user, [e.target.name]: e.target.value })
+  }
 
-    return (
-        <>
-            <h1>Form</h1>
-            <form method="post" onSubmit={handleForm}>
-                <label>Email</label>
-                <input type="email" value={user.email} name="email" onChange={onChangeHandle} />
-                <br />
-                <label>Mobile Number</label>
-                <input type="number" value={user.mobile} name="mobile" onChange={onChangeHandle} />
-                <br />
-                <button>Submit</button>
-            </form>
+  return (
+    <>
+      <h1>Form</h1>
+      <form method="post" onSubmit={handleForm}>
+        <label>Email</label>
+        <input type="email" value={user.email} name="email" onChange={onChangeHandle} />
+        <br />
+        <label>Mobile Number</label>
+        <input type="number" value={user.mobile} name="mobile" onChange={onChangeHandle} />
+        <br />
+        <button>Submit</button>
+      </form>
 
-        </>
+    </>
 
-    )
+  )
 }
 
 
