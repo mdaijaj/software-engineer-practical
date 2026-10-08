@@ -1,0 +1,71 @@
+github action
+instrcution in yml file
+whenever push code 
+connect to ssh into my server
+cd /home/app
+git pull
+if you use docker then docker compose up -d
+
+
+just you have to push your code in main branch
+everything working automatically
+
+there is one repo demo project 
+git:-   
+    npx gitignore Node
+    git init
+    git add .
+    git commit -m "add file"
+    copy command github remotely
+    git push -u origin main
+
+there is no server right now you have to server like hostinger or aws server
+connected to ssh server 
+sudo apt get update
+sudo apt get upgrade
+
+docker install:-
+command docker install
+pwd currently directory
+git clone repo name   https://github.com/piyushgarg-dev/nodejs-application-deploy-github-actions
+cd repo name
+docker compose up -d   (manually)
+now its working server working if we curl It’s working
+
+if we change and it working? no
+ git add .
+git commit -m "update file"
+if i push the code still not working latest code
+
+you have to 
+git pull 
+docker compose up -d again i have to Build
+now its working.
+
+now i have to do these things in automated
+make a folder .github/workflows
+deploy.yaml file
+
+generate ssh key
+ssh-
+ssh-keygen -t rsa -b 4096 -C "aijaj535@gmail.com"
+private and public key generated
+public key save into ssh- file
+private key add into github action secret key
+
+private key and public key not push into github
+
+now its working automated action working
+
+
+
+
+
+
+
+
+
+
+
+
+

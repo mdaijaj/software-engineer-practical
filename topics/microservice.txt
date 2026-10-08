@@ -47,7 +47,6 @@ Answer:
 Microservices is an architecture where an application is broken into small, independent services, each responsible for a single business capability, communicating over APIs or events.
 
 Difference:
-
 Monolith	Microservices
 Single codebase	Multiple independent services
 Tight coupling	Loose coupling

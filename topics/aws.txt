@@ -307,7 +307,7 @@ EBS snapshots
 S3 versioning
 AWS Backup
 
-How do you manage logs centrally?
+How do you manage logs centrally?   
 CloudWatch Logs
 Centralized S3 bucket
 

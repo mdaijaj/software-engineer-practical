@@ -1,0 +1,20 @@
+
+python
+fundamental
+
+data type in python
+string
+boolean
+int
+float  9.5 
+
+user input
+input("what is your name?")
+
+
+
+input("enter your age")
+print(age, type(age))
+print(age +1) //typeerror only concate string
+
+    

@@ -231,7 +231,7 @@ const posts = [{ "id": 1, "userId": 2, "title": "Teaching Node" }, { "id": 2, "u
 //                   "title": "Teaching Go"
 //               },
 //               {
-//                   "id": 3,
+//                   "id": 3, 
 //                   "userId": 1,
 //                   "title": "Teaching Python"
 //               }
@@ -261,3 +261,97 @@ const response = users.map(user => {
 })
 
 console.log(response)
+
+
+
+2.5-3
+ai 
+system designing
+dsa
+weekend 3hours
+monday to friday 
+thudsday technical
+        
+
+
+juhibhatia_globalrecruiter
+Here’s the first list of 18 Open Remote roles UAE companies are hiring currently.
+
+✅Save this post and comment “link” if you’d like me to send you the direct application links.
+
+I’ll share another list soon!
+
+1. Immigration Sales Consultant – Swift Consultancy FZE
+✔ Remote option
+✔ Open to expats
+
+2. B2B Telesales Representative – The Infinity Group
+✔ Remote (UK clients)
+✔ Open hiring
+
+3. Sales Specialist (Remote) – QRU Communications
+✔ Fully remote
+✔ International exposure
+
+4. Customer Success Manager (Remote EMEA) – Alpaca
+✔ Fully remote (EMEA)
+✔ SaaS role
+
+5. Sales Director APAC (Remote) – Echobox
+✔ High-ticket SaaS sales
+✔ Global hiring
+
+6. Customer Service Rep (Remote) – Cannata Cargo
+✔ Remote support + sales mix
+
+7. Sales Development Representative – ATS
+✔ B2B sales role
+
+8. Female Telesales (Remote) – Eminence Enclave
+✔ Remote real estate sales
+
+9. Business Development Executive – Mind Flow (FZC)
+✔ Client-facing role
+
+10. Remote Telesales Agent (Outside UAE allowed) – Lookinsure
+✔ Explicitly allows candidates outside UAE
+
+11. Customer Support Representative (Remote) – KAVAK
+✔ Fully remote + international company
+
+12. Business Development Representative – AEserver
+✔ Sales + tech domain
+
+13. Commissioned Sales Rep (Remote APAC) – MonetizeMore
+✔ Global remote sales role
+
+14. Business Development Representative (SaaS/CRM) – Reset HR Consulting
+✔ SaaS sales + remote setup
+
+15. Sales Agent (Remote) – Latifa Al Shamsi Marketing
+✔ Remote + commission sales
+
+16. Customer Service Representative (Remote) – Being Brothers Textiles
+✔ Sales + support hybrid role
+
+17. Sales Executive – Arabesc Digital Marketing
+✔ Digital marketing sales
+
+18. Sales Executive – TOTCI Computers
+✔ Tech product sales
+
+
+
+
+
+
+
+
+
+use copilot everything
+prompt engineer
+gen ai
+
+gen ai with foundation
+working with copilot excel with adva
+deployment

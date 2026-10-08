@@ -109,7 +109,7 @@ nosql database
 
 aggregation in Mongodb:-
 The Aggregation Pipeline in MongoDB is a powerful feature that allows you to process and transform documents in a collection. 
-It works by passing documents through multiple stages, where each stage performs an operation like filtering, grouping, or sorting.
+It works by passinsg documents through multiple stages, where each stage performs an operation like filtering, grouping, or sorting.
 
 Why Use Aggregation Pipeline?
 ✅ Efficient Data Processing – Perform complex operations on large datasets efficiently.
@@ -492,7 +492,7 @@ db.users.find({ email: "a@test.com" })
 MongoDB scans every document
 Time complexity: O(n)
 
-Very slow for large collections
+Very slow for large collections 
 ✅ 1. Using Indexing
   db.users.createIndex({ email: 1 });
 After indexing, the query avoids full collection scans.
@@ -509,7 +509,7 @@ Index (B-Tree)
   db.users.find({ age: { $gt: 30 } }).explain("executionStats");
   This shows if MongoDB is scanning the entire collection or using an index.
 ✔ Is index used?
-✔ Is query slow?
+✔ Is qu  ery slow?
 ✔ How many docs scanned?
 ✔ How to optimize?
 

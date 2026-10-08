@@ -80,13 +80,13 @@ function type:-
 
 typescript to js generate
 tsc
-when we command tsc then all typescript file generate ts file
+when we command tsc then all typescript file generate js file
 
 outDir in tsconfig
 folter name mention then generate all typescript into same folter which you mention all files
 
 
-if using not using default export then import varaible same if use default then use any name export and import
+if not using default export then import varaible same if use default then use any name export and import
 
 
 Interfaces make a structure class object any others
@@ -124,7 +124,7 @@ which is mention type in interface they accept only these key;
 
 namespaces:-
 
-
+    
 decorators:- using class and variable use @ these are call decorators
 
 

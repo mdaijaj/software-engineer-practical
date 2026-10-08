@@ -1,7 +1,7 @@
 ● What is virtual DOM shadow  how does it differ from real DOM?
 ● How do you manage state in React?
 ● What is JSX? 
-● What is Bebel?
+● What is Bebel?  
 ● What is useState?
 ● What is useMemo?
 ● What is useRef ?
@@ -15,7 +15,7 @@
 ● How can we stop re-rendering in react?  //using useMemo
 ● Stateful vs stateless class funtion
 ● lazyLoad of components
-● Prop drilling in react
+● Prop drilling in react    
 ● Difference in axios and fetch?
 ● What are interceptors in React?  ?
 ● What are middlewares in react?
@@ -37,7 +37,7 @@
 // What is fragment in React js
 
 reactjs: 25 top
-what is reactjs fearture 
+what is reactjs fearture    
 reactjs vs anguler why use reactjs for fronted
 life cycle method both useeffect
 state vs props
@@ -543,7 +543,7 @@ it is use improve performance
 virtual dom is replica of original dom
 and modification any particular things
 when the state of an object changes, virtual dom changes only that object in the real dom instead of 
-updating all the objects
+updating all the objects  
 
 Why Virtual DOM Is Needed
 Updating the real DOM directly is slow and expensive.
@@ -946,7 +946,7 @@ Reconciliation is the process by which React updates the DOM efficiently when a 
 
 How Reconciliation Works (Step-by-Step)
 State / Props change
-        ↓
+        ↓ 
 New Virtual DOM created
         ↓
 Diffing Algorithm compares old vs new VDOM

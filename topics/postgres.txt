@@ -1,6 +1,7 @@
 1. What is PostgreSQL?
 Answer:
-PostgreSQL is an open-source, advanced relational database management system (RDBMS) that supports both SQL (relational) and JSON (non-relational) querying. It is known for its reliability, scalability, and extensibility.
+PostgreSQL is an open-source, advanced relational database management system (RDBMS) that supports both SQL (relational) & JSON (non-relational)
+querying. It is known for its reliability, scalability, and extensibility.
 
 2. How is PostgreSQL different from MySQL?
 Answer:
@@ -8,7 +9,7 @@ Feature	PostgreSQL	MySQL
 ACID Compliance	Fully ACID-compliant	ACID-compliant (except MyISAM engine)
 Joins & Subqueries	More advanced support	Limited support
 Indexing	Supports GIN, BRIN, etc.	Supports only standard B-tree indexes
-JSON Support	Advanced JSONB storage	JSON storage but less optimized
+JSON Support Advanced JSONB storage	JSON storage but less optimized
 
 3. What are the key features of PostgreSQL?
 Answer:

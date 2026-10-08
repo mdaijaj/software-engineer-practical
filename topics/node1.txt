@@ -8,8 +8,8 @@ exam:-
 function fetchData() {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
-        }, 2000);
-    });
+        }, 2000); 8
+    }); 
 }
 
 console.log('Task 1');
@@ -81,7 +81,7 @@ messsage queque
 
 3 What are the core modules of Node.js?
 Node.js has a set of core modules that are part of the platform and come with the Node.js installation. These modules can be loaded into the program by using the require function.
-some of the important core modules in Node.js.Microservices
+some of the important core modules in Node.js.
 1. http      
 const http = require('http');
 const server = http.createServer((req, res) => {
@@ -363,7 +363,7 @@ app.get('/secure', authMiddleware, (req, res) => {
   const router = express.Router();
 
   // Router-level middleware
-  router.use((req, res, next) => {
+  router.use((req, res, next) => {  
       console.log('Router-level middleware');
       next();
   });
@@ -911,7 +911,7 @@ Each child process has:
 🧠 Types of Child Processes in Node.js
 
 
-Node js code optimization
+how to Node js code optimization
 1️⃣ Don’t Block the Event Loop (MOST IMPORTANT)
 2️⃣ Always Use Async / Non-Blocking APIs
   ✅ Non-blocking

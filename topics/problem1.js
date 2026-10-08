@@ -13,7 +13,6 @@ function bubbleSort(array) {
       }
     }
   }
-  console.log("aijaj", array);
 }
 // let number = [12, 10, 15, 11, 14, 13, 16];
 // bubbleSort(number)
@@ -54,20 +53,21 @@ console.log("numbers", numbers);
 //2 second max number
 function SecondMax(arr) {
   let max = arr[0];
-  let secondMax = arr[0];
+  let secondMax = 0; 
   for (var i = 0; i < arr.length; i++) {
     if (arr[i] > max) {
       secondMax = max;
       max = arr[i];
     }
     if (arr[i] > secondMax && arr[i] != max) {
-      secondMax = arr[i];
+      secondMax=arr[i]
     }
-  }
-  console.log("secondMax", secondMax)
+  }  
+  console.log("final", max, secondMax);   
+  return arr;
 }
 
-let arr6 = [5, 7, 7, 4, 3, 68, 68, 33]
+let arr6 = [1,2,3,4,5]
 SecondMax(arr6);
 
 //3 duplicate remove value
@@ -88,7 +88,7 @@ for (let i = 0; i < arr.length; i++) {
 }
 console.log("removed duplicate array value", b);
 
-// cons t input = [1, 2, 3, 3, 4, 5,2, 6,3,6,1];  //without using predefined function
+// const input = [1, 2, 3, 3, 4, 5,2, 6,3,6,1];  //without using predefined function
 // function removeDuplicate(arr) {
 //     const tempArr = [];
 //     const obj = {};
@@ -147,9 +147,10 @@ let x = 8;
 //  console.log("Element found!");
 // else console.log("Element not found!");
 
+
+//5 charactor count
 let string = ["aijaj", "aijaj", "aman", "yogi", "satyam"];
 // let number = [11, 12,12, 10, 15, 11, 14, 13, 16];
-//5 charactor count
 function CharactorCount(string) {
   let newobj = {};
   for (var word of string) {
@@ -465,7 +466,7 @@ let num = [2, 7, 1, 15];
 
 //first target pair   optimize method
 function Pairsum_target(arr, target) {
-  arr.sort(); //if array is sorted no need else sort it first
+  arr.sort((a, b)=>a-b); //if array is sorted no need else sort it first
   console.log(arr);
   let start = 0;
   let end = arr.length - 1;
@@ -487,6 +488,7 @@ let target = 6;
 Pairsum_target(arr4, target);
 
 
+//using hashmap
 function pairSum(arr, target) {
   let map = new Map();
   for (let item of arr) {
@@ -500,6 +502,21 @@ function pairSum(arr, target) {
 }
 // let arr6 = [1, 2, 3, 4, 5, 6];
 // console.log(pairSum(arr6, 9))
+
+//find index
+function pairSum(arr, target) {
+  let map = new Map();
+
+  for (let i = 0; i < arr.length; i++) {
+    let diff = target - arr[i];
+
+    if (map.has(diff)) {
+      return [map.get(diff), i]; // return indexes
+    }
+
+    map.set(arr[i], i); // store value -> index
+  }
+}
 
 //19 intersection element from two array common number of each array
 function intersection(arr1, arr2) {
@@ -646,21 +663,21 @@ console.log(arr);
 
 
 //  charactor count
-let username = "aijaj";
-let obj3 = {};
-let result2 = [];
-for (let i of username) {
-  if (!obj3[i]) {
-    obj3[i] = 1
-  } else {
-    obj3[i] += 1
-  }
-}
-let ans = "";
-for (const [key, value] of Object.entries(obj3)) {
-  ans += key + value
-}
-console.log(ans)
+    let username = "aijaj";
+    let obj3 = {};
+    let result2 = [];
+    for (let i of username) {
+      if (!obj3[i]) {
+        obj3[i] = 1
+      } else {
+        obj3[i] += 1
+      }
+    }
+    let ans = "";
+    for (const [key, value] of Object.entries(obj3)) {
+      ans += key + value
+    }
+    console.log(ans)
 
 
 //remove alternate value from array in array it should be only 1 value keep which is last element. like 53
@@ -671,5 +688,15 @@ while (arr7.length > 1) {
 console.log(arr7[0])
 
 
+// smallest missing positive number
+function smallestMissingPositive(arr) {
+  const set = new Set(arr);
 
-
+  let i = 1;
+  while (true) {
+    if (!set.has(i)) {
+      return i;
+    }
+    i++;
+  }
+}

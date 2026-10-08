@@ -264,13 +264,13 @@ var merge = function (nums1, m, nums2, n) {
     let k = m + n - 1;     // end of nums1
 
     while (j >= 0) {       // only need to place nums2 elements
-        if (i >= 0 && nums1[i] > nums2[j]) {
+        if (i >= 0 && nums1[i] > nums2 [j]) {
             nums1[k] = nums1[i];
             i--;
         } else {
             nums1[k] = nums2[j];
             j--;
-        }
+        }\
         k--;
     }
 };
@@ -339,3 +339,76 @@ console.log(numberToWordsIndian(2000100));
 const strs = ["flower", "flow", "flight"];
 // const result = longestCommonPrefix(strs);
 //   console.log(result);
+
+
+
+function isFreqSame(freq1 = [], freq2 = []) {
+    for (let i = 0; i < 26; i++) {
+        if (freq1[i] !== freq2[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+var checkInclusion = function (s1, s2) {
+
+    let freqChar = new Array(26).fill(0);
+
+    // frequency of s1
+    for (let i = 0; i < s1.length; i++) {
+        let idx = s1.charCodeAt(i) - 'a'.charCodeAt(0);
+        freqChar[idx]++;
+    }
+
+    let windowSize = s1.length;
+
+    for (let i = 0; i <= s2.length - windowSize; i++) {
+
+        let windowFreq = new Array(26).fill(0);
+
+        for (let j = 0; j < windowSize; j++) {
+            let idx = s2.charCodeAt(i + j) - 'a'.charCodeAt(0);
+            windowFreq[idx]++;
+        }
+
+        if (isFreqSame(freqChar, windowFreq)) {
+            return true;
+        }
+    }
+
+    return false;
+};
+
+let s1 = "ab",
+    s2 = "eidbaooo";
+
+console.log(checkInclusion(s1, s2));
+
+
+// reverse word
+var reverseWords = function(s) {
+    let str = s.split(" ").reverse()
+    let word=""; 
+    let n= str.length;
+    for(let i=0; i<=n;i++){
+        while(i<n && str[i]!=""){
+            word+= " "+  str[i];
+            i++
+        }
+    }
+    return word.substr(1);
+};
+console.log(reverseWords("the sky is blue"))
+
+/**
+ * @param {number} num
+ * @return {string}
+ */
+var toHex = function(num) {
+        // return num.toString(16)
+        // return (num >>> 0).toString(16);
+        return (num >>> 0).toString(16);
+        // return num.toString(16);  
+};
+

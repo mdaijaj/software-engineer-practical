@@ -119,7 +119,7 @@ Migrate data between different databases (e.g., MySQL → PostgreSQL).
 Version control the database schema using migration tools.
 
 
-What is Database Normalization?
+What is Database Normalization
 Normalization is the process of organizing a database to reduce data redundancy and improve data integrity. 
 It involves structuring the tables and their relationships to minimize duplication and ensure logical data dependencies. 
 The goal is to design a schema that avoids anomalies during insert, update, or delete operations. 
