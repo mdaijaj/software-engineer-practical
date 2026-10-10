@@ -409,3 +409,68 @@ sls deploy | serverless deploy
 if you don't want to deploy any other function then remove from yml funcion and deploy again
 
 
+mern deployment;-
+instance create
+create key pair
+all default
+
+
+security
+elastic ip generate
+associate ip to instance which create for static public ip;-
+
+
+connect ssh client
+if window use gitbase;-
+same direct of pem file
+two command mention website
+
+sudo apt update 
+sudo apt upgrade -y
+install nodejs curl command
+sudo apt install nodejs -y
+node -v npm -v
+
+
+install git
+setting - developer setting - personal access token
+repo
+workflow
+admin repo hook
+password use github incripted password
+clone repo;
+project directory
+npm install
+create nano .env file
+sudo npm install -g pm2
+pm2 start srt/server.js
+
+go to instance
+Network security
+inbound rules
+add rules custom localport access anywhere
+backend live.
+public ip v4
+http not https
+
+
+fronted run;=
+npm i --legacy-peer-deps
+npm run build
+
+sudo apt install nginx -y
+sudo systemctl start nginx
+sudo systemctl restart nginx
+change url backend isntead of localport
+sudo nano /etc/nginx/sites-availble/default
+add file 
+pm2 start npm --name "frontend" -- start
+
+add rules inbound fronted
+public ipv4
+change cors url;
+in backend change fronted url
+
+add db url
+
+

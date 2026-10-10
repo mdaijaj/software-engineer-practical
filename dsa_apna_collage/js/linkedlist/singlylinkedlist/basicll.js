@@ -82,6 +82,7 @@ class LinkedList {
         return "Invalid index";
     }
 
+        // Remove first node
     if (index === 0) {
         this.head = this.head.next;
         return;
@@ -96,7 +97,8 @@ class LinkedList {
 
         current = current.next;
     }
-
+    
+    // Index is out of range
     if (!current.next) {
         return "Invalid index";
     }
@@ -135,6 +137,8 @@ class LinkedList {
 const linkedlist = new LinkedList()
 linkedlist.push_front(2)
 linkedlist.push_front(3)
+linkedlist.push_front(8)
+linkedlist.push_front(9)
 linkedlist.push_front(4)
 linkedlist.push_back(5)
 // linkedlist.pop_back()
