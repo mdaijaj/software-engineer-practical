@@ -109,7 +109,7 @@ y = "aman"
 // }
 
 let copyObj = originalObj;   //call by refrence
-copyObj.city = "benglore"
+copyObj.city = "banglore"  //updated object (copy of memeory location ) //call by refrence
 // console.log("originalObj", originalObj) 
 // console.log("copyObj", copyObj) //updated object (copy of memeory location ) //call by refrence
 
@@ -395,7 +395,7 @@ myPromise
 
 // 2. chaining promise
 const firstPromise = Promise.resolve(3);
-firstPromise.then((x) => {
+firstPromise.then((result) => {
   console.log(result); // Output: 10
   return result * 2;
 })
@@ -500,7 +500,7 @@ let scooty = ["jupitor", "honda", "hero"]
 
 
 //15 Memoization
-// Memoization is the optimization tachnique that can we used to reduce 
+// Memoization is the optimization tachnique that can we used to reduce. 
 //time-consuming calculation by saving previous input to something called cache and returning the result from it.
 
 let sum = 0;

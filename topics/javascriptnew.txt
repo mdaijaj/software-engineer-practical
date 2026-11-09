@@ -24,11 +24,3 @@
 28. How do you test JavaScript code?
 29. How do you debug and troubleshoot JavaScript issues in production environments?
 30. What best practices do you follow before deploying a JavaScript application to production?n
-
-
-
-
-Hello Mam,
-I saw the Full Stack Developer opening on LinkedIn. With 4.10 years of hands-on experience in MERN stack and production systems, I believe I can contribute effectively to your team.
-Please let me know if we can connect to discuss further.
-Thank you.

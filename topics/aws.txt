@@ -10,7 +10,7 @@ ec2 (elastic cloud)
     auto scalling
 
 cloudFront 
-    cdn
+    cdn 
     s3 configration
 S3 simple storage services
 IAM
@@ -407,6 +407,7 @@ now you can check aws lambda function you get function
 on first time it take all steps else only this command
 sls deploy | serverless deploy
 if you don't want to deploy any other function then remove from yml funcion and deploy again
+
 
 
 mern deployment;-

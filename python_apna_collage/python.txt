@@ -17,4 +17,53 @@ input("enter your age")
 print(age, type(age))
 print(age +1) //typeerror only concate string
 
-    
+
+Node
+basic
+rest API
+auth authrication
+basic pracital
+array
+string
+
+react 
+propt
+
+
+
+
+kafka implement
+microservice saga, outbox
+api gateway 
+sharding
+api rate limiter
+Communications two microservice Communications
+multiple threading
+
+
+
+jenkins
+github action
+
+fronted api call and response user all process in middlle
+
+10 sql
+join 
+sub query
+trasection
+acid Properties
+
+
+
+docker aws integration
+lamda function
+serverless
+sqs, sns
+
+
+dsa array, string
+
+1 millions how to Management
+md5 16
+hs256
+

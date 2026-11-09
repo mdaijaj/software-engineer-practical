@@ -1,32 +1,13 @@
 20	javascript	
 20	nodejs	
-20	database mongodb mysql with postgress 10  10 
+10+10	database mongodb mysql with postgress 10  10 
 20  reactjs
 20	typescript
-20  micro service message broker  kafka rabitmq 
-20  cloud aws docker 10
-20  nestjs
-30 problem
-
-
-javascript:- 20 top
-what is js fearture or advantage 
-high order function 
-pure inpure function
-hosting What is the Temporal Dead Zone
-curry
-clourser
-array method function  slice vs splice  array method map, foreach, filter, reduce
-call bind apply
-What is IIFE(Immediately Invoked Function Expression)
-undefined vs null vs NaN  undeclared
-What is the difference between Shallow and Deep copy
-hoisting
-What is memoization?
-What is the use of setTimeout and setInterval clearTimeout method and clearInterval 
 
 
 
+
+#1. javascript
 //1. What are closures used for in real-world applications?    
 // A closure is the combination of a function and the lexical environment within that function was declared. 
 //a function along with its laxical scope bundal together its call clouser
@@ -546,26 +527,29 @@ console.log("Script end");
 
 
 13. Is JavaScript synchronous?
-// ✅ Short answer (Interview-ready)
 // JavaScript is synchronous and single-threaded by default, but it can handle asynchronous operations using the event loop.
 
 
 
 14. What is the difference between var, let, and const?
+In JavaScript, var, let, and const are used to declare variables. The main differences are based on scope, redeclaration, reassignment, and hoisting.
+Feature	             var	            let	         const
+Scope	            Function scope	  Block scope 	Block scope
+Redeclaration	    Allowed	          Not allowed	  Not allowed
+Reassignment	    Allowed	          Allowed	      Not allowed
+Hoisting	        Yes (undefined)	  Yes (TDZ)	    Yes (TDZ)
+
+
 15. What are the limitations of JavaScript in large-scale applications?
 16. what are memory leaks in JavaScript, and how do you prevent them?
 17. What are JavaScript prototypes, and why are they important?
 18. How do you debounce and throttle functions?
-19. How do you manage application state as a JavaScript project grows in size and complexity?
-20. How does JavaScript handle type coercion?
-22. How do you write clean, maintainable JavaScript code?
-23. How do you debug and troubleshoot JavaScript issues in production environments?
+19. How does JavaScript handle type coercion?
 
 
 
 
-
-// nodejs:-
+#2. nodejs:-
 1. What Are The Key Features Of NodeJs?
 1. Asynchronous and Non-blocking I/O
   - Event-Driven Architecture:- Node.js uses an event-driven, non-blocking I/O model. 
@@ -643,9 +627,10 @@ Active Community: Node.js has a large and active community that contributes to i
 2.event loop?  How does Node.js work? its a part of libuv
 A Node.js application creates a single thread on its invocation. Whenever Node.js receives a request, it first completes its processing before moving on to the next request.
 Node.js works asynchronously by using the event loop and callback functions, to handle multiple requests coming in parallel. An Event Loop is a functionality which handles and processes all your external events and just converts them to a callback function. 
-stack
-webapi
-messsage queque
+client get request and event loop check which tpye of operation if non-blocking then its processing and if blocking then thread pool asssigned worker 
+and return result response ko send kar deta hai.
+event queque (fifo)
+
 
 
 3 What are the core modules of Node.js?
@@ -732,14 +717,16 @@ writeable stream:- fro writing data  fs.createWriteStream().
 Duplex stream:- for both reading and writing. (use pipe line stream)  .net.Socket.
 Transform stream:- for modifying or transforming data as it read or write.  zlib.createGzip()
 
-How to handle large data in Node.js?
+
+
+5 How to handle large data in Node.js?
 The Node.js stream feature makes it possible to process large data continuously in smaller chunks without keeping it all in memory. 
 One benefit of using streams is that it saves time, 
 since you don't have to wait for all the data to load before you start processing. 
 This also makes the process less memory-intensive.
 
 
-7 What Is EventEmitter In NodeJs?
+6. What Is EventEmitter In NodeJs?
 Events module in Node.js allows us to create and handle custom events. The Event module contains “EventEmitter” class 
 which can be used to raise and handle custom events.
 Core Node.js module
@@ -761,18 +748,7 @@ eventEmitter.emit('greet', 'Alice');
 
 
 
-
-
-9 Which are the areas where it is suitable to use NodeJS?
-I/O bound Applications
-Data Streaming Applications
-Data Intensive Real-time Applications (DIRT)
-JSON APIs based Applications
-Single Page Applications
-network application
-
-
-10 What are the tasks that a middleware can do?
+8. What are the tasks that a middleware can do?
 A middleware is a simple function that has the ability to handle incoming requests and outbound response objects.
 middleware is sitting between req and response
 
@@ -794,7 +770,7 @@ app.get('/secure', authMiddleware, (req, res) => {
 
 
 
-1. What are the different types of middleware?
+9. What are the different types of middleware?
   // Application-level middleware
   ex:-
   bodyparser
@@ -883,30 +859,7 @@ app.get('/secure', authMiddleware, (req, res) => {
 
 
 
-13 Explain libuv?
-libuv provides the event loop, async I/O, and thread pool that make Node.js fast and scalable.
-libuv is the C library that powers Node.js’s event loop and asynchronous, 
-non-blocking I/O using an event-driven model and a thread pool.
-
-Full-featured event loop backend
-File system events
-Asynchronous file & file system operations
-Asynchronous TCP & UDP sockets
-Child processes
-
-console.log("Start");
-setTimeout(function () {
-  console.log("Timeout callback");
-}, 2000);
-
-fs.readFile("example.txt", "utf8", function (err, data) {
-  console.log("File Read Callback");
-});
-console.log("End");
-
-
-
-14. What is the difference between spawn and fork methods in Node.js?
+11. What is the difference between spawn and fork methods in Node.js?
 The spawn() function is used to create a new process and launch it using the command line. 
 What it does is that it creates a node module on the processor. Node.js invokes this method when the child processes return data.
 
@@ -920,15 +873,20 @@ child_process.fork(modulePath[, args][, options])
 
 
 
-16 How can we take advantage of multi-core system in Nodejs as nodejs works on single thread?
+12. How does Nodejs handle the child threads?
+Node.js is single-threaded for executing JavaScript code on the main thread, but it supports multiple threads and processes to handle 
+CPU-intensive tasks and parallel execution.
+Node.js uses Child Processes, Worker Threads, and the libuv Thread Pool to handle tasks concurrently.
+
+13 How can we take advantage of multi-core system in Nodejs as nodejs works on single thread?
 We can use node js cluster to use multicores in the hardware,The cluster module allows easy creation of child processes that all share server ports
 
 
-18 Explain chaining in Nodejs?
+14 Explain chaining in Nodejs?
 Chaining is a mechanism whereby the output of one stream is connected to another stream creating a chain of multiple stream operations.
 
 
-19 Explain REPL In NodeJs?
+15 Explain REPL In NodeJs?
 The REPL stands for “Read Eval Print Loop”. It is a simple program that accepts the commands, evaluates them, and finally prints the results. 
 REPL provides an environment similar to that of Unix/Linux shell or a  window console, in which we can enter the command and the system, in turn, responds with the output. REPL performs the following tasks.
 
@@ -939,8 +897,8 @@ LOOP - It Loops the above command until the user presses Ctrl+C two times.
 calculation karna evulate karna cmd shell par
 
 
-20 What are buffer objects in nodejs?
-Buffer objects are used to represent binary data in the form of a sequence of bytes. Many Node.js APIs, for example streams and file system operations, 
+16 What are buffer objects in nodejs?
+Buffer objectxs are used to represent binary data in the form of a sequence of bytes. Many Node.js APIs, for example streams and file system operations, 
 support Buffers, as interactions with the operating system or other processes generally always happen in terms of binary data
 
 buffer=
@@ -950,16 +908,11 @@ they are specaially usefull for handling binary data like images or files.
 why use buffer?
 stream procesed data in chunks
 buffer temporarily store these chunk until the stream processes them.
-
 processes
 
-21 How does Nodejs handle the child threads? (doubt need practical example)
-Node.js is a single threaded process and doesn’t expose the child threads or thread management methods. But you can still make use of the child threads 
-using spawn() for some specific asynchronous I/O tasks which execute in the background and don’t usually execute any JS code or hinder with the main event loop in the application. 
-If you still want to use the threading concept in your application you have to include a module called ChildProcess explicitly.
 
 
-24. What is load balancer and how it works?
+17. What is load balancer and how it works?
 What is a Load Balancer?
 A load balancer distributes incoming network traffic or requests across multiple servers, 
 ensuring high availability, reliability, and scalability.
@@ -997,7 +950,7 @@ its handle of traffic
     Server1  Server2   Server3
 
 
-25 How does the cluster module work in Node.js?
+18. How does the cluster module work in Node.js?
 The cluster module provides a way of creating child processes that runs simultaneously and share the same server port.
 Node.js runs single threaded programming, which is very memory efficient, but to take advantage of computers multi-core systems, 
 the Cluster module allows you to easily create child processes that each runs on their own single thread, to handle the load.
@@ -1019,26 +972,8 @@ Output:
 Master process is running...
 Worker process started running
 
-others
-status code:-
-Informational responses (100 – 199)
-Successful responses (200 – 299)
-Redirection messages (300 – 399)
-Client error responses (400 – 499)
-Server error responses (500 – 599)
 
-different engine in nodejs
-chrome v8
-safari chakra
-firefox  spiderman
-
-
-event driven architecture  (mouseEvent)   
-event EventEmitter   (event emit)
-event listener 
-event handlers
-
-Event-Driven Architecture is a design pattern where services communicate asynchronously through events instead of direct api calls. 
+19. Event-Driven Architecture is a design pattern where services communicate asynchronously through events instead of direct api calls. 
 A producer emits an event to a broker like Kafka or RabbitMQ, and multiple consumers react independently. 
 This provides :-
 Traditional	        Event-Driven
@@ -1068,50 +1003,16 @@ setImmediate(() => {
 });
 console.log("Main code executed");   1
 
-
 these are timers used to control when code runs in the Event Loop.
 
 
+event driven architecture  (mouseEvent)   
+event EventEmitter   (event emit)
+event listener 
+event handlers
 
 
-//synchoronous
-const fs = require('fs');
-console.log("Start");
-
-// Blocking file read
-const data = fs.readFileSync('example.txt', 'utf8');
-console.log(data);
-console.log("End");
-
-
-//asynchoronous
-const fs = require('fs');
-console.log("Start");
-
-// Non-blocking file read
-fs.readFile('example.txt', 'utf8', (err, data) => {
-    if (err) {
-        console.error(err);
-        return;
-    }
-    console.log(data);
-});
-console.log("End");
-
-
-
-if nodejs is a single thread How Node.js Manages Concurrency?
-Event Loop	Manages asynchronous operations (I/O, timers, promises).
-Non-Blocking I/O	Frees the main thread for other tasks.
-Worker Threads	Handles CPU-intensive tasks in the background.
-Thread Pool (libuv)	Manages file system, database, and network tasks.
-Cluster Mode	Runs multiple Node.js instances to utilize multi-core CPUs.
-
-
-JS is a single threaded, behaviour is sync.
-
-
-how to secure api in nodejs?
+20. how to secure api in nodejs?
 1. Use HTTPS (Must)
 Always serve APIs over HTTPS to encrypt data.
 ex:-
@@ -1216,7 +1117,7 @@ app.use((err, req, res, next) => {
 
 final Production Security Checklist
 ✔ HTTPS
-✔ Helmet
+✔ header with Helmet
 ✔ JWT Authentication
 ✔ Role Authorization rbac
 ✔ Rate Limiting
@@ -1226,7 +1127,7 @@ final Production Security Checklist
 ✔ CORS Restriction
 
 
-How Many Phases of the Event Loop?
+21. How Many Phases of the Event Loop?
 1.Timers Phase
 ┌─────────────┐
 │ Timers      │ → setTimeout, setInterval
@@ -1291,9 +1192,9 @@ server.close(() => {
   console.log("Close phase");
 });
 
-⚡ Microtasks (IMPORTANT – Run Between Phases)
-These run after every phase
 
+22. Microtasks (IMPORTANT – Run Between Phases)
+These run after every phase
 process.nextTick() (highest priority)
 Promise.then()
 
@@ -1302,13 +1203,13 @@ Promise.resolve().then(() => console.log("promise"));
 
 
 
-diff between worker threads and child process?
+23. diff between worker threads and child process?
 Worker Threads → multiple threads inside the same process
 Child Processes → multiple separate Node.js processes
 Worker Threads run in the same process and share memory, while Child Processes run in separate processes with isolated memory.
 
 
-What are Micro & Macro Tasks?
+24. What are Micro & Macro Tasks?
 🔹 Microtasks (Higher Priority)
 Executed as soon as possible
 Includes:
@@ -1325,21 +1226,8 @@ Includes:
   Close callbacks → Close phase
 
 
-What is a Child Process?
-A child process is a separate Node.js or system process created by a parent process to:
-  Run tasks in parallel
-  Execute CPU-heavy or blocking work
-  Run system commands
-  Achieve fault isolation
-Each child process has:
-  Its own memory
-  Its own V8 instance
-  Its own event loop
 
-🧠 Types of Child Processes in Node.js
-
-
-Node js code optimization
+25. Node js code optimization
 1️⃣ Don’t Block the Event Loop (MOST IMPORTANT)
 2️⃣ Always Use Async / Non-Blocking APIs
   ✅ Non-blocking
@@ -1420,16 +1308,34 @@ if (cluster.isMaster) {
 }
 
 
-How to Handle Millions of Client Requests
-horizantal scalling
+26. How to Handle Millions of Client Requests?
+To handle millions of client requests in Node.js, I focus on building a scalable, distributed, and highly available architecture.
+I don't handle millions of requests using a single Node.js server. Instead, I distribute traffic across multiple application instances 
+using load balancing, caching, database optimization, and message queues.
+1. High-level architecture
+  Client sends an API request.
+  CDN handles static content and edge caching.
+  Load balancer distributes requests across servers.
+  API Gateway handles authentication, rate limiting, and routing.
+  Node.js instances process API requests.
+  Redis handles frequently accessed data.
+  Database handles persistent data.
+  Kafka or RabbitMQ handles asynchronous background tasks.
+2. Load Balancing
+  Use Nginx, AWS Application Load Balancer, or Kubernetes Ingress to distribute traffic across multiple Node.js instances.
+
+3.Horizontal Scaling
+Instead of increasing the capacity of one server, add multiple application instances.
+For example:
+- 1 server → 1 Node.js instance.
+- 3 servers → Multiple Node.js instances.
+- Kubernetes → Automatically scale instances based on workload.
+
+3. Redis Caching
+Use Redis to cache frequently requested data.
 
 
-libuv:-
-libuv is the engine that makes nodejs asynchonous , non-blocking and high performance.
-libuv is the engine behind Node.js that handles async operations and the event loop.
-
-
-const rateLimit = async (req, res, next) => {
+27. const rateLimit = async (req, res, next) => {
   const key = `rate:${req.ip}`;
   const count = await client.incr(key);
 
@@ -1445,52 +1351,1505 @@ const rateLimit = async (req, res, next) => {
 };
 
 
-which operation block our event loop
-short:-
-“Synchronous I/O, CPU-heavy computation, large JSON processing, infinite loops, and blocking crypto operations 
-block the Node.js event loop.”
-
-1️⃣ Synchronous (Blocking) APIs
-These stop the event loop until they finish.
-fs.readFileSync('big.txt');
-fs.writeFileSync('out.txt', data);
-crypto.pbkdf2Sync(...);
-✅ Blocks all incoming requests
-
-2️⃣ CPU-Intensive Computation
-Even if written inside async/await, CPU work blocks.
-
-for (let i = 0; i < 1e9; i++) {}
-  Heavy loops
-  Image/video processing
-  Encryption
-  Large data sorting
-  Complex calculations
-
-3️⃣ Large JSON Operations
-JSON.parse(hugePayload);
-JSON.stringify(hugeObject);
-
-4️⃣ Infinite / Long-running Code
-while (true) {}
-
-6️⃣ Microtask Starvation
-process.nextTick(() => process.nextTick(() => {}));
-Blocks I/O callbacks from executing.
 
 
-🟢 What does NOT block the Event Loop
-Async DB calls
-Async file I/O
-HTTP requests
-setTimeout, setImmediate
-Promises waiting on I/O
+#3. reactjs;-
+1 What is the use of preventDefault method
+Browsers have built-in actions for certain events, for example:
+  Page reloads
+  click	Redirects to another page
+  preventDefault() cancels these default actions.
 
 
-🛡️ How to Avoid Blocking
-Use async APIs
-Use Streams for large data
-Offload CPU work to:
-Worker Threads
-Child Processes
-Use job queues (BullMQ, RabbitMQ)
+2. ● How can you improve performance of your react app?
+1.Optimize Component Rendering
+Avoid Unnecessary Renders: Use React.memo to prevent re-rendering of functional components unless their props change.
+Use useCallback to memoize event handlers.
+Use useMemo to memoize expensive calculations.
+
+2.Optimize State Management
+  Avoid unnecessary state:
+  const [count, setCount] = useState(0);
+
+3. Minimize Third-Party Dependencies
+Only include necessary dependencies. Avoid heavy libraries unless indispensable.
+
+4. Lazy Loading Components
+	Load components only when they are needed, reducing the initial load time.
+
+5. Code Splitting
+	Breaks up your app into smaller bundles that can be loaded on demand.
+  Configure Webpack for code splitting to load only the required parts of your application.
+
+6.Avoid Anonymous Functions in JSX
+  Why: Creating functions in the JSX can lead to unnecessary re-renders as a new function is created every time the component renders.
+    // Bad
+  <button onClick={() => handleClick(id)}>Click Me</button>
+
+  // Good
+  const handleButtonClick = () => handleClick(id);
+  <button onClick={handleButtonClick}>Click Me</button>
+
+7. Optimize Conditional Rendering
+	Use short-circuit operators or ternary operators for cleaner and more efficient conditional rendering.
+
+8. Consider Server-Side Rendering (SSR)
+  Why: For faster initial page load and SEO benefits, you can implement SSR with frameworks like Next.js.
+  Why: For large lists, use libraries like react-window or react-virtualized to only render visible items.
+
+9. Optimize Images and Assets
+  What to do: Use optimized images, SVGs, and other assets. You can also lazy-load images to improve initial load time.
+  Use responsive and lazy-loaded images. Libraries like react-lazyload or react-intersection-observer help with this.
+  Use modern image formats like WebP for smaller file sizes.
+
+10. Use Production Build
+Use the production build of React by running npm run build. This minifies and optimizes your code for deployment.
+
+12. Optimize API Calls
+Cache API responses using libraries like SWR or React Query.
+Batch multiple API requests where possible.
+
+13. Optimize CSS
+Use CSS-in-JS solutions like Emotion or Styled-components for scoped styling.
+Remove unused CSS with tools like PurifyCSS.
+
+
+
+3. de-bouncing
+// when we search bar like product name no function invoke each keybaord after search word few mili second function invoke it's call de-bouncing.
+// when we scroll and resize window or component that it stop unwantage or un-nessary function invoke using de-bouncing 
+
+import React, { useState, useEffect } from "react";
+const SearchComponent = () => {
+  const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState(query);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuery(query);
+    }, 500); // 500ms delay
+
+    return () => clearTimeout(timer); // Cleanup previous timer
+  }, [query]);
+
+  useEffect(() => {
+    if (debouncedQuery) {
+      console.log("Fetching results for:", debouncedQuery);
+      // Call API or perform action
+    }
+  }, [debouncedQuery]);
+
+  return (
+    <div>
+      <input
+        type="text"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search..."
+      />
+      <p>Search Query: {debouncedQuery}</p>
+    </div>
+  );
+};
+
+export default SearchComponent;
+
+
+4. What is CSR (Client-Side Rendering) and SSR (Server-Side Rendering)?
+  The browser downloads a minimal HTML file
+  JavaScript runs in the browser
+  UI is rendered on the client
+
+Flow (CSR)
+Request → HTML (empty div)
+        → JS bundle loads
+        → JS calls API
+        → Browser renders UI
+
+✅ Pros of CSR
+✔ Fast navigation after first load
+✔ Smooth SPA experience
+✔ Reduced server load
+✔ Good for dashboards, admin panels
+
+❌ Cons of CSR
+ Slower first page load
+ Poor SEO (without extra setup)
+ JS-heavy apps impact performance
+
+🔹 What is SSR (Server-Side Rendering)?
+Server renders HTML with data
+Browser receives fully populated HTML
+JS hydrates the page
+
+Flow (SSR)
+Request → Server fetches data
+        → Server renders HTML
+        → Browser shows content
+        → JS hydrates page
+
+Example (Next.js – SSR)
+export async function getServerSideProps() {
+  const data = await fetch("api/data");
+  return { props: { data } };
+}
+
+✅ Pros of SSR
+✔ Faster first content paint
+✔ SEO friendly
+✔ Better performance on low-end devices
+✔ Social media previews work well
+
+❌ Cons of SSR
+ Higher server load
+ Slower page transitions
+ More complex setup
+
+📌 When to Use What?
+Use CSR when:
+  Admin dashboards
+  Authenticated apps
+  Internal tools
+
+Use SSR when:
+  Blogs
+  E-commerce
+  Marketing websites
+  SEO-critical apps
+
+
+5. How to Handle Load on Screen?
+Handling load on screen means managing UI behavior while data, components, or resources are loading, 
+so the user gets feedback instead of a blank screen
+1️⃣ Loading Spinner / Loader (Most Common)
+  if (loading) return <Loader />;
+
+2️⃣ Skeleton Screens (Better UX)
+Shows placeholder UI instead of a spinner.
+  {loading ? <SkeletonCard /> : <ProductList />}
+
+3️⃣ Lazy Loading Components (Code Splitting)
+Load components only when needed.
+  const Dashboard = React.lazy(() => import("./Dashboard"));
+  <Suspense fallback={<Loader />}>
+    <Dashboard />
+  </Suspense>
+
+4️⃣ Pagination / Infinite Scroll
+Avoid loading huge data at once.
+  GET /api/products?page=1&limit=20
+
+5️⃣ Debouncing / Throttling API Calls
+Avoid unnecessary calls (search inputs).
+  debounce(fetchResults, 300);
+
+6️⃣ Caching (Client Side)
+Cache API responses.
+  React Query
+  Redux Toolkit Query
+  SWR
+
+7️⃣ Virtualization (Large Lists)
+Render only visible items.
+
+8️⃣ Error & Retry Handling
+Always handle API failure.
+  if (error) return <ErrorMessage />;
+
+
+6. What is a CDN (Content Delivery Network)?
+A CDN is a network of geographically distributed servers that deliver content to users from the nearest server, 
+instead of from a single origin server.
+📌 Goal: Reduce latency, improve performance,Scalability,Availability and handle high traffic
+
+How a CDN Works (Step-by-Step)
+User → Nearest CDN Edge Server → Response
+            ↓ (if not cached)
+         Origin Server
+
+
+7. What is Reconciliation?
+Reconciliation is the process by which React updates the DOM efficiently when a component’s state or props change.
+  Instead of updating the entire DOM, 
+  React:Compares the previous Virtual DOM with the new Virtual DOM
+  Calculates the minimum number of changes
+  Updates only what changed in the real DOM
+
+How Reconciliation Works (Step-by-Step)
+State / Props change
+        ↓ 
+New Virtual DOM created
+        ↓
+Diffing Algorithm compares old vs new VDOM
+        ↓
+Find minimal changes
+        ↓
+Update Real DOM
+
+
+8. What is Diffing?
+Diffing is the algorithm React uses during reconciliation to compare the previous Virtual DOM tree with 
+the new Virtual DOM tree and determine what has changed.
+👉 Diffing helps React update the real DOM efficiently with minimum operations.
+
+
+9. Fiber Architecture (Concurrent Rendering)
+  React Fiber allows:
+  Interruptible rendering
+  Prioritization of updates
+  Non-blocking UI
+  High priority → user input
+  Low priority → background rendering
+Result
+  Smooth UI
+  No frame drops
+  Better UX on large apps
+Angular & Vue do not fully support concurrent rendering like React.
+
+
+10. What is fallback in ReactJS?
+In React, fallback means what UI to show while something is loading or not ready yet.
+It is most commonly used with:
+React.Suspense
+Lazy loading (React.lazy)
+Error boundaries (fallback UI)
+
+Used when a component is lazy-loaded or waiting for async data.
+import { Suspense, lazy } from "react";
+const Profile = lazy(() => import("./Profile"));
+function App() {
+  return (
+    <Suspense fallback={<h2>Loading...</h2>}>
+      <Profile />
+    </Suspense>
+  );
+}
+👉 fallback UI shows until Profile is loaded
+
+11. component 3 category
+stateless component  
+no state use only Content
+small and resulable
+
+statefull component 
+state variarble use in component
+have state still resulable
+
+structure component 
+pages layout or screens of app  
+huge and none resulable
+
+compositing component?
+we can prop drilling to use children component call to solve prop drilling problem.
+we can also passing element as props alternative
+
+
+12. fetch vs axios:-
+axios:-
+Both Fetch API and Axios are used to make HTTP requests in JavaScript/React, 
+but Axios provides more features and cleaner syntax, 
+while Fetch is built-in.
+json.stringfy()
+fetch me two parameter(url, option)
+after response convert to json.stringfy()
+body: me json.stringfy()  data pass hota hai
+
+axios:-
+axios is a third-party JavaScript library for making HTTP requests.
+only one parameter(option)
+data: normal object;
+response status.code we can error handle click easily.
+
+Drawbacks of Fetch ❌
+  Does not reject on HTTP errors (404, 500)
+  No request/response interceptors
+  No request timeout
+  Manual JSON conversion
+
+Which One Should You Use?
+✔ Use Fetch when:
+  Simple requests
+  No extra features needed
+  Want zero dependencies
+
+✔ Use Axios when:
+  Large applications
+  Need interceptors
+  Need request cancellation
+  Better error handling
+  fragment use for remove extra div like child colum remove div
+
+
+13. control component
+Form data is controlled control by react state like useState() control using useState
+A controlled component is a form element whose value is controlled by React state.
+state can be predictable
+
+function ControlledForm() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+
+  const handleNameChange = (event) => {
+    setName(event.target.value);
+  };
+
+  const handleEmailChange = (event) => {
+    setEmail(event.target.value);
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    alert(`Name: ${name}, Email: ${email}`);
+  };
+
+  return (
+        <label> Name:
+        <input type="text" value={name}  onChange={handleNameChange} />
+      </label>
+
+      <label> Email:
+        <input type="text" value={email}  onChange={handleEmailChange} />
+      </label>
+    </>
+  )
+}
+
+
+uncontrole:-
+import React, { useRef } from 'react';
+
+function UncontrolledForm() {
+  const nameInputRef = useRef(null);
+  const emailInputRef = useRef(null);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const name = nameInputRef.current.value;
+    const email = emailInputRef.current.value;
+    alert(`Name: ${name}, Email: ${email}`);
+  };
+}
+
+use useRef 
+Form data is controlled by the DOM
+input field honi chahiye
+input field can be control by useRef() or javascript document like document.getElmentBy
+state can not be predictable.
+
+
+14. what is virtual dom:-
+virtual dom is a light-wight in memoray represent of actual dom.
+it is use improve performance
+virtual dom is replica of original dom
+and modification any particular things
+when the state of an object changes, virtual dom changes only that object in the real dom instead of 
+updating all the objects  
+
+Why Virtual DOM Is Needed
+Updating the real DOM directly is slow and expensive.
+
+How Virtual DOM Works (Step-by-Step)
+1️⃣ React creates a Virtual DOM tree from JSX
+2️⃣ State or props change
+3️⃣ A new Virtual DOM is created
+4️⃣ React compares (diffs) old vs new Virtual DOM
+5️⃣ Only the difference is updated in the real DOM
+
+
+Simple Virtual DOM Example
+React Component
+function Counter() {
+  const [count, setCount] = React.useState(0);
+
+  return (
+    <>
+      <h1>{count}</h1>
+      <button onClick={() => setCount(count + 1)}>
+        Increment
+      </button>
+    </>
+  );
+}
+
+What Happens Internally
+  Initial render: <h1>0</h1>
+  Click button → state changes
+  React updates only <h1>, not the whole UI
+✔ Efficient update
+✔ Better performance
+
+
+15. what is webpack and bebel?:-
+when we create setup react proeject it automatic install webpack and bebel it is a format bundal a files that is called webpack. 
+sari files ko ek bunle ke form me rakhti hai
+when we proeject setup npx create react app application all files bundle using webpack create separate file
+Webpack is a module bundler for JavaScript applications.
+It takes multiple files (JS, CSS, images, fonts, etc.), analyzes their dependencies, 
+and bundles them into optimized files that browsers can efficiently load.
+
+bebel
+Babel is a JavaScript compiler (transpiler) that converts modern JavaScript (ES6+) 
+and JSX into backward-compatible JavaScript that browsers can understand.
+
+
+16.state vs props?
+State and Props are both used to manage data in React components, but they serve different purposes.
+props:-
+used for data Passed from parent to child component
+it's Immutable (cannot be changed by child)
+
+state:-
+state varible use manage state or updating state 
+Mutable using setter function
+Managed inside the component
+
+17 jsx:-
+JSX is a JavaScript syntax extension that allows you to write HTML-like code inside JavaScript, 
+which React converts into normal JavaScript.
+Without JSX ❌
+React.createElement("h1", {className: "title"}, "Hello World");
+
+With JSX ✅
+<h1 className="title">Hello World</h1>
+
+
+18. react life cycle method class base component:-
+constructor
+rendor
+componentDidMount  -- first time loading    //useEffect  mounting birth  we should api call and async process in this phase 
+componentDidUpdate   -- update time load
+componentwillUnmount   --remove from component  dead phase
+
+example:-
+componentDidMount()=>{
+  // Called after the component is inserted or add into the DOM
+  console.log("first time loading then call this function, componentDidMount working here...")
+}
+`
+componentDidUpdate(prevProps, prevState) {
+  console.log(" when anyupdate call this function,  componentDidUpdate is working here...)
+}
+
+componentWillUnmount=()=>{
+  // Called right before the component is removed from the DOM
+  console.log("when you will remove any component then it will call this function working...   component remove..")
+}
+
+
+function base component life cycle method:-
+useState()
+return() jsx
+useEffect()
+
+//componentDidMount phase
+useEffect(()=>{
+  console.log("componentDimount is working...")    //infinite loop time or each time any event called
+})
+
+//componentDidMount phase
+useEffect(()=>{
+  console.log("componentDimount is working...")    //one time time
+}, [])
+
+
+//update phase
+useEffect((number)=>{
+  console.log("componentDidUpdate is working...")    //
+}, [number])
+
+
+//remove component phase:-  cleanup function
+useEffect((number)=>{
+  console.log("function component updating is working...")
+  return ()=>{
+    console.log("function component removing here...")
+  }
+}, [number]);
+
+
+19 hoc(higher order component)
+when component pas as a props input component and return output component that is call hoc
+when component pass as argument of funcion return inside function thats call hoc
+a hoc is a advanced technique in React for reusing component logic.
+
+2.why use hoc?
+same logic when we use same component logic different component so we used hoc.
+
+import './App.css';
+import React, { useRef, useState } from 'react'
+function App() {
+  return (
+    <div className="App">
+      <h1>HOC </h1>
+      <HOCRed cmp={Counter} />
+      <HOCGreen cmp={Counter} />
+      <HOCBlue cmp={Counter} />
+    </div>
+  );
+}
+
+function HOCRed(props){
+  return <h2 style={{backgroundColor:'red',width:100}}>Red<props.cmp /></h2>
+}
+function HOCGreen(props){
+  return <h2 style={{backgroundColor:'green',width:100}}>Grren<props.cmp /></h2>
+}
+function HOCBlue(props){
+  return <h2 style={{backgroundColor:'blue',width:100}}>blue <props.cmp /></h2>
+}
+
+function Counter(){
+  const [count,setCount]=useState(0)
+  return
+  <div>
+    <h3>{count}</h3>
+    <button onClick={()=>setCount(count+1)}>Update</button>
+  </div>
+}
+export default App;
+
+
+20 hooks:-
+useState:  state Manages . 
+useRef: Accesses DOM elements or persists values or stop re-rendering component
+useEffect: Manages side effects life cycle method in funcion component
+useLayoutEffect: Synchronously runs after DOM mutations and useEffect work asynChoronously
+useMemo: Memoizes values for performance optimization
+useCallback: Memoized the functions.
+useContext : solve the prop drilling proablem same functionality of redux
+useReducer: Manages complex state logic
+useDispatch: state changes after update value in component
+useSelector: consome value for reading data
+customeHook: self make own hook component
+
+
+useState():-
+The useState hook is used to add state to functional components.
+
+import React, { useState } from 'react';
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>You clicked {count} times</p>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+    </div>
+  );
+}
+
+useEffect():-
+The useEffect hook is used to perform side effects in function components, such as fetching data or directly manipulating the DOM.
+
+import React, { useState, useEffect } from 'react';
+function Timer() {
+  const [time, setTime] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTime(time + 1);
+    }, 1000);
+  }, [time]);
+
+  return <div>Time: {time} seconds</div>;
+}
+
+
+useCallback():-
+function store in cache same useMemo funcionality in funcion
+memoize the function
+code optimization handle performance manage stop loop or rerendor 
+optimization component reredering
+application well performance 
+stop unnessessary or unwantage funcion invoke 
+
+
+useMemo():-
+1 well application performance from cache
+2 result ko cache me store kar raha hai next time wo caches se utha lega
+3 unwantage function call not use event call so use usemomo
+4 memoize the function value
+5 code optimization handle
+6 optimization component reredering
+
+
+useContext:-
+  data pass multiple level grandparent to child
+  instead of redux for data pass
+  component a pass to component b pass component c;
+  prop drilling se bachne ke liye useContext() use karte hai
+  
+  Context API is a built-in React feature used to share data globally without prop drilling.
+  How Context API works?
+    Create context
+    Wrap components with Provider
+    Consume data using useContext
+
+
+useReducer:-
+  state management
+  Manages complex state logic
+  and use redux
+  action with dispatch and store
+
+
+useRef:- when click then highlight color
+  rerender do'nt lost state object 
+  access dom property or funcion
+  stop reredering component
+  its preserve the value. No rerender component
+
+function CustomTextInput(props) {
+  // textInput must be declared here so the ref can refer to it
+  const textInput = useRef(null);
+  
+  function handleClick() {
+    textInput.current.focus();
+    textInput.current.style.display="none"
+  }
+
+  return (
+    <div>
+      <input
+        type="text"
+        ref={textInput} />
+      <input
+        type="button"
+        value="Focus the text input"
+        onClick={handleClick}
+      />
+    </div>
+  );
+}
+
+
+
+21. Redux Data Flow:-
+Redux is a predictable global state management library.
+Action → Reducer → Store → View (React Component)
+UI → dispatch(action)
+      ↓
+   reducer (pure function)
+      ↓
+   store (single source of truth)
+      ↓
+UI re-renders
+
+1.Action
+2.Reducer
+3.Store
+4. View (React Components)
+
+
+1. action:-
+what i do?
+An action is a plain JavaScript object that describes what happened in the application. It typically contains two things: 
+a type (describes the action)
+a payload (additional data needed by the reducer to update the state).
+
+Dispatching an Action:
+
+example:-
+const incrementAction = {
+  type: 'INCREMENT',
+  payload: 1
+};
+
+store.dispatch(incrementAction);
+
+
+2. reducer:
+how to do?
+A reducer is a pure function that takes the current state and an action as arguments, and returns the new state. 
+It specifies how the application's state changes in response to the action.
+
+example:-
+const counterReducer = (state = 0, action) => {
+  switch (action.type) {
+    case 'INCREMENT':
+      return state + action.payload;
+    case 'DECREMENT':
+      return state - action.payload;
+    default:
+      return state;
+  }
+};
+
+
+3. store:-
+all the data store
+The store is the central place where the entire state of the application is stored. It holds the state tree, 
+allows access to the current state, and lets you dispatch actions.
+
+example:-
+import { createStore } from 'redux';
+const store = createStore(counterReducer);
+
+store.subscribe(() => {
+  console.log(store.getState());
+});
+
+
+4. View display:-
+React components (or views) connect to the Redux store to retrieve data (state) and display it. When a user interacts with the UI, the components dispatch actions to modify the state.
+To connect React components with Redux, the connect function or useSelector (for hooks) is used to access the state, and dispatch is used to send actions.
+
+import React from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+
+const Counter = () => {
+  const count = useSelector(state => state);
+  const dispatch = useDispatch();
+  
+  return (
+    <div>
+      <p>{count}</p>
+      <button onClick={() => dispatch({ type: 'INCREMENT', payload: 1 })}>
+        Increment
+      </button>
+    </div>
+  );
+};
+export default Counter;
+
+
+Conclusion:-
+Dispatch actions that describe state changes.
+Reducers update the state based on actions.
+Store holds and provides the updated state.
+React components use the updated state to render UI.
+
+
+
+
+#4. mongodb
+1. type of indexing:-
+1️⃣ Single Field Index
+db.users.createIndex({ email: 1 })
+db.collection_name.dropIndex({title: 1});
+
+
+2️⃣ Compound Index?
+A compound index in MongoDB is an index that includes multiple fields in a single index, stored in a specific order.
+db.users.createIndex({ status: 1, createdAt: -1 }) //1 true, -1 false
+📌 This index is on two fields: status and createdAt
+
+3️⃣ Multikey Index
+Array fields par automatic ban jata hai.
+{
+  "_id": 1,
+  "name": "Aijaj",
+  "skills": ["Node.js", "React", "MongoDB"]
+}
+
+{
+  "_id": 2,
+  "name": "Rahul",
+  "skills": ["Java", "Spring"]
+}
+db.users.createIndex({ skills: 1 })
+output:-
+Node.js  → _id:1
+React    → _id:1
+MongoDB  → _id:1
+Java     → _id:2
+Spring   → _id:2
+
+4️⃣ Geospatial Index
+db.places.createIndex({ location: "2dsphere" })
+
+
+
+2. Mongodb data modeling
+Using $lookup to Join orders and customers:
+orders:-
+[
+  { "_id": 1, "orderDate": "2024-09-01", "customerId": 1001, "total": 250 },
+  { "_id": 2, "orderDate": "2024-09-02", "customerId": 1002, "total": 450 },
+  { "_id": 3, "orderDate": "2024-09-03", "customerId": 1001, "total": 300 }
+]
+
+customers:-
+[
+  { "_id": 1001, "name": "aijaj", "email": "aijaj@example.com" },
+  { "_id": 1002, "name": "prabind", "email": "prabind@example.com" }
+]
+
+query:-
+db.orders.aggregate([
+  {
+    $lookup: {
+      from: "customer",          // Collection to join (customers)
+      localField: "customerId",   // Field from orders (customerId)
+      foreignField: "_id",        // Field from customers (_id)
+      as: "customerDetails"       // Name of the output array field
+    }
+  }
+])
+
+output:-group
+[
+  {
+    "_id": 1,
+    "orderDate": "2024-09-01",
+    "customerId": 1001,
+    "total": 250,
+    "customerDetails": [
+      { "_id": 1001, "name": "John Doe", "email": "john@example.com" }
+    ]
+  },
+  {
+    "_id": 2,
+    "orderDate": "2024-09-02",
+    "customerId": 1002,
+    "total": 450,
+    "customerDetails": [
+      { "_id": 1002, "name": "Jane Smith", "email": "jane@example.com" }
+    ]
+  },
+  {
+    "_id": 3,
+    "orderDate": "2024-09-03",
+    "customerId": 1001,
+    "total": 300,
+    "customerDetails": [
+      { "_id": 1001, "name": "John Doe", "email": "john@example.com" }
+    ]
+  }
+]
+
+
+
+
+populate:-
+customer schema:-
+const mongoose = require('mongoose');
+const customerSchema = new mongoose.Schema({
+  name: String,
+  email: String
+});
+const Customer = mongoose.model('Customer', customerSchema);
+
+order schema:-
+const orderSchema = new mongoose.Schema({
+  orderDate: Date,
+  totalAmount: Number,
+  customerId: { type: mongoose.Schema.Types.ObjectId, ref: 'Customer' }
+});
+const Order = mongoose.model('Order', orderSchema);
+
+query:-
+db.Order.find().populate('customerId').then(orders => {
+  console.log(orders);
+});
+
+
+students:- [
+  {
+    "_id": 1,
+    "name": "Alice",
+    "subjects": ["Math", "Science", "English"]
+  },
+  {
+    "_id": 2,
+    "name": "Bob",
+    "subjects": ["History", "Math"]
+  },
+  {
+    "_id": 3,
+    "name": "Charlie",
+    "subjects": []
+  }
+]
+
+unwind query:-
+db.students.aggregate([
+  {
+    $unwind: "$subjects"
+  }
+])
+
+output:-
+[
+  {
+    "_id": 1,
+    "name": "Alice",
+    "subjects": "Math"
+  },
+  {
+    "_id": 1,
+    "name": "Alice",
+    "subjects": "Science"
+  },
+  {
+    "_id": 1,
+    "name": "Alice",
+    "subjects": "English"
+  },
+  {
+    "_id": 2,
+    "name": "Bob",
+    "subjects": "History"
+  },
+  {
+    "_id": 2,
+    "name": "Bob",
+    "subjects": "Math"
+  }
+]
+
+query2:-
+db.students.aggregate([
+  {
+    $unwind: {
+      path: "$subjects",
+      preserveNullAndEmptyArrays: true
+    }
+  }
+])
+
+output:-
+[
+  {
+    "_id": 1,
+    "name": "Alice",
+    "subjects": "Math"
+  },
+  {
+    "_id": 1,
+    "name": "Alice",
+    "subjects": "Science"
+  },
+  {
+    "_id": 1,
+    "name": "Alice",
+    "subjects": "English"
+  },
+  {
+    "_id": 2,
+    "name": "Bob",
+    "subjects": "History"
+  },
+  {
+    "_id": 2,
+    "name": "Bob",
+    "subjects": "Math"
+  },
+  {
+    "_id": 3,
+    "name": "Charlie",
+    "subjects": null
+  }
+]
+
+
+3. Query Optimization in MongoDB:-
+  1.improve performance, 
+  2.reduce response time 
+  3.minimize resource usage:
+  4.Using Covered Queries
+  5.Avoiding $where and Regex on Non-Indexed Fields
+  6.Optimizing Aggregation Pipelines
+  7.Using $exists and $type Efficiently
+  8.Analyzing Queries with .explain()
+
+  Using $exists and $type Efficiently
+  db.users.find({
+    age: { $exists: true }
+  })
+  output:-
+  Rahul, Amit, Neha
+
+
+  db.users.find({
+    age: { $type: "number" }
+  })
+  👉 Matches:
+  Rahul, Neha
+
+
+Query Optimization Technique in MongoDB
+Without Index (Collection Scan)
+db.users.find({ email: "a@test.com" })
+MongoDB scans every document
+Time complexity: O(n)
+
+Very slow for large collections 
+✅ 1. Using Indexing
+  db.users.createIndex({ email: 1 });
+After indexing, the query avoids full collection scans.
+MongoDB directly jumps to matching documents
+Indexing is fast because it avoids scanning all records and uses optimized data structures (like B-Trees)
+Time complexity: O(log n)
+Index (B-Tree)
+  18 → docId1
+  25 → docId7
+  30 → docId3
+  40 → docId9
+
+✅ 2. Use explain() to Analyze Queries
+  db.users.find({ age: { $gt: 30 } }).explain("executionStats");
+  This shows if MongoDB is scanning the entire collection or using an index.
+✔ Is index used?
+✔ Is qu  ery slow?
+✔ How many docs scanned?
+✔ How to optimize?
+
+✅ 3. Fetch Only Required Fields (Projection)
+db.users.find({}, { name: 1, email: 1, _id: 0 });
+This reduces data transfer.
+
+✅ 4. Use Aggregation Pipeline for Joins	$lookup in Aggregation Complex Queries
+db.orders.aggregate([
+  { $match: { status: "delivered" } },
+  { $group: { _id: "$userId", totalSpent: { $sum: "$price" } } },
+  { $sort: { totalSpent: -1 } }
+]);
+This filters, groups, and sorts efficiently.
+
+✅ 5. Use Query Pagination (limit() and skip())
+db.users.find().skip(10).limit(10);
+Fetches only 10 records at a time.
+
+✅ 6. Use Connection Pooling
+const mongoose = require("mongoose");
+mongoose.connect("mongodb://localhost:27017/myDB", {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+  poolSize: 10
+});
+✅ This speeds up multiple concurrent queries.
+
+7. Compound Index (Correct Order Matters)
+db.users.createIndex({ userId: 1, email: 1 });
+{ userId: 1, email: 1 }
+
+8. Caching (Redis)
+// Read-through cache
+const cached = await redis.get(key);
+if (cached) return JSON.parse(cached);
+// DB call
+await redis.setEx(key, 300, JSON.stringify(data));
+
+1️⃣1️⃣ Sharding (Horizontal Scaling)
+MongoDB
+sh.shardCollection("db.users", { userId: "hashed" });
+✔ Large datasets
+✔ High traffic systems
+
+1️⃣2️⃣ Replication (Read Scaling + HA)
+Writes → Primary
+Reads → Replica
+✔ Fault tolerance
+✔ Faster reads
+
+1️⃣3️⃣ Avoid Over-Indexing
+❌ Too many indexes:
+  Slow writes
+  More memory
+✔ Balance read vs write workload
+
+
+4. MySQL vs MongoDB Query Optimization (Comparison)
+Optimization Technique	  MySQL	                 MongoDB
+Indexing	                ✅ (B-Tree Indexes)	  ✅ (B-Tree, Compound Indexes)
+Explain Query Execution	  ✅ (EXPLAIN)	          ✅ (explain())
+Limit Result Set	        ✅ (LIMIT)	            ✅ (limit() & skip())
+Fetching Specific Columns	✅ (SELECT name, email)✅ (Projection { name: 1, _id: 0 })
+Query Caching	            ✅ (query_cache_size)	✅ (Built-in in-memory cache)
+Joins vs Embedded Docs	  ✅ (Needs Index for Faster Joins)	✅ (Embedded Documents for Fast Access)
+Aggregation	              ✅ (GROUP BY, HAVING)	✅ ($group, $sort, $match)
+
+
+5. Data Types in MongoDB
+1️⃣ String (String)
+2️⃣ Number Types
+3️⃣ Boolean (Boolean)
+4️⃣ Array (Array)
+5️⃣ Object (Embedded Document)
+6️⃣ ObjectId (ObjectId)
+7️⃣ Date (Date)
+8️⃣ Null (Null)
+9️⃣ Binary Data (BinData)
+🔟 Regular Expression (RegExp)
+1️⃣1️⃣ JavaScript (Code)
+1️⃣2️⃣ Timestamp (Timestamp)
+
+example:-
+{
+  "_id": ObjectId("507f1f77bcf86cd799439011"),
+  "name": "John Doe",
+  "age": 30,
+  "email": "john@example.com",
+  "isActive": true,
+  "hobbies": ["reading", "gaming"],
+  "address": { "city": "New York", "zip": "10001" },
+  "createdAt": ISODate("2024-03-23T10:30:00Z"),
+  "lastLogin": Timestamp(1711185652, 1),
+  "profilePic": BinData(0, "base64_encoded_data")
+}
+
+
+6. aggregation in Mongodb:-
+The Aggregation Pipeline in MongoDB is a powerful feature that allows you to process and transform documents in a collection. 
+It works by passinsg documents through multiple stages, where each stage performs an operation like filtering, grouping, or sorting.
+
+Why Use Aggregation Pipeline?
+✅ Efficient Data Processing – Perform complex operations on large datasets efficiently.
+✅ Data Transformation – Convert, filter, and modify data before retrieving it.
+✅ Analytics & Reporting – Aggregate data for analytics like total sales, average ratings, etc.
+
+Basic Structure of Aggregation Pipeline:-
+Operator	Description
+1. $match	Filters documents (like WHERE in SQL)
+2. $group	Groups data and applies aggregate functions like $sum, $avg, $max, $min
+3. $project	Reshapes documents, includes/excludes fields
+4. $sort	Sorts documents (1 for ascending, -1 for descending)
+5. $limit	Limits the number of documents returned
+6. $skip	Skips a number of documents
+7. $unwind	Deconstructs an array into multiple documents
+8. $lookup	Performs a JOIN between collections
+9. $sum
+10.$avg
+
+
+7. how to secure in MongoDB Security Strategies? 🔐:-
+1️⃣ Enable Authentication & Authorization
+security:
+  authorization: enabled
+✔ Use Role-Based Access Control (RBAC)
+
+2️⃣ Use Strong Roles (Least Privilege)
+❌ Avoid:
+readWriteAnyDatabase
+
+
+3️⃣ Enable TLS / SSL Encryption
+✔ Encrypt data in transit
+✔ Mandatory in production
+
+MongoDB Security Checklist (Interview Gold ⭐)
+✅ Authentication enabled
+✅ Role-based access control
+✅ Firewall & private network
+✅ TLS encryption
+✅ Input validation (NoSQL injection prevention)
+✅ Secrets in env variables
+✅ Logs & monitoring
+✅ Backups & recovery
+
+
+8. MySQL vs. MongoDB: Features, Constraints, and Pros
+MySQL (Relational Database)
+Features:
+Structured Data – Uses structured tables with fixed schemas.
+SQL-Based Queries – Uses Structured Query Language (SQL) for data manipulation.
+ACID Compliance – Supports Atomicity, Consistency, Isolation, and Durability (ACID).
+Joins Support – Allows complex joins across multiple tables.
+Indexing – Uses B-trees and hash indexes for faster data retrieval.
+Transactions – Supports multi-step transactions with rollback capabilities.
+Data Integrity – Enforces strong consistency with constraints like primary keys, foreign keys, and unique constraints.
+Replication & Clustering – Supports master-slave and master-master replication.
+
+Constraints (Cons):
+Difficult multiple table Schema – Altering table structure can be complex.
+Slower for Unstructured Data – Not optimized for large, flexible data models.
+Scalability Issues – Vertical scaling is costly; horizontal scaling requires sharding.
+Performance slows down progress – Slower than NoSQL for large, read-heavy applications.
+
+Pros:
+✅ Best for structured, transactional applications.
+✅ High security with strong data consistency.
+✅ Excellent for applications needing complex queries and joins.
+✅ Sutable for financial, banking, and e-commerce applications.
+
+
+MongoDB (NoSQL Database)
+MongoDB is a NoSQL, document-oriented database that stores data in BSON (Binary JSON) format. It is designed for 
+scalability, flexibility, and high performance and is commonly used in modern web applications.
+
+Features:-
+Flexible Schema – Stores data in JSON-like BSON documents.
+NoSQL-Based Queries – Uses key-value pairs and document-based queries.
+Horizontal Scaling – Built for distributed architecture with sharding.
+High Write Performance – Handles large volumes of unstructured data efficiently.
+Replication & Failover – Supports automatic failover and replica sets.
+Indexing & Aggregation – Uses various indexing strategies for faster queries.
+Geospatial Queries – Supports location-based queries natively.
+Automatic Load Balancing – Distributes workload across multiple servers.
+
+Constraints (Cons):-
+No ACID Transactions (Initially) – Though later versions added multi-document transactions, it's not as strong as MySQL.
+High Memory Usage – Requires more RAM for optimal performance.
+Limited Joins – Complex queries involving multiple collections require aggregation pipelines.
+Data Redundancy – No strict normalization like MySQL, leading to potential duplication.
+
+Pros:
+✅ Best for dynamic and semi-structured data.
+✅ Scales horizontally, making it ideal for big data and cloud applications.
+✅ High-speed performance for read and write operations.
+✅ Suitable for real-time analytics, IoT, and content management systems.
+
+When to Choose MySQL vs. MongoDB?
+Choose MySQL if your application requires strong consistency, structured relationships, and ACID compliance (e.g., banking, finance, ERP).
+Choose MongoDB if your application needs high flexibility, scalability, and fast performance for large volumes of unstructured data (e.g., real-time analytics, social media, IoT).
+
+
+9. // Find the second highest salary
+1st method
+db.employees.aggregate([
+  { $group: { _id: "$salary" } },  // Group by unique salaries
+  { $sort: { _id: -1 } },          // Sort salaries in descending order
+  { $skip: 1 },                    // Skip the highest salary
+  { $limit: 1 }                    // Get the second highest salary
+]);
+
+const highestSalary = await collection.findOne({}, { sort: { salary: -1 }, { salary: 1, _id: 0 } });
+const secondHighestSalary = await collection.find({ salary: { $lt: highestSalary } })
+  .sort({ salary: -1 })
+  .limit(1)
+  .toArray();
+  console.log('Second Highest Salary:', secondHighestSalary[0]?.salary);
+
+
+
+10. replication or replica set (it's a all databases combination)
+A replica set is a group of MongoDB servers that maintain the same data set, providing high availability.
+If the primary server fails, one of the secondary servers automatically becomes the primary.
+duplicate of server data asynchoronous manner.
+
+Key Components of a Replica Set
+Primary Node – Handles read and write operations.
+Secondary Nodes – Replicates data from the primary and can be used for read scalling.
+
+profit:-
+fault tolenrence,  problem solved
+read call to second or other but write call to focus to primary server
+Benefits of Replica Sets
+✅ High Availability – If one node fails, another is elected as Primary.
+✅ Data Redundancy – Copies of data exist on multiple nodes.
+✅ Read Scalability – Secondary nodes can handle read requests.
+✅ Automatic Failover – No manual intervention required for switching roles.
+
+
+
+12. Sharding:-
+Sharding is horizontal database partitioning that helps distribute data across multiple servers to improve performance and scalability. 
+It is used when a single MongoDB server cannot handle large amounts of data or traffic efficiently.
+Sharding or shard ( using load balancer) handle of user traffic  (using Horizontal Scaling)
+Sharding is a data distribution process and stores a single data set into multiple database using Round-Robin algo 
+  Vertical scalling adding more resourses as on demand
+  Horizontal scalling adding more processing or physical machine
+
+Why Use Sharding?
+✅ Supports large-scale applications
+✅ Improves read/write performance
+✅ Handles high traffic loads
+✅ Distributes queries across multiple machines 
+
+Scenario	Use
+Banking System	Replication (avoid downtime)
+E-commerce with millions of products	Sharding (data & traffic too large)
+Video streaming platform	Both (large scale + no downtime)
+
+
+#5. mysql
+1. Difference between WHERE and HAVING Clause in SQL
+Both WHERE and HAVING clauses are used to filter data in SQL, but they serve different purposes and operate at different stages of query processing:
+Used for
+Filtering individual rows 
+Filtering groups
+
+WHERE Clause
+Purpose: Filters rows before any grouping or aggregation is performed.
+Usage: Used to specify conditions on individual rows.
+Example:-
+SELECT *
+FROM employees
+WHERE salary > 5000;
+
+HAVING Clause
+Purpose: Filters aggregated results after the GROUP BY clause is applied.
+Usage: Used to specify conditions on aggregated data (e.g., SUM, COUNT, AVG).
+Example:-
+SELECT department, COUNT(*) AS employee_count
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 5;
+
+Combined Usage ExampleOften, both WHERE and HAVING are used in the same query:
+
+SELECT department, AVG(salary) AS avg_salary, COUNT(*) AS employee_count
+FROM employees
+WHERE salary IS NOT NULL
+GROUP BY department
+HAVING AVG(salary) > 6000;
+
+explain:-
+WHERE Clause: Filters out rows where salary is NULL.
+GROUP BY Clause: Groups the remaining rows by department.
+Aggregation: Calculates the average salary (AVG(salary)) and employee count (COUNT(*)) for each department.
+HAVING Clause: Filters out groups (departments) where the average salary is not greater than 6000.
+
+
+
+2. What is Migration?
+Database migration is the process of changing, transferring, or updating a database schema or data while ensuring minimal downtime. It is commonly used to:
+Modify table structures (adding/removing columns, changing types).
+Migrate data between different databases (e.g., MySQL → PostgreSQL).
+Version control the database schema using migration tools.
+
+
+3. What is Database Normalization
+Normalization is the process of organizing a database to reduce data redundancy and improve data integrity. 
+It involves structuring the tables and their relationships to minimize duplication and ensure logical data dependencies. 
+The goal is to design a schema that avoids anomalies during insert, update, or delete operations. 
+
+
+4. primary, unique key and forign key?
+primary key:-
+Cannot contain NULL values.
+Every table should have one primary key.
+A primary key automatically creates a clustered index in most databases
+its auto increament
+
+unique key:-
+Ensures that all values in the column are unique.
+Can contain one or more NULL values.
+a column or set of columns must be unique, but it's not required to identify a record.
+
+
+5.Key Differences: Feature	DROP DELETE	TRUNCATE 
+delete:- 
+    ✔ Deletes rows from a table
+    ✔ You can use a WHERE clause
+    ✔ Slower because it logs each deleted row
+    ✔ Can be rolled back (if in transaction)
+    ✔ Does NOT reset AUTO_INCREMENT
+    DELETE FROM employees WHERE salary < 20000;
+drop:-
+   ✔ Deletes the entire table (structure + data)
+    ✔ After DROP, the table no longer exists
+    ✔ Cannot be rolled back
+    ✔ Removes indexes, constraints, everything
+    DROP TABLE employees;
+truncate:-
+    ✔ Deletes all rows from a table
+    ✔ Cannot use WHERE (removes entire table data)
+    ✔ Very fast (minimal logging)
+    ✔ Cannot be rolled back in many DBs
+    ✔ Resets AUTO_INCREMENT
+    TRUNCATE TABLE employees;
+
+Summary:
+DROP: Permanently removes a table or object, including structure and data.
+DELETE: Removes specific rows or all rows but keeps the table structure.
+TRUNCATE: Quickly removes all rows but keeps the table structure; faster than DELETE for large datasets.
+
+
+
+6.join example:-
+right
+left
+full join
+inner join
+self
+CARTESIAN join (CROSS JOIN)
+
+SELECT employees.id, employees.name, departments.department_name
+FROM employees
+INNER JOIN departments
+ON employees.department_id = departments.id;
+
+IN Operator
+SELECT * FROM Customers
+WHERE Country IN ('Germany', 'France', 'UK');
+
+The SQL BETWEEN Operator
+SELECT * FROM Products
+WHERE Price BETWEEN 10 AND 20;
+
+The SQL COUNT(), AVG() and SUM() Functions
+
+
+7. what is orm meaning pros const with example?
+ORM (Object-Relational Mapping) is a technique that allows developers to interact with a relational database 
+(e.g., PostgreSQL, MySQL, MongoDB) using object-oriented programming instead of writing raw SQL queries.
+
+Why Use ORM? (Advantages Over Raw SQL)
+✅ 1. Easier & Cleaner Code (No Need for Raw SQL Queries)
+ORM allows you to interact with the database using objects instead of complex SQL queries.
+
+
+8.transection:-
+In MySQL, a transaction is a sequence of one or more SQL operations that are executed as a single unit. 
+Transactions allow you to group SQL statements so that they are all executed together successfully or none at all. 
+This ensures data integrity, especially in operations that involve multiple steps, 
+where a failure in one step should prevent other steps from committing.
+Transaction Control Statements in MySQL:-
+    1. START TRANSACTION: Begins a new transaction.
+    2. COMMIT: Saves all changes made within the transaction permanently to the database.
+    3. ROLLBACK: Undoes all changes made within the transaction, reverting to the initial state.
+
+
+Key Properties of Transactions:-
+Atomicity: Ensures all operations within a transaction complete successfully or none do.
+            The entire transaction is treated as a single unit.
+            If one part fails, the entire transaction fails.
+Consistency: Ensures the database remains in a consistent state before and after the transaction.
+            A transaction brings the database from one valid state to another valid state.
+Isolation: Ensures that transactions are executed independently of one another.
+Durability: Once a transaction is committed, its results are permanent.
+
+
+Consider a banking application where you need to transfer money from one account to another. The transfer involves two operations:
+Deducting the amount from the sender’s account
+Adding the amount to the receiver’s account
+
+example:-
+-- Start the transaction
+START TRANSACTION;
+
+-- Step 1: Deduct amount from sender's account
+UPDATE accounts 
+SET balance = balance - 100 
+WHERE account_no = 1;
+
+-- Step 2: Add amount to receiver's account
+UPDATE accounts 
+SET balance = balance + 100 
+WHERE account_no = 2;
+
+-- If both operations succeed, commit the transaction
+COMMIT;
+
+If there’s an error in either step, you can ROLLBACK the transaction to ensure data integrity:
+START TRANSACTION;
+
+UPDATE accounts 
+SET balance = balance - 100 
+WHERE account_id = 1;
+
+-- Intentional error (for example, trying to update a non-existent account)
+UPDATE accounts 
+SET balance = balance + 100 
+WHERE account_id = 999;  -- This account_id does not exist
+
+-- Rollback if any statement fails
+ROLLBACK;
+
+
+
+1. 2nd highest Salary :
+Syntax:
+SELECT MAX(SALARY)
+FROM TABLENAME
+WHERE SALARY NOT IN ( SELECT MAX(SALARY) FROM TABLENAME);
+
+
+3. Nth Highest Salary:
+Syntax:
+SELECT MIN(SALARY)
+FROM TABLENAME
+WHERE SALARY IN (SELECT TOP Nth SALARY FROM TABLENAME
+ORDER BY SALARY DESC);

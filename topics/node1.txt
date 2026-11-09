@@ -1066,3 +1066,8 @@ Offload CPU work to:
 Worker Threads
 Child Processes
 Use job queues (BullMQ, RabbitMQ)
+
+
+Why is Node.js faster than other technologies even though they support multithreading?
+we have a large dataset and we want to read data from db & write in a file how you do that
+2️⃣ How Node.js Handles Backpressure

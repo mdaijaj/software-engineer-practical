@@ -1,0 +1,29 @@
+these are call holophrases
+go!
+sit!
+come!
+learn!
+
+verb;-
+1. main verb
+2. auxiliary verb
+2.1 primary
+2.2 modal
+
+Action from
+finite
+v1- base(original)
+v2- past
+v3- past participate (non finite) 
+v + ing
+
+
+verb;-
+prick  - chubhna
+his brother pricked him with a needle.
+
+download verb pdf
+
+
+
+

@@ -1,0 +1,167 @@
+rfp= request for proposal rfp module:-
+sales create rfp
+delivery add more details
+operation verify all details approved
+sale verify all document and complated
+
+client module:-
+sale create client and client edit only finance team
+after client create financehead approved client
+
+Contract module:-
+sales create contract
+Line Item 1:- 
+    in client listing when status is approved client listing showing
+    when choosed client id which are rfp status complated then showing listing unique id line item showing.
+    Line Item 1:- when max allowed only which delivery filled data in rfp assigned max value comes there.
+
+when :- Is this an Increamental Order
+Original SOW Number (VM Unique ID) :-  if exiting client then show unique id else not
+
+if no paper work yes then no need to document sign.
+else view document and send mail and document signing and both party signing (login any party valid email); 
+while email void then contract link will be disable.
+webhook api hit use for postman api changes
+campaigned list comes in all line item list of seperate quantity.(how many line item there campaigned will be create)
+
+campaigned:-
+initial status Contract Signed 
+login to admin  
+assigned to cs manager and delivery manager and status changed 
+cs pending or dm pending
+
+login to dm
+Assigned CS/DM   Customer Success/Delivery Manager
+CS/DM file upload and submited
+
+developer login:-
+and download excel file check all files if any comments then comments
+add url ET LINK LP LINK
+
+login to cshead and approved ET LINK LP LINK and mark as approved all check point read and submit.
+login to opshead(delivery manager) and approved for checked go to live. status change live
+then next to revenue.
+
+assigned to cs/dm 
+it will be show Campaign Duration & Pacing Type
+
+login from delivery and live then you are able to accept | reject update after login cshead.
+login from cshead: accept or reject lead update edit when 
+
+de-booking
+cs || who sale create rfp || cs head
+approved by cshead || revops || admin
+
+delivery team final live:-
+live go live there will be edit option for revenue calculation accept and reject add it will be reflect on revenue.
+
+
+revenue:-
+as your understanding
+after approved client by finance team he can also again changed to edit show button access
+
+discount approved for saleshead
+
+pacing Type:-
+accept and reject will be upload for cs
+
+
+
+price calculation:-
+Campaign Type 
+make a good 0
+value add   0
+Regular will price only
+total_price= CPL * QTY;
+
+
+
+
+role:-
+superadmin          all access
+admin               all access          
+revops              
+delivery            rff delivery details fill
+cs head        
+cs
+operation head          
+finance head        
+finance 
+saleshead           
+sales               rfp create
+developer
+legal
+rfp team
+
+
+
+exception rfp flow:-
+in rfp file upload
+
+Planned Revenue:   QTY * CPL 
+Delivered Revenue  Accepted * CPL
+
+client paper work:- yes then need to contract sign with parties
+
+
+sales:- create rfp, complated rfp, create client , create contract, send mail for sign, 
+delivery:  delivery add, final live.
+rfp team: delivery add/edit,
+financehead | finance:  approved client, approved contract if paper work yes.
+opshead:  approved for rfp.  Assigned DM (Delivery Manager)
+cshead | cs:  Assigned CS (Customer Success)  :    
+Super Admin | admin | RevOps :  all access.
+developer: add ET & LP LINK and creative submit
+
+
+status wise;-
+rfp module; 
+pending
+Pending for Approval
+approved
+complated
+contract sign (when campaign comes)
+
+client;-
+pending
+approved (financehead)
+
+contract;-
+not sent
+complated
+
+campaign;-
+contract sign
+Creatives Submitted
+
+
+revenue;-
+off track
+
+
+billing process:-
+Pre-bill
+Bill on Delivery
+
+github password token
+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
+
+
+
+
+edge case;
+rfp
+exception
+Is this a Renewal?
+Is this an existing Client?
+product type others 
+
+
+client
+Will the client use our paperwork?*
+Billing Structure*
+if reject then
+Bill on Delivery
+void document
+
+

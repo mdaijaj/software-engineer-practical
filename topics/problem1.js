@@ -88,22 +88,22 @@ for (let i = 0; i < arr.length; i++) {
 }
 console.log("removed duplicate array value", b);
 
-// const input = [1, 2, 3, 3, 4, 5,2, 6,3,6,1];  //without using predefined function
-// function removeDuplicate(arr) {
-//     const tempArr = [];
-//     const obj = {};
-//     let idx = 0;
-//     for (let i of arr) {
-//         if (!obj[i]) {   //condition check object item is not exits or undefine
-//             obj[i] = 1;
-//             tempArr.push(i)
-//             // tempArr[idx] = i;
-//            // idx++;
-//         }
-//     }
-//     return tempArr;
-// }
-// // console.log("remove duplicate", removeDuplicate(input));
+const input = [1, 2, 3, 3, 4, 5,2, 6,3,6,1];  //without using predefined function
+function removeDuplicate(arr) {
+    const tempArr = [];
+    const obj = {};
+    let idx = 0;
+    for (let i of arr) {
+        if (!obj[i]) {   //condition check object item is not exits or undefine
+            obj[i] = 1;
+            tempArr.push(i)
+            // tempArr[idx] = i;
+           // idx++;
+        }
+    }
+    return tempArr;
+}
+// console.log("remove duplicate", removeDuplicate(input));
 
 // duplicate remove item
 let mainarr = [
@@ -180,7 +180,7 @@ console.log(unique); // [1, 3, 5]
 
 
 //only duplicate find value
-let arr8 = [1, 3, 3];
+let arr8 = [1, 3, 3, 5,5];
 let duplicates = arr8.filter((item, index) => {
   return arr8.indexOf(item) !== index;
 });

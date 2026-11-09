@@ -14,7 +14,7 @@ Data loss risk
 Slow for real-time systems
 Kafka solves this by acting as a durable, scalable message/event log.
 
-
+ 
 Core Kafka Components:-
 1️⃣ Producer
 Sends messages (events) to Kafka
@@ -26,7 +26,7 @@ order-events
 payment-events
 
 3️⃣ Partition
-Each topic is split into partitions
+Each topic is split into partitionsg
 Enables parallelism & scalability
 Topic: order-events
 Partition 0
@@ -82,3 +82,278 @@ Loose coupling between services
 High throughput (handled millions of events/day)
 Fault tolerance (event replay using offsets)
 Scalability (partition-based parallelism)
+
+
+
+
+
+4.aws
+2️⃣ What are the main AWS service categories?
+Compute (EC2, Lambda)
+Storage (S3, EBS)
+Database (RDS, DynamoDB)
+Networking (VPC, Route 53)
+Security (IAM, KMS)
+Monitoring (CloudWatch)
+
+What is EC2(elastic cloud)?
+EC2 is a virtual server in the cloud.
+
+What is S3 simple storage services?
+S3 is an object storage service.
+
+Difference between S3 and EBS?
+S3	                EBS
+Object storage	Block storage
+Unlimited size	Attached to EC2
+Used for files	Used for OS, p associate (no bill) or release ip (no bill) if ip generate not use (bill)
+
+
+What is IAM?
+IAM manages users, roles, and permissions.
+
+IAM User vs Role?
+User: Human access (login)
+Role: Service-to-service access
+
+What is RDS?
+Managed relational database service.
+Run MySQL/PostgreSQL for your backend without managing backups.
+
+
+RDS vs DynamoDB?
+RDS	DynamoDB
+SQL	NoSQL
+Fixed schema	Flexible
+Joins	No joins
+
+
+What is DynamoDB?
+Fully managed NoSQL key-value database.
+Store session data or user activity logs.
+
+
+What is Auto Scaling?
+Automatically increases or decreases EC2 instances.
+Example
+Scale your app during high traffic automatically.
+
+
+What is Elastic Beanstalk?
+Platform-as-a-Service for app deployment.
+Example:
+Deploy Node.js app without managing EC2 directly.
+
+What is Lambda?
+Serverless compute service.
+Example:
+Resize images automatically when uploaded to S3.
+
+EC2 vs Lambda?
+EC2	Lambda
+Server management	No server
+Long-running	Short tasks
+Manual scaling	Auto scaling
+
+What is CloudWatch?
+Monitoring and logging service.
+Example:
+Track CPU usage and app logs.
+
+What is CloudFront?
+Content Delivery Network (CDN).
+Example:
+Serve React build files faster globally.
+
+What is an AMI?
+Template to launch EC2 instances.
+
+What is EBS?
+Persistent disk storage for EC2.
+
+What is Snapshot?
+Backup of EBS volume.
+
+What is MFA?
+Multi-Factor Authentication for security.
+
+What is SQS?
+Message queue service.
+Example
+Process background jobs like email sending.
+
+SQS like rabitmq     SNS like kafka
+Queue	        Pub/Sub
+One consumer	Multiple subscribers
+
+What is API Gateway?
+Creates REST APIs for Lambda.
+
+
+What is Elastic IP?
+Static public IP for EC2.
+
+What is Blue-Green Deployment?
+Zero-downtime deployment strategy.
+
+What is Canary Deployment?
+Release to small % of users first.
+
+How to secure S3?
+Private bucket
+IAM policy
+Bucket policy
+Encryption
+
+What is Public vs Private Subnet?
+Public → Internet access
+Private → No direct internet
+
+What is Region?
+Geographical location.
+
+How do you deploy a Node.js app on AWS?
+EC2 + Nginx + PM2
+OR Elastic Beanstalk
+OR Docker + ECS
+OR Lambda + API Gateway
+
+
+
+2. How do you design a highly available system in AWS?
+Multi-AZ deployment
+Auto Scaling Group
+Load Balancer
+RDS Multi-AZ
+Health checks
+
+3. How do you secure an EC2 instance?
+Use IAM Role instead of access keys
+Security Groups (least privilege)
+Disable root login
+Use private subnet
+Patch OS regularly
+
+4 How do you secure RDS?
+Private subnet
+Security Group only allows app servers
+Enable encryption
+Enable backups
+Use Secrets Manager
+
+5. When to use DynamoDB instead of RDS?
+High throughput
+Flexible schema
+Low latency
+No joins required
+
+
+6. How do you handle secrets in AWS?
+AWS Secrets Manager
+Parameter Store
+IAM Role-based access
+
+
+7. How do you reduce AWS cost?
+Use Auto Scaling
+Reserved Instances / Savings Plans
+S3 lifecycle rules
+Right-size EC2
+
+
+8.How do you monitor applications in AWS?
+CloudWatch metrics
+CloudWatch Logs
+Alarms
+X-Ray (for tracing)
+
+
+9. How do you deploy without downtime?
+Blue-Green deployment
+Rolling deployment
+Canary release
+
+
+10 How do you backup data in AWS?
+RDS automated backups
+EBS snapshots
+S3 versioning
+AWS Backup
+
+How do you manage logs centrally?   
+CloudWatch Logs
+Centralized S3 bucket
+
+
+What is EventBridge?
+Event-driven service for automation.
+
+11 How do you design a serverless architecture?
+API Gateway
+Lambda
+DynamoDB
+S3
+CloudWatch
+
+12 Lambda cold start?
+Delay when Lambda runs first time.
+Mitigation:
+Provisioned concurrency
+Smaller package
+
+13 How do you handle file uploads securely?
+Pre-signed S3 URLs
+Private buckets
+
+How do you manage environment configs?
+Parameter Store
+Secrets Manager
+Env variables
+
+Difference between ECS and Elastic Beanstalk?
+ECS	            Beanstalk
+Container-based	App-based
+More control	Less control
+
+How do you handle high traffic?
+CloudFront
+Auto Scaling
+Caching (Redis)
+
+How do you restrict S3 access?
+Block public access
+Bucket policy
+IAM role
+
+How do you debug a failing EC2 instance?
+Check CloudWatch logs
+System status checks
+SSH logs
+
+How do you handle async processing?
+SQS
+Lambda
+EventBridge
+
+What is CloudTrail?
+Tracks API activity.
+
+How do you deploy Docker apps?
+ECS
+EKS
+EC2
+
+Most common AWS production issues?
+Misconfigured security groups
+IAM permission errors
+High cost due to no scaling
+No monitoring
+
+
+serverless:-
+only you have to write code no need to management server
+how much api heat then api hit per req charge 
+and after heat no call then it goes to sleep mode and first time call then it take some time because
+sleeping mode. 
+thats call per invocation.
+

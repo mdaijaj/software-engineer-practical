@@ -1,4 +1,105 @@
-github action
+
+how to cicd deployment with docker using github action.
+1. make nodejs project
+2. make Dockerfile mention
+Dockerfile
+FROM node:22-alpine
+WORKDIR/app
+COPY packages*.json./
+RUN npm install
+COPY . .
+EXPOSE 8000
+CMD ["node", "index"]
+
+3. go to terminal
+docker build -t api .   //pull image docker file
+build success.
+docker run -it --rm -p 8080:8080 api    // check run nodejs here is nodejs run on port
+docker setup completed.
+
+4. make docker-compose.yml
+services:
+    app:
+        build:
+            context:
+            dockerfile: Dockerfile
+        restart: unless-stopped
+        port: - "8080:8080"
+
+5. go to terminal
+docker compose up -d  //run in background
+curl http://localhost:8080   //check working or not
+docker compose down  // destroy all container.
+
+ 
+6. go to github latest code push in github.
+
+7. take a server aws or hostinger or cloud server github action
+go to server terminal no ssh currently.
+sudo apt-get update  //update
+sudo apt-get upgrade 
+
+8.docker install in server from docker ubantu engine document command
+now docker installed
+
+9.git clone repo
+docker compose up -demo  //build start
+curl ip check its working.
+
+10. if change on local file
+11. pull on server  // new changes manually pull
+12. docker compose up -d --build   // build and deploy recreating
+check and curl now working update code.  //so manually i have update code in server.
+
+13. now we will use automated.
+14. make a folder .github/workflows (same name)
+deploy.yaml file
+    name: Deploy NodeJS Application to aws/hostinger
+    on:
+        push:
+            branches: - main
+    jobs:
+        deploy:
+            runs-on: ubantu-latest
+            steps:
+                - name: Checkout Code
+                uses: actions/checkout@v1.0.3
+                with:
+                    // github/setting/secret and variables/action/ make a secret|variables but now i used secrets add name and secret
+                    host: ip address | ${{secrets.SSH_HOST}} // secret from github   
+                    username: root
+                    key: ${{secrets.SSH_KEY}}  // generate SSH_KEY
+                    script: |
+                        cd /root/project path
+                        git pull
+                        docker compose up -d --build   || if not docker then npm install
+
+15. now check push latest code
+and go to action it will be run automated deploy
+check curl server ip address now working
+update some code and push code in github
+and check again automatic action deployment
+check after deploy success update code check curl ip address.
+finally done.
+
+
+//generate SSH_KEY command  cd project directory
+ssh-keygen -t rsa -b 4096 -C "hostinger@aijaj.dev" | "any message" enter
+add /private in path enter/ no password/
+now its generate private and public key in file.
+go root server/.ssh/nano authorized_keys and public key paste in server.
+and private key in github/setting/secret and variables/action/secret paste here.
+delete private and public file or not push these files like secret key.
+
+and if cors error set cors related issue.
+
+
+--------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
 instrcution in yml file
 whenever push code 
 connect to ssh into my server

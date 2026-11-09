@@ -41,7 +41,7 @@ sql query:-
 SELECT datname FROM pg_database;
 
 6. What is the difference between CHAR, VARCHAR, and TEXT?
-Data Type	Description
+Data Type   Description
 CHAR(n)	Fixed-length string (padded with spaces)
 VARCHAR(n)	Variable-length string with a maximum limit n
 TEXT	Unlimited-length string
@@ -101,8 +101,9 @@ sql query:-
 SELECT employees.name, departments.dept_name
 FROM employees
 INNER JOIN departments ON employees.dept_id = departments.id;
-Intermediate PostgreSQL Questions
 
+
+Intermediate PostgreSQL Questions
 11. What is the difference between INNER JOIN, LEFT JOIN, and RIGHT JOIN?
 Example:
 
@@ -123,8 +124,6 @@ FROM employees e
 RIGHT JOIN departments d ON e.dept_id = d.id;
 
 12. How do you optimize a slow query in PostgreSQL?
-Answer:
-
 Use EXPLAIN ANALYZE
 Add proper indexes
 Avoid **SELECT ***
@@ -138,20 +137,10 @@ EXPLAIN ANALYZE SELECT * FROM employees WHERE salary > 50000;
 13. What is the EXPLAIN ANALYZE command?
 Answer:
 EXPLAIN ANALYZE helps analyze query execution plans and suggests optimizations.
-
-Example:
-
 sql query:-
 EXPLAIN ANALYZE SELECT * FROM employees WHERE name = 'John Doe';
 
-14. What are CTEs (Common Table Expressions)?
-Example:
 
-sql query:-
-WITH high_salary AS (
-    SELECT * FROM employees WHERE salary > 60000
-)
-SELECT * FROM high_salary;
 15. What are PostgreSQL schemas?
 Example:
 
@@ -160,8 +149,6 @@ CREATE SCHEMA company;
 CREATE TABLE company.employees (id SERIAL, name VARCHAR(100));
 
 16. What is the difference between HAVING and WHERE?
-Answer:
-
 WHERE filters rows before aggregation.
 HAVING filters after aggregation.
 Example:
@@ -193,8 +180,6 @@ ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name;
 Answer:
 SERIAL: Auto-incrementing integer
 UUID: Globally unique identifier, useful for distributed systems
-Example:
-
 sql query:-
 CREATE TABLE users (
     id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
@@ -202,8 +187,6 @@ CREATE TABLE users (
 );
 
 20. How does PostgreSQL implement full-text search?
-Example: 
-
 sql query:-
 SELECT * FROM articles WHERE to_tsvector(content) @@ to_tsquery('PostgreSQL');
 

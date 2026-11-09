@@ -499,3 +499,13 @@ SELECT * FROM sales
 WHERE sale_date BETWEEN '2021-01-01' AND '2021-12-31';
 Result:
 MySQL only scans the partition p2021, thus speeding up the query.
+
+
+How Do We Secure a Database from Attacks?
+Main Attack Types on DB
+    SQL Injection
+    NoSQL Injection
+    XSS (stored)
+    Brute force
+    Unauthorized access
+    Data leakage
