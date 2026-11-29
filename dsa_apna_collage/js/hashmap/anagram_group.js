@@ -65,27 +65,31 @@ console.log(groupAnagrams(strs));
 
 
 
-// optimized approach:
-var groupAnagrams = function (strs) {
-    let map = new Map();
-    for (let i = 0; i < strs.length; i++) {
-        let freqArr = Array(26).fill(0);
-        let s = strs[i];
-        for (let j = 0; j < s.length; j++) {
-            let index = s[j].charCodeAt() - "a".charCodeAt();
-            freqArr[index]++;
+// optimized approach: using map
+// assign a map method
+// loop in arr of string each key make sorted.
+// check if key already not exits then assign key with empty array and push original string into the key's array.
+// and return array from map values.
+
+   function groupAnagrams(strs) {
+        let map = new Map();
+        for (let str of strs) {
+
+            // Sort each string
+            let key = str.split("").sort().join("");  //shorting and make key for each string
+            console.log(key)
+
+            // Check if key already not exits then assign key with empty array
+            if (!map.has(key)) {
+                map.set(key, []);
+            }
+
+            // Push original string into the key's array
+            map.get(key).push(str);
         }
-        let key = "";
-        for (let k = 0; k < 26; k++) {
-            key = key + String.fromCharCode(k) + freqArr[k];
-        }
-        if (!map.has(key)) {
-            map.set(key, [s]);
-        } else {
-            map.get(key).push(s);
-        }
+
+        return Array.from(map.values());
     }
-    return [...map.values()];
-};
 
-
+// let strs = ["eat", "tea", "tan", "ate", "nat", "bat"];
+console.log(groupAnagrams(strs));

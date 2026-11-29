@@ -1,0 +1,77 @@
+e-commerce
+client request dns to ip
+
+verticle scaling;- 
+-add more resourse when need then add more resourse 
+-waste resourse not utilize all cpu.
+-if rush or sales then it will be server failed | downtime.
+
+
+horizental scaling;-  scalable according to need
+amazon user request on load balancer server
+load balancer (elastic load balancer in amazon)
+using round robin algo
+horizental scalable is not magically scalable it should be;-
+set policy;-
+kab scalable karo?
+agar meri req last 15 min me upper ja raha hai to 1 server add kar do.
+agar meri memeory used 70% hai to 1 server add kar do.
+
+
+
+distibution load balancer multple server depend on requirment if need more then check server healthy then assign to task
+
+api gateway;-
+routing management
+
+mail service;-
+amazon sqs
+push and pull maqunism
+
+pull maqanism each second call work asked in queque
+push queque invoke to email wroker asked
+
+sort polling  call each second 
+long polling  wait for 10 second and call
+
+
+pub shub modal
+multple services can recieved it
+after payment multiple service
+sms 
+notfication
+venction message
+whatsapp message
+team message
+
+
+sqs me single to single process (even driven architecture)
+event driven me retrive issue not acknowledgement
+message distroy
+
+but in queque system get acknowledgement and retrive after few second.
+
+
+fanout architecture
+retrival functionality
+if some service failed then after few second it will be again
+
+rate limiting
+5 req per second 1 sec me only 5 req else block
+
+rate limiting technique;-
+1. token bucket algorithm
+2. leaky bucket algorithm
+
+replica ;-
+read and write primary and seconardy
+
+cdn;-
+anycaste;-
+single ip machine assigned
+if user want to download image
+it check first any of user download from server | load balancer
+if download cached or local server then cached other user can easly download image from same region from local server no need to load balancer or origin server.
+if not exits in local then take from main or origin server.
+
+

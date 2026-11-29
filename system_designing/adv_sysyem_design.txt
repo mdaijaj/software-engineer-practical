@@ -1,0 +1,31 @@
+netflix ka system design me easly user ke traffic ko handle kar sakte hai 24 h before
+but youtube cannot prediction because it will be user traffic immediately random any time.
+
+hotstart handle both
+live cricket match on that suddenly india cricket match some time hike pic and some time low pic if other match. auto scaling will be failed.
+
+movie case we can handle user traffic.
+
+14 
+
+vendor-lock
+if you purchase aws serverless  then
+there is use only some services but you have to work multiple services purchase if no need
+even you have pay.
+
+
+user docker for costly VMachine
+use docker and manager docker scaling use container orchestration.
+
+multiple deployment stragy
+roling update
+blue green deployment
+exmaple;-
+add new container and delete old container continue until need.
+
+
+google ne borg banaya container ko management karne ke liye
+he make new project kubernetes with scrach and open source
+container orchestration is open source and donate to cncf(cloud native computing foundation)
+
+kubernetes is maintains all scalling and management of container.

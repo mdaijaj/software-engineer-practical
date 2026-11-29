@@ -1,0 +1,45 @@
+video stream;-
+its a sequence of images or frame
+if we run in motion its convert to video.
+
+mp4 format is save to video or motion of images.
+
+1 sec 64 click on images.
+its a sequence of images .
+
+video streming no concept around 2002
+before video play i have to download first so initial it will be buffering and download video file then play.
+depend on internet if good internet then download and play.
+its a progressive download
+waste of bandwidth
+
+
+with streaming;-
+we use rtmp(real time messaging protocole) and rtsp(real time streaming protocole)  // its call specializaed streaming protocole
+no need to download all file and play
+low latency
+live streaming support
+efficiance use of bandwidth
+here is problem
+example 4k resulation 100mb video if we chunk its also around 200mb 
+
+
+adaptive bitrate streaming
+adaptive format;-
+1. hls(apple build)
+2. dash
+client can decide which is need any type of device base on require they can take.
+distribut of segment(chunking videos)
+using of index we can distribute or chunking in segment.
+
+
+
+
+
+
+
+
+
+
+
+
