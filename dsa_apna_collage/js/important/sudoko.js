@@ -4,7 +4,7 @@
  */
 
 function solve(board, row, col){
-    if(row === 9){
+    if(row === 9){ 
         return true;
     }
 
