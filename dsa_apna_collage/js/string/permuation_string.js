@@ -41,3 +41,10 @@ console.log(checkedInclusion(s1, s2)); // false
 s1 = "ab";
 s2 = "eidbaooo";
 console.log(checkedInclusion(s1, s2)); // true
+
+
+// logic
+// 1. Create frequency arrays for s1 and the initial window of s2.
+// 2. Use a sliding window approach to compare the frequency arrays.
+// 3. If they match, return true; otherwise, slide the window and update frequencies.
+// 4. Check the last window after the loop.

@@ -5,14 +5,14 @@
  */
 var maxSlidingWindow = function(nums, k) {
     let dq=[];
-    let res=[]
+    let res=[] 
 
     // 1 analysis 1st wind
     for (let i=0; i<k; i++){
-        while(dq.length>0 && nums[dq[dq.length-1]] <= nums[i]){
+        while(dq.length>0 && nums[dq[dq.length-1]] <= nums[i]){ // Remove smaller elements from the back
             dq.pop()
         }
-        dq.push(i)
+        dq.push(i) // Add current index to the deque
     }
 
     // sliding window maimum for other winds
@@ -30,8 +30,8 @@ var maxSlidingWindow = function(nums, k) {
         }
         dq.push(i)
     }
-        // Maximum is at the front
-
+    
+    // Maximum is at the front
     res.push(nums[dq[0]])
     return res;
 };

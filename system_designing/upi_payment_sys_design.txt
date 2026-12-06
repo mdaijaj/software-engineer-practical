@@ -1,0 +1,22 @@
+traditinal transfer
+IMPS(immediate payment service) small amount
+NEFT (national electronic fund transfer)  50k-1l take 2-3 hours
+RTGS (real time gross settlement) 5-10 lk big amount 
+UPI (unified payment interface)
+
+how upi work. 
+NPCI(national payment corporation of india) its infratecture 
+payment ko handle karta hai
+its secure payment
+NPCI connect and work only bank partner.
+
+payment easy to transfer
+CPSPS(customer payment service providers)
+Gpay
+Phonepay
+paytm
+CPSPS not directory connect to NPCI.
+
+
+VPA(virtual payment address)
+username@upi_handle
